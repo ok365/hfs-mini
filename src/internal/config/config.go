@@ -34,8 +34,11 @@ type RouteItem struct {
 	Port       int    `json:"port"` // 独立端口模式下期望端口
 	ActualPort int    `json:"actual_port,omitempty"`
 	Enabled    bool   `json:"enabled"`
-	Note       string `json:"note"`
-	CreatedAt  int64  `json:"created_at"`
+	Source     string `json:"source,omitempty"` // "auto" | "cli" | "manual"
+	Note          string `json:"note"`
+	CreatedAt     int64  `json:"created_at"`
+	UpdatedAt     int64  `json:"updated_at,omitempty"`
+	LastStartedAt int64  `json:"last_started_at,omitempty"`
 }
 
 // MimeRule 表示自定义后缀 MIME 映射规则

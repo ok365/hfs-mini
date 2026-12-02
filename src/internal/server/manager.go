@@ -80,8 +80,14 @@ func (m *Manager) Start() error {
 	m.mainPort = mainPort
 	m.mu.Unlock()
 
+	now := time.Now().Unix()
 	_ = m.store.Update(func(c *config.Config) error {
 		c.Settings.MainPort = mainPort
+		for i := range c.Routes {
+			if c.Routes[i].Enabled {
+				c.Routes[i].LastStartedAt = now
+			}
+		}
 		return nil
 	})
 
@@ -698,14 +704,18 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 	}
 	prefix := pathutil.UniquePrefix(dir, existingPrefixes)
 
+	now := time.Now().Unix()
 	item := config.RouteItem{
-		ID:        fmt.Sprintf("%d", time.Now().UnixNano()),
-		Path:      dir,
-		Prefix:    prefix,
-		Mode:      body.Mode,
-		Port:      body.Port,
-		Enabled:   true,
-		CreatedAt: time.Now().Unix(),
+		ID:            fmt.Sprintf("%d", time.Now().UnixNano()),
+		Path:          dir,
+		Prefix:        prefix,
+		Mode:          body.Mode,
+		Port:          body.Port,
+		Enabled:       true,
+		Source:        "manual",
+		CreatedAt:     now,
+		UpdatedAt:     now,
+		LastStartedAt: now,
 	}
 
 	_ = m.store.Update(func(c *config.Config) error {
@@ -759,6 +769,7 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				}
 				c.Routes[i].Mode = body.Mode
 				c.Routes[i].Port = body.Port
+				c.Routes[i].UpdatedAt = time.Now().Unix()
 				return nil
 			}
 		}
@@ -773,10 +784,15 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 }
 
 func (m *Manager) apiToggleRoute(w http.ResponseWriter, id string) {
+	now := time.Now().Unix()
 	err := m.store.Update(func(c *config.Config) error {
 		for i := range c.Routes {
 			if c.Routes[i].ID == id {
 				c.Routes[i].Enabled = !c.Routes[i].Enabled
+				c.Routes[i].UpdatedAt = now
+				if c.Routes[i].Enabled {
+					c.Routes[i].LastStartedAt = now
+				}
 				return nil
 			}
 		}
@@ -825,6 +841,21 @@ func (m *Manager) FirstEnabledRouteURL() string {
 	snap := m.store.Snapshot()
 	for _, rt := range snap.Routes {
 		if rt.Enabled {
+			return m.buildOpenURL(rt, "", false)
+		}
+	}
+	return ""
+}
+
+// RouteURLByPath 根据本地目录路径返回已启用挂载项的访问地址
+func (m *Manager) RouteURLByPath(dir string) string {
+	if dir == "" {
+		return ""
+	}
+	cleanDir := filepath.Clean(dir)
+	snap := m.store.Snapshot()
+	for _, rt := range snap.Routes {
+		if rt.Enabled && strings.EqualFold(filepath.Clean(rt.Path), cleanDir) {
 			return m.buildOpenURL(rt, "", false)
 		}
 	}

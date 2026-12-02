@@ -54,7 +54,7 @@ func main() {
 		os.Exit(2)
 	}
 
-	autoMounted, err := cli.EnsureDefaultMount(store)
+	autoOnly, autoDir, err := cli.EnsureDefaultMount(store)
 	if err != nil {
 		log.Fatalf("ensure default mount failed: %v", err)
 	}
@@ -100,7 +100,12 @@ func main() {
 	}
 
 	extraOpenURL := ""
-	if autoMounted || len(opts.Dirs) > 0 {
+	if autoOnly {
+		extraOpenURL = mgr.RouteURLByPath(autoDir)
+		if extraOpenURL == "" {
+			extraOpenURL = mgr.FirstEnabledRouteURL()
+		}
+	} else if len(opts.Dirs) > 0 {
 		extraOpenURL = mgr.FirstEnabledRouteURL()
 	}
 

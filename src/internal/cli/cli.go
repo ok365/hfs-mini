@@ -341,6 +341,7 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 			for i := range c.Routes {
 				if strings.EqualFold(filepath.Clean(c.Routes[i].Path), cleanNew) && c.Routes[i].Mode == rd.mode {
 					c.Routes[i].Enabled = true
+					c.Routes[i].UpdatedAt = now
 					if rd.mode == config.RouteModeDedicated && rd.port > 0 {
 						c.Routes[i].Port = rd.port
 					}
@@ -361,47 +362,68 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 				Mode:      rd.mode,
 				Port:      rd.port,
 				Enabled:   true,
+				Source:    "cli",
 				CreatedAt: now,
+				UpdatedAt: now,
 			})
 		}
 		return nil
 	})
 }
 
-// EnsureDefaultMount 当配置中没有任何历史挂载目录时，自动挂载当前目录为共享服务，降低首次上手门槛
-func EnsureDefaultMount(store *config.Store) (bool, error) {
+// EnsureDefaultMount 当配置中没有任何手动/CLI 挂载目录（即首次启动或此前全部为自动挂载）时，
+// 自动挂载当前目录为共享服务，并返回 (isAutoOnlyUser, mountedDir, err)。
+func EnsureDefaultMount(store *config.Store) (bool, string, error) {
 	snap := store.Snapshot()
-	if len(snap.Routes) > 0 {
-		return false, nil
+	for _, rt := range snap.Routes {
+		if rt.Source != "auto" {
+			return false, "", nil
+		}
 	}
+
 	dir := resolveDefaultMountDir()
 	if dir == "" {
-		return false, nil
+		return len(snap.Routes) > 0, "", nil
 	}
 	info, err := os.Stat(dir)
 	if err != nil || !info.IsDir() {
-		return false, nil
+		return len(snap.Routes) > 0, "", nil
 	}
 
-	prefix := pathutil.UniquePrefix(dir, nil)
+	now := time.Now().Unix()
+	cleanDir := filepath.Clean(dir)
 	err = store.Update(func(c *config.Config) error {
-		if len(c.Routes) > 0 {
-			return nil
+		for _, rt := range c.Routes {
+			if rt.Source != "auto" {
+				return nil
+			}
 		}
+		existingPrefixes := make([]string, 0, len(c.Routes))
+		for i := range c.Routes {
+			existingPrefixes = append(existingPrefixes, c.Routes[i].Prefix)
+			if strings.EqualFold(filepath.Clean(c.Routes[i].Path), cleanDir) {
+				c.Routes[i].Enabled = true
+				c.Routes[i].UpdatedAt = now
+				return nil
+			}
+		}
+		prefix := pathutil.UniquePrefix(dir, existingPrefixes)
 		c.Routes = append(c.Routes, config.RouteItem{
 			ID:        fmt.Sprintf("%d-0", time.Now().UnixNano()),
 			Path:      dir,
 			Prefix:    prefix,
 			Mode:      config.RouteModeShared,
 			Enabled:   true,
-			CreatedAt: time.Now().Unix(),
+			Source:    "auto",
+			CreatedAt: now,
+			UpdatedAt: now,
 		})
 		return nil
 	})
 	if err != nil {
-		return false, err
+		return false, "", err
 	}
-	return true, nil
+	return true, dir, nil
 }
 
 func resolveDefaultMountDir() string {
