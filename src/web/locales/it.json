@@ -15,7 +15,7 @@
     "mode_shared":  "Porta condivisa",
     "mode_dedicated":  "Porta dedicata",
     "btn_add_start":  "Aggiungi e avvia",
-    "routes_title":  "Servizi montati",
+    "routes_title":  "Cartelle condivise",
     "col_prefix":  "Prefisso / URL",
     "col_path":  "Percorso locale",
     "col_mode":  "Modalità",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Codice sorgente",
     "app_exited_msg":  "HFS Mini è stato chiuso. Puoi chiudere questa pagina.",
     "btn_quit_app":  "Esci",
-    "nav_website":  "Sito web"
+    "nav_website":  "Sito web",
+    "btn_copy_link":  "Copia link"
 }

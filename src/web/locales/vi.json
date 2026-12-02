@@ -15,7 +15,7 @@
     "mode_shared":  "Cổng dùng chung",
     "mode_dedicated":  "Cổng riêng",
     "btn_add_start":  "Thêm \u0026 Chạy",
-    "routes_title":  "Dịch vụ đang gắn",
+    "routes_title":  "Thư mục đã chia sẻ",
     "col_prefix":  "Tiền tố / URL",
     "col_path":  "Đường dẫn cục bộ",
     "col_mode":  "Chế độ",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Mã nguồn",
     "app_exited_msg":  "HFS Mini đã thoát. Bạn có thể đóng trang này.",
     "btn_quit_app":  "Thoát",
-    "nav_website":  "Trang web"
+    "nav_website":  "Trang web",
+    "btn_copy_link":  "Sao chép liên kết"
 }

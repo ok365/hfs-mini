@@ -15,7 +15,7 @@
     "mode_shared":  "Gedeelde poort",
     "mode_dedicated":  "Eigen poort",
     "btn_add_start":  "Toevoegen \u0026 Starten",
-    "routes_title":  "Gekoppelde services",
+    "routes_title":  "Gedeelde mappen",
     "col_prefix":  "Voorvoegsel / URL",
     "col_path":  "Lokaal pad",
     "col_mode":  "Modus",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Broncode",
     "app_exited_msg":  "HFS Mini is afgesloten. U kunt deze pagina sluiten.",
     "btn_quit_app":  "Afsluiten",
-    "nav_website":  "Website"
+    "nav_website":  "Website",
+    "btn_copy_link":  "Link kopiëren"
 }

@@ -15,7 +15,7 @@
     "mode_shared":  "Gemeinsamer Port",
     "mode_dedicated":  "Eigener Port",
     "btn_add_start":  "Hinzufügen \u0026 Starten",
-    "routes_title":  "Eingebundene Dienste",
+    "routes_title":  "Freigegebene Ordner",
     "col_prefix":  "Präfix / URL",
     "col_path":  "Lokaler Pfad",
     "col_mode":  "Modus",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Quellcode",
     "app_exited_msg":  "HFS Mini wurde beendet. Sie können diese Seite schließen.",
     "btn_quit_app":  "Beenden",
-    "nav_website":  "Website"
+    "nav_website":  "Website",
+    "btn_copy_link":  "Link kopieren"
 }

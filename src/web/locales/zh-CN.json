@@ -15,7 +15,7 @@
     "mode_shared":  "单端口聚合",
     "mode_dedicated":  "独立端口",
     "btn_add_start":  "添加并启动",
-    "routes_title":  "已挂载服务",
+    "routes_title":  "已共享的文件夹",
     "col_prefix":  "路由前缀 / 地址",
     "col_path":  "本地路径",
     "col_mode":  "模式",
@@ -99,5 +99,6 @@
     "footer_source_code":  "开源代码",
     "app_exited_msg":  "HFS Mini 已退出，您可以关闭此页面。",
     "btn_quit_app":  "退出程序",
-    "nav_website":  "网站"
+    "nav_website":  "网站",
+    "btn_copy_link":  "复制链接"
 }

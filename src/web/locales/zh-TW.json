@@ -15,7 +15,7 @@
     "mode_shared":  "單連接埠聚合",
     "mode_dedicated":  "獨立連接埠",
     "btn_add_start":  "新增並啟動",
-    "routes_title":  "已掛載服務",
+    "routes_title":  "已共享的資料夾",
     "col_prefix":  "路由前綴 / 位址",
     "col_path":  "本地路徑",
     "col_mode":  "模式",
@@ -99,5 +99,6 @@
     "footer_source_code":  "開源程式碼",
     "app_exited_msg":  "HFS Mini 已結束，您可以關閉此頁面。",
     "btn_quit_app":  "結束程式",
-    "nav_website":  "網站"
+    "nav_website":  "網站",
+    "btn_copy_link":  "複製連結"
 }

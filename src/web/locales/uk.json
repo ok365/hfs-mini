@@ -15,7 +15,7 @@
     "mode_shared":  "Спільний порт",
     "mode_dedicated":  "Окремий порт",
     "btn_add_start":  "Додати та запустити",
-    "routes_title":  "Змонтовані сервіси",
+    "routes_title":  "Спільні папки",
     "col_prefix":  "Префікс / URL",
     "col_path":  "Локальний шлях",
     "col_mode":  "Режим",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Вихідний код",
     "app_exited_msg":  "HFS Mini завершив роботу. Ви можете закрити цю сторінку.",
     "btn_quit_app":  "Вихід",
-    "nav_website":  "Вебсайт"
+    "nav_website":  "Вебсайт",
+    "btn_copy_link":  "Копіювати посилання"
 }

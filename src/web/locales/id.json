@@ -15,7 +15,7 @@
     "mode_shared":  "Port Bersama",
     "mode_dedicated":  "Port Khusus",
     "btn_add_start":  "Tambah \u0026 Mulai",
-    "routes_title":  "Layanan Terpasang",
+    "routes_title":  "Folder Bersama",
     "col_prefix":  "Prefiks / URL",
     "col_path":  "Jalur Lokal",
     "col_mode":  "Mode",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Kode Sumber",
     "app_exited_msg":  "HFS Mini telah keluar. Anda dapat menutup halaman ini.",
     "btn_quit_app":  "Keluar",
-    "nav_website":  "Situs Web"
+    "nav_website":  "Situs Web",
+    "btn_copy_link":  "Salin Tautan"
 }

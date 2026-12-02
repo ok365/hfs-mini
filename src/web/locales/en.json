@@ -15,7 +15,7 @@
     "mode_shared":  "Shared Port",
     "mode_dedicated":  "Dedicated Port",
     "btn_add_start":  "Add \u0026 Start",
-    "routes_title":  "Mounted Services",
+    "routes_title":  "Shared Folders",
     "col_prefix":  "Prefix / URL",
     "col_path":  "Local Path",
     "col_mode":  "Mode",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Source Code",
     "app_exited_msg":  "HFS Mini has exited. You may close this page.",
     "btn_quit_app":  "Quit App",
-    "nav_website":  "Website"
+    "nav_website":  "Website",
+    "btn_copy_link":  "Copy Link"
 }

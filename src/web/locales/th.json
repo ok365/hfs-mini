@@ -15,7 +15,7 @@
     "mode_shared":  "พอร์ตรวม",
     "mode_dedicated":  "พอร์ตแยก",
     "btn_add_start":  "เพิ่มและเริ่ม",
-    "routes_title":  "บริการที่เชื่อมต่อ",
+    "routes_title":  "โฟลเดอร์ที่แชร์",
     "col_prefix":  "คำนำหน้า / URL",
     "col_path":  "พาธในเครื่อง",
     "col_mode":  "โหมด",
@@ -99,5 +99,6 @@
     "footer_source_code":  "ซอร์สโค้ด",
     "app_exited_msg":  "HFS Mini ออกจากโปรแกรมแล้ว คุณสามารถปิดหน้านี้ได้",
     "btn_quit_app":  "ออกจากโปรแกรม",
-    "nav_website":  "เว็บไซต์"
+    "nav_website":  "เว็บไซต์",
+    "btn_copy_link":  "คัดลอกลิงก์"
 }

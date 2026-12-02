@@ -15,7 +15,7 @@
     "mode_shared":  "공유 포트",
     "mode_dedicated":  "전용 포트",
     "btn_add_start":  "추가 및 시작",
-    "routes_title":  "마운트된 서비스",
+    "routes_title":  "공유된 폴더",
     "col_prefix":  "경로 / URL",
     "col_path":  "로컬 경로",
     "col_mode":  "모드",
@@ -99,5 +99,6 @@
     "footer_source_code":  "소스 코드",
     "app_exited_msg":  "HFS Mini가 종료되었습니다. 이 페이지를 닫으셔도 됩니다.",
     "btn_quit_app":  "프로그램 종료",
-    "nav_website":  "웹사이트"
+    "nav_website":  "웹사이트",
+    "btn_copy_link":  "링크 복사"
 }

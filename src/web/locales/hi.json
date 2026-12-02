@@ -15,7 +15,7 @@
     "mode_shared":  "साझा पोर्ट",
     "mode_dedicated":  "समर्पित पोर्ट",
     "btn_add_start":  "जोड़ें और शुरू करें",
-    "routes_title":  "माउंट की गई सेवाएं",
+    "routes_title":  "साझा फ़ोल्डर",
     "col_prefix":  "उपसर्ग / URL",
     "col_path":  "स्थानीय पथ",
     "col_mode":  "मोड",
@@ -99,5 +99,6 @@
     "footer_source_code":  "सोर्स कोड",
     "app_exited_msg":  "HFS Mini बंद हो गया है। आप इस पृष्ठ को बंद कर सकते हैं।",
     "btn_quit_app":  "ऐप बंद करें",
-    "nav_website":  "वेबसाइट"
+    "nav_website":  "वेबसाइट",
+    "btn_copy_link":  "लिंक कॉपी करें"
 }

@@ -15,7 +15,7 @@
     "mode_shared":  "منفذ مشترك",
     "mode_dedicated":  "منفذ مخصص",
     "btn_add_start":  "إضافة وتشغيل",
-    "routes_title":  "الخدمات المثبتة",
+    "routes_title":  "المجلدات المشتركة",
     "col_prefix":  "البادئة / الرابط",
     "col_path":  "المسار المحلي",
     "col_mode":  "الوضع",
@@ -99,5 +99,6 @@
     "footer_source_code":  "الكود المصدري",
     "app_exited_msg":  "تم إنهاء HFS Mini. يمكنك إغلاق هذه الصفحة.",
     "btn_quit_app":  "إنهاء البرنامج",
-    "nav_website":  "الموقع"
+    "nav_website":  "الموقع",
+    "btn_copy_link":  "نسخ الرابط"
 }

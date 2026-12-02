@@ -15,7 +15,7 @@
     "mode_shared":  "共有ポート",
     "mode_dedicated":  "専用ポート",
     "btn_add_start":  "追加して起動",
-    "routes_title":  "マウント済みサービス",
+    "routes_title":  "共有フォルダー",
     "col_prefix":  "プレフィックス / URL",
     "col_path":  "ローカルパス",
     "col_mode":  "モード",
@@ -99,5 +99,6 @@
     "footer_source_code":  "ソースコード",
     "app_exited_msg":  "HFS Mini を終了しました。このページを閉じて構いません。",
     "btn_quit_app":  "終了",
-    "nav_website":  "公式サイト"
+    "nav_website":  "公式サイト",
+    "btn_copy_link":  "リンクをコピー"
 }

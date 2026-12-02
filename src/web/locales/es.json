@@ -15,7 +15,7 @@
     "mode_shared":  "Puerto compartido",
     "mode_dedicated":  "Puerto dedicado",
     "btn_add_start":  "Añadir e iniciar",
-    "routes_title":  "Servicios montados",
+    "routes_title":  "Carpetas compartidas",
     "col_prefix":  "Prefijo / URL",
     "col_path":  "Ruta local",
     "col_mode":  "Modo",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Código fuente",
     "app_exited_msg":  "HFS Mini se ha cerrado. Puedes cerrar esta página.",
     "btn_quit_app":  "Salir",
-    "nav_website":  "Sitio web"
+    "nav_website":  "Sitio web",
+    "btn_copy_link":  "Copiar enlace"
 }

@@ -15,7 +15,7 @@
     "mode_shared":  "Paylaşılan Port",
     "mode_dedicated":  "Özel Port",
     "btn_add_start":  "Ekle ve Başlat",
-    "routes_title":  "Bağlı Hizmetler",
+    "routes_title":  "Paylaşılan Klasörler",
     "col_prefix":  "Ön Ek / URL",
     "col_path":  "Yerel Yol",
     "col_mode":  "Mod",
@@ -99,5 +99,6 @@
     "footer_source_code":  "Kaynak Kodu",
     "app_exited_msg":  "HFS Mini kapatıldı. Bu sayfayı kapatabilirsiniz.",
     "btn_quit_app":  "Çıkış",
-    "nav_website":  "Web Sitesi"
+    "nav_website":  "Web Sitesi",
+    "btn_copy_link":  "Bağlantıyı Kopyala"
 }

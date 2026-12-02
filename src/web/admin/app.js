@@ -82,8 +82,22 @@
     return useHTTPS ? { proto: 'https', port: state.https_port } : { proto: 'http', port: state.main_port };
   }
 
-  function routeURL(r) {
-    var ip = document.getElementById('ipPreviewSelect').value || '127.0.0.1';
+  function isLoopbackIP(ip) {
+    return !ip || ip === '127.0.0.1' || ip === 'localhost' || ip === '::1' || ip.indexOf('127.') === 0;
+  }
+
+  function shareIP() {
+    var sel = document.getElementById('ipPreviewSelect').value;
+    if (!isLoopbackIP(sel)) return sel;
+    var ips = (state && state.ips) || [];
+    for (var i = 0; i < ips.length; i++) {
+      if (!isLoopbackIP(ips[i])) return ips[i];
+    }
+    return sel || '127.0.0.1';
+  }
+
+  function routeURL(r, overrideIP) {
+    var ip = overrideIP || document.getElementById('ipPreviewSelect').value || '127.0.0.1';
     if (r.mode === 'dedicated') {
       var port = r.actual_port || r.port || state.main_port;
       return 'http://' + ip + ':' + port + '/';
@@ -122,7 +136,7 @@
         '<td><div class="ops">' +
           '<button type="button" data-act="open" data-id="' + r.id + '">' + escapeHTML(t('btn_open_url')) + '</button>' +
           '<button type="button" data-act="reveal" data-id="' + r.id + '">' + escapeHTML(t('btn_open_dir')) + '</button>' +
-          '<button type="button" data-act="copy" data-id="' + r.id + '">' + escapeHTML(t('btn_copy')) + '</button>' +
+          '<button type="button" data-act="copy" data-id="' + r.id + '">' + escapeHTML(t('btn_copy_link')) + '</button>' +
           '<button type="button" data-act="qr" data-id="' + r.id + '">' + escapeHTML(t('show_qr')) + '</button>' +
           '<button type="button" data-act="toggle" data-id="' + r.id + '">' + escapeHTML(r.enabled ? t('btn_stop') : t('btn_start')) + '</button>' +
           '<button type="button" data-act="edit" data-id="' + r.id + '">' + escapeHTML(t('btn_edit')) + '</button>' +
@@ -186,7 +200,12 @@
       o.value = ip; o.textContent = ip;
       ipSel.appendChild(o);
     });
-    if (prev && (data.ips || []).indexOf(prev) > -1) ipSel.value = prev;
+    if (prev && (data.ips || []).indexOf(prev) > -1) {
+      ipSel.value = prev;
+    } else {
+      var firstLan = (data.ips || []).find(function (ip) { return !isLoopbackIP(ip); });
+      if (firstLan) ipSel.value = firstLan;
+    }
     renderRoutes();
   }
 
@@ -340,7 +359,7 @@
     } else if (act === 'reveal') {
       api('routes/' + id + '/reveal', { method: 'POST' }).catch(function (e) { toast(e.message); });
     } else if (act === 'copy') {
-      copyText(routeURL(route));
+      copyText(routeURL(route, shareIP()));
       toast(t('copied_ok'));
     } else if (act === 'qr') {
       openQrModal(id);
