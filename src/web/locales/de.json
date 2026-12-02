@@ -10,13 +10,13 @@
     "lang_label":  "Sprache",
     "add_path_title":  "Ordner oder Datei hinzufügen",
     "path_placeholder":  "Ordner- oder Dateipfad einfügen",
-    "paste_auto_start":  "Nach Einfügen automatisch starten",
-    "auto_open_page":  "Seite automatisch öffnen",
+    "paste_auto_start":  "Freigabe beim Einfügen starten",
+    "auto_open_page":  "Link nach Freigabe öffnen",
     "mode_shared":  "Gemeinsamer Port",
     "mode_dedicated":  "Eigener Port",
     "btn_add_start":  "Hinzufügen \u0026 Starten",
     "routes_title":  "Freigegebene Ordner",
-    "col_prefix":  "Präfix / URL",
+    "col_prefix":  "Ordner / Zugriffs-URL",
     "col_path":  "Lokaler Pfad",
     "col_mode":  "Modus",
     "col_port":  "Port",
@@ -34,7 +34,7 @@
     "btn_save":  "Speichern",
     "btn_cancel":  "Abbrechen",
     "btn_open_app_dir":  "Programmordner",
-    "settings_title":  "Globale Einstellungen",
+    "settings_title":  "Servereinstellungen",
     "start_port":  "Standard-Startport",
     "admin_path":  "Versteckter Admin-Pfad",
     "admin_allow_remote":  "Fernzugriff auf Admin-UI erlauben",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini wurde beendet. Sie können diese Seite schließen.",
     "btn_quit_app":  "Beenden",
     "nav_website":  "Website",
-    "btn_copy_link":  "Link kopieren"
+    "btn_copy_link":  "Link kopieren",
+    "btn_more":  "Mehr"
 }

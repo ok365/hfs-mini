@@ -10,13 +10,13 @@
     "lang_label":  "語言",
     "add_path_title":  "快速新增資料夾或檔案",
     "path_placeholder":  "貼上或輸入資料夾/檔案路徑",
-    "paste_auto_start":  "貼上後自動啟動",
-    "auto_open_page":  "啟動後自動開啟",
+    "paste_auto_start":  "貼上後自動啟動共享",
+    "auto_open_page":  "啟動共享後自動造訪連結",
     "mode_shared":  "單連接埠聚合",
     "mode_dedicated":  "獨立連接埠",
     "btn_add_start":  "新增並啟動",
     "routes_title":  "已共享的資料夾",
-    "col_prefix":  "路由前綴 / 位址",
+    "col_prefix":  "資料夾名稱 / 存取連結",
     "col_path":  "本地路徑",
     "col_mode":  "模式",
     "col_port":  "連接埠",
@@ -34,7 +34,7 @@
     "btn_save":  "儲存",
     "btn_cancel":  "取消",
     "btn_open_app_dir":  "開啟程式目錄",
-    "settings_title":  "全域設定",
+    "settings_title":  "伺服器設定",
     "start_port":  "預設起始連接埠",
     "admin_path":  "管理端隱藏路徑",
     "admin_allow_remote":  "允許非本機 IP 存取管理端",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini 已結束，您可以關閉此頁面。",
     "btn_quit_app":  "結束程式",
     "nav_website":  "網站",
-    "btn_copy_link":  "複製連結"
+    "btn_copy_link":  "複製連結",
+    "btn_more":  "更多"
 }

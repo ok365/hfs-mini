@@ -10,13 +10,13 @@
     "lang_label":  "言語",
     "add_path_title":  "フォルダまたはファイルを素早く追加",
     "path_placeholder":  "フォルダまたはファイルのパスを貼り付け",
-    "paste_auto_start":  "貼り付け後に自動起動",
-    "auto_open_page":  "起動後に自動で開く",
+    "paste_auto_start":  "貼り付け後に共有を自動開始",
+    "auto_open_page":  "共有開始後に自動で開く",
     "mode_shared":  "共有ポート",
     "mode_dedicated":  "専用ポート",
     "btn_add_start":  "追加して起動",
     "routes_title":  "共有フォルダー",
-    "col_prefix":  "プレフィックス / URL",
+    "col_prefix":  "フォルダー名 / アクセスURL",
     "col_path":  "ローカルパス",
     "col_mode":  "モード",
     "col_port":  "ポート",
@@ -34,7 +34,7 @@
     "btn_save":  "保存",
     "btn_cancel":  "キャンセル",
     "btn_open_app_dir":  "プログラムフォルダ",
-    "settings_title":  "全体設定",
+    "settings_title":  "サーバー設定",
     "start_port":  "開始ポート",
     "admin_path":  "管理画面の隠しパス",
     "admin_allow_remote":  "ローカル以外からの管理画面アクセスを許可",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini を終了しました。このページを閉じて構いません。",
     "btn_quit_app":  "終了",
     "nav_website":  "公式サイト",
-    "btn_copy_link":  "リンクをコピー"
+    "btn_copy_link":  "リンクをコピー",
+    "btn_more":  "その他"
 }

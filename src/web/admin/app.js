@@ -119,16 +119,42 @@
       return;
     }
     empty.style.display = 'none';
+    var ips = (state && state.ips) || ['127.0.0.1'];
+    var selIp = document.getElementById('ipPreviewSelect').value;
+    var localIp = ips.find(function (ip) { return isLoopbackIP(ip); }) || '127.0.0.1';
+    var lanIps = ips.filter(function (ip) { return !isLoopbackIP(ip); });
+    if (!isLoopbackIP(selIp) && lanIps.indexOf(selIp) > 0) {
+      lanIps = [selIp].concat(lanIps.filter(function (ip) { return ip !== selIp; }));
+    }
+
     var html = '';
     state.routes.forEach(function (r) {
-      var url = routeURL(r);
+      var u1 = routeURL(r, localIp);
+      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a></div>';
+      if (lanIps.length > 0) {
+        var u2 = routeURL(r, lanIps[0]);
+        var moreHtml = '';
+        if (lanIps.length > 1) {
+          var allIps = [localIp].concat(lanIps);
+          var popRows = allIps.map(function (ip) {
+            var u = routeURL(r, ip);
+            return '<div class="url-pop-item"><a href="' + escapeHTML(u) + '" target="_blank" rel="noopener">' + escapeHTML(u) + '</a>' +
+              '<button type="button" class="mini-copy" data-url="' + escapeHTML(u) + '">' + escapeHTML(t('btn_copy')) + '</button></div>';
+          }).join('');
+          moreHtml = '<div class="url-more"><button type="button" class="url-more-btn">' + escapeHTML(t('btn_more')) + ' (' + allIps.length + ')</button>' +
+            '<div class="url-more-pop">' + popRows + '</div></div>';
+        }
+        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + moreHtml + '</div>';
+      }
+      urlHtml += '</div>';
+
       var portShow = r.mode === 'dedicated' ? (r.actual_port || r.port) : state.main_port;
       var statusCls = r.enabled ? 'ok' : 'stop';
       var statusTxt = r.enabled ? t('status_running') : t('status_stopped');
       var modeTxt = r.mode === 'dedicated' ? t('mode_dedicated') : t('mode_shared');
       html += '<tr>' +
         '<td><div><strong>' + escapeHTML(r.mode === 'dedicated' ? '/' : '/' + r.prefix + '/') + '</strong></div>' +
-        '<small style="color:var(--muted)">' + escapeHTML(url) + '</small></td>' +
+        urlHtml + '</td>' +
         '<td style="word-break:break-all;">' + escapeHTML(r.path) + '</td>' +
         '<td>' + escapeHTML(modeTxt) + '</td>' +
         '<td>' + portShow + '</td>' +
@@ -139,8 +165,11 @@
           '<button type="button" data-act="copy" data-id="' + r.id + '">' + escapeHTML(t('btn_copy_link')) + '</button>' +
           '<button type="button" data-act="qr" data-id="' + r.id + '">' + escapeHTML(t('show_qr')) + '</button>' +
           '<button type="button" data-act="toggle" data-id="' + r.id + '">' + escapeHTML(r.enabled ? t('btn_stop') : t('btn_start')) + '</button>' +
-          '<button type="button" data-act="edit" data-id="' + r.id + '">' + escapeHTML(t('btn_edit')) + '</button>' +
           '<button type="button" class="danger" data-act="del" data-id="' + r.id + '">' + escapeHTML(t('btn_delete')) + '</button>' +
+          '<div class="ops-more">' +
+            '<button type="button" class="ops-more-btn">' + escapeHTML(t('btn_more')) + ' ▾</button>' +
+            '<div class="ops-more-pop"><button type="button" data-act="edit" data-id="' + r.id + '">' + escapeHTML(t('btn_edit')) + '</button></div>' +
+          '</div>' +
         '</div></td>' +
       '</tr>';
     });
@@ -345,9 +374,33 @@
     }).catch(function (e) { toast(e.message); });
   });
 
+  function closeAllMenus(except) {
+    document.querySelectorAll('.url-more.open, .ops-more.open').forEach(function (el) {
+      if (el !== except) el.classList.remove('open');
+    });
+  }
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('.url-more, .ops-more')) closeAllMenus(null);
+  });
+
   document.getElementById('routesTbody').addEventListener('click', function (e) {
-    var btn = e.target;
+    var miniCopy = e.target.closest ? e.target.closest('.mini-copy') : null;
+    if (miniCopy) {
+      copyText(miniCopy.getAttribute('data-url') || '');
+      toast(t('copied_ok'));
+      return;
+    }
+    var moreBtn = e.target.closest ? e.target.closest('.url-more-btn, .ops-more-btn') : null;
+    if (moreBtn) {
+      var wrap = moreBtn.parentElement;
+      var wasOpen = wrap.classList.contains('open');
+      closeAllMenus(wrap);
+      wrap.classList.toggle('open', !wasOpen);
+      return;
+    }
+    var btn = e.target.closest ? e.target.closest('button[data-act]') : e.target;
     if (!btn || !btn.getAttribute) return;
+    closeAllMenus(null);
     var act = btn.getAttribute('data-act');
     var id = btn.getAttribute('data-id');
     if (!act || !id) return;

@@ -10,13 +10,13 @@
     "lang_label":  "اللغة",
     "add_path_title":  "إضافة مجلد أو ملف",
     "path_placeholder":  "الصق مسار المجلد أو الملف",
-    "paste_auto_start":  "تشغيل تلقائي بعد اللصق",
-    "auto_open_page":  "فتح الصفحة تلقائياً",
+    "paste_auto_start":  "بدء المشاركة تلقائياً عند اللصق",
+    "auto_open_page":  "فتح الرابط تلقائياً بعد المشاركة",
     "mode_shared":  "منفذ مشترك",
     "mode_dedicated":  "منفذ مخصص",
     "btn_add_start":  "إضافة وتشغيل",
     "routes_title":  "المجلدات المشتركة",
-    "col_prefix":  "البادئة / الرابط",
+    "col_prefix":  "المجلد / رابط الوصول",
     "col_path":  "المسار المحلي",
     "col_mode":  "الوضع",
     "col_port":  "المنفذ",
@@ -34,7 +34,7 @@
     "btn_save":  "حفظ",
     "btn_cancel":  "إلغاء",
     "btn_open_app_dir":  "مجلد البرنامج",
-    "settings_title":  "الإعدادات العامة",
+    "settings_title":  "إعدادات الخادم",
     "start_port":  "المنفذ الافتراضي للبداية",
     "admin_path":  "مسار الإدارة المخفي",
     "admin_allow_remote":  "السماح بالوصول عن بُعد للوحة الإدارة",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "تم إنهاء HFS Mini. يمكنك إغلاق هذه الصفحة.",
     "btn_quit_app":  "إنهاء البرنامج",
     "nav_website":  "الموقع",
-    "btn_copy_link":  "نسخ الرابط"
+    "btn_copy_link":  "نسخ الرابط",
+    "btn_more":  "المزيد"
 }

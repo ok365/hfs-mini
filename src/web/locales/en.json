@@ -10,13 +10,13 @@
     "lang_label":  "Language",
     "add_path_title":  "Quick Add Directory or File",
     "path_placeholder":  "Paste folder or file path",
-    "paste_auto_start":  "Auto start after paste",
-    "auto_open_page":  "Auto open page",
+    "paste_auto_start":  "Auto-start sharing on paste",
+    "auto_open_page":  "Auto-open link after sharing",
     "mode_shared":  "Shared Port",
     "mode_dedicated":  "Dedicated Port",
     "btn_add_start":  "Add \u0026 Start",
     "routes_title":  "Shared Folders",
-    "col_prefix":  "Prefix / URL",
+    "col_prefix":  "Folder / Access URL",
     "col_path":  "Local Path",
     "col_mode":  "Mode",
     "col_port":  "Port",
@@ -34,7 +34,7 @@
     "btn_save":  "Save",
     "btn_cancel":  "Cancel",
     "btn_open_app_dir":  "Program Folder",
-    "settings_title":  "Global Settings",
+    "settings_title":  "Server Settings",
     "start_port":  "Default Start Port",
     "admin_path":  "Admin Hidden Path",
     "admin_allow_remote":  "Allow non-localhost access to Admin UI",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini has exited. You may close this page.",
     "btn_quit_app":  "Quit App",
     "nav_website":  "Website",
-    "btn_copy_link":  "Copy Link"
+    "btn_copy_link":  "Copy Link",
+    "btn_more":  "More"
 }

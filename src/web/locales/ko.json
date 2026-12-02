@@ -10,13 +10,13 @@
     "lang_label":  "언어",
     "add_path_title":  "폴더 또는 파일 빠른 추가",
     "path_placeholder":  "폴더 또는 파일 경로 붙여넣기",
-    "paste_auto_start":  "붙여넣기 후 자동 시작",
-    "auto_open_page":  "시작 후 자동 열기",
+    "paste_auto_start":  "붙여넣기 후 공유 자동 시작",
+    "auto_open_page":  "공유 시작 후 자동 열기",
     "mode_shared":  "공유 포트",
     "mode_dedicated":  "전용 포트",
     "btn_add_start":  "추가 및 시작",
     "routes_title":  "공유된 폴더",
-    "col_prefix":  "경로 / URL",
+    "col_prefix":  "폴더명 / 접속 URL",
     "col_path":  "로컬 경로",
     "col_mode":  "모드",
     "col_port":  "포트",
@@ -34,7 +34,7 @@
     "btn_save":  "저장",
     "btn_cancel":  "취소",
     "btn_open_app_dir":  "프로그램 폴더",
-    "settings_title":  "전역 설정",
+    "settings_title":  "서버 설정",
     "start_port":  "기본 시작 포트",
     "admin_path":  "관리자 숨김 경로",
     "admin_allow_remote":  "외부 IP에서 관리 화면 접근 허용",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini가 종료되었습니다. 이 페이지를 닫으셔도 됩니다.",
     "btn_quit_app":  "프로그램 종료",
     "nav_website":  "웹사이트",
-    "btn_copy_link":  "링크 복사"
+    "btn_copy_link":  "링크 복사",
+    "btn_more":  "더보기"
 }

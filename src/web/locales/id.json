@@ -10,13 +10,13 @@
     "lang_label":  "Bahasa",
     "add_path_title":  "Tambah Folder atau File",
     "path_placeholder":  "Tempel jalur folder atau file",
-    "paste_auto_start":  "Mulai otomatis setelah menempel",
-    "auto_open_page":  "Buka halaman otomatis",
+    "paste_auto_start":  "Mulai berbagi saat ditempel",
+    "auto_open_page":  "Buka tautan setelah dimulai",
     "mode_shared":  "Port Bersama",
     "mode_dedicated":  "Port Khusus",
     "btn_add_start":  "Tambah \u0026 Mulai",
     "routes_title":  "Folder Bersama",
-    "col_prefix":  "Prefiks / URL",
+    "col_prefix":  "Folder / Tautan Akses",
     "col_path":  "Jalur Lokal",
     "col_mode":  "Mode",
     "col_port":  "Port",
@@ -34,7 +34,7 @@
     "btn_save":  "Simpan",
     "btn_cancel":  "Batal",
     "btn_open_app_dir":  "Folder Program",
-    "settings_title":  "Pengaturan Global",
+    "settings_title":  "Pengaturan Server",
     "start_port":  "Port Awal Default",
     "admin_path":  "Jalur Tersembunyi Admin",
     "admin_allow_remote":  "Izinkan akses jarak jauh ke Panel Admin",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini telah keluar. Anda dapat menutup halaman ini.",
     "btn_quit_app":  "Keluar",
     "nav_website":  "Situs Web",
-    "btn_copy_link":  "Salin Tautan"
+    "btn_copy_link":  "Salin Tautan",
+    "btn_more":  "Lainnya"
 }

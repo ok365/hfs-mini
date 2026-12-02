@@ -10,13 +10,13 @@
     "lang_label":  "Taal",
     "add_path_title":  "Map of bestand toevoegen",
     "path_placeholder":  "Plak map- of bestandspad",
-    "paste_auto_start":  "Automatisch starten na plakken",
-    "auto_open_page":  "Pagina automatisch openen",
+    "paste_auto_start":  "Delen starten na plakken",
+    "auto_open_page":  "Link openen na starten",
     "mode_shared":  "Gedeelde poort",
     "mode_dedicated":  "Eigen poort",
     "btn_add_start":  "Toevoegen \u0026 Starten",
     "routes_title":  "Gedeelde mappen",
-    "col_prefix":  "Voorvoegsel / URL",
+    "col_prefix":  "Mapnaam / Toegangs-URL",
     "col_path":  "Lokaal pad",
     "col_mode":  "Modus",
     "col_port":  "Poort",
@@ -34,7 +34,7 @@
     "btn_save":  "Opslaan",
     "btn_cancel":  "Annuleren",
     "btn_open_app_dir":  "Programmabestand",
-    "settings_title":  "Algemene instellingen",
+    "settings_title":  "Serverinstellingen",
     "start_port":  "Standaard startpoort",
     "admin_path":  "Verborgen beheerpad",
     "admin_allow_remote":  "Externe toegang tot beheerpaneel toestaan",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini is afgesloten. U kunt deze pagina sluiten.",
     "btn_quit_app":  "Afsluiten",
     "nav_website":  "Website",
-    "btn_copy_link":  "Link kopiëren"
+    "btn_copy_link":  "Link kopiëren",
+    "btn_more":  "Meer"
 }

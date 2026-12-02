@@ -10,13 +10,13 @@
     "lang_label":  "Langue",
     "add_path_title":  "Ajouter un dossier ou fichier",
     "path_placeholder":  "Coller le chemin du dossier ou fichier",
-    "paste_auto_start":  "Démarrer après collage",
-    "auto_open_page":  "Ouvrir automatiquement",
+    "paste_auto_start":  "Démarrer le partage au collage",
+    "auto_open_page":  "Ouvrir le lien après partage",
     "mode_shared":  "Port partagé",
     "mode_dedicated":  "Port dédié",
     "btn_add_start":  "Ajouter et démarrer",
     "routes_title":  "Dossiers partagés",
-    "col_prefix":  "Préfixe / URL",
+    "col_prefix":  "Dossier / Lien d\u0027accès",
     "col_path":  "Chemin local",
     "col_mode":  "Mode",
     "col_port":  "Port",
@@ -34,7 +34,7 @@
     "btn_save":  "Enregistrer",
     "btn_cancel":  "Annuler",
     "btn_open_app_dir":  "Dossier du programme",
-    "settings_title":  "Paramètres généraux",
+    "settings_title":  "Paramètres du serveur",
     "start_port":  "Port initial par défaut",
     "admin_path":  "Chemin caché d\u0027administration",
     "admin_allow_remote":  "Autoriser l\u0027accès distant à l\u0027administration",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini a quitté. Vous pouvez fermer cette page.",
     "btn_quit_app":  "Quitter",
     "nav_website":  "Site web",
-    "btn_copy_link":  "Copier le lien"
+    "btn_copy_link":  "Copier le lien",
+    "btn_more":  "Plus"
 }

@@ -10,13 +10,13 @@
     "lang_label":  "Dil",
     "add_path_title":  "Klasör veya Dosya Ekle",
     "path_placeholder":  "Klasör veya dosya yolunu yapıştırın",
-    "paste_auto_start":  "Yapıştırınca otomatik başlat",
-    "auto_open_page":  "Sayfayı otomatik aç",
+    "paste_auto_start":  "Yapıştırınca paylaşımı başlat",
+    "auto_open_page":  "Paylaşım başlayınca bağlantıyı aç",
     "mode_shared":  "Paylaşılan Port",
     "mode_dedicated":  "Özel Port",
     "btn_add_start":  "Ekle ve Başlat",
     "routes_title":  "Paylaşılan Klasörler",
-    "col_prefix":  "Ön Ek / URL",
+    "col_prefix":  "Klasör / Erişim Bağlantısı",
     "col_path":  "Yerel Yol",
     "col_mode":  "Mod",
     "col_port":  "Port",
@@ -34,7 +34,7 @@
     "btn_save":  "Kaydet",
     "btn_cancel":  "İptal",
     "btn_open_app_dir":  "Program Klasörü",
-    "settings_title":  "Genel Ayarlar",
+    "settings_title":  "Sunucu Ayarları",
     "start_port":  "Varsayılan Başlangıç Portu",
     "admin_path":  "Gizli Yönetim Yolu",
     "admin_allow_remote":  "Yönetim paneline uzak erişime izin ver",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini kapatıldı. Bu sayfayı kapatabilirsiniz.",
     "btn_quit_app":  "Çıkış",
     "nav_website":  "Web Sitesi",
-    "btn_copy_link":  "Bağlantıyı Kopyala"
+    "btn_copy_link":  "Bağlantıyı Kopyala",
+    "btn_more":  "Diğer"
 }

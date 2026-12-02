@@ -10,13 +10,13 @@
     "lang_label":  "Ngôn ngữ",
     "add_path_title":  "Thêm thư mục hoặc tệp",
     "path_placeholder":  "Dán đường dẫn thư mục hoặc tệp",
-    "paste_auto_start":  "Tự chạy sau khi dán",
-    "auto_open_page":  "Tự động mở trang",
+    "paste_auto_start":  "Tự động chia sẻ khi dán",
+    "auto_open_page":  "Tự mở liên kết sau khi bật",
     "mode_shared":  "Cổng dùng chung",
     "mode_dedicated":  "Cổng riêng",
     "btn_add_start":  "Thêm \u0026 Chạy",
     "routes_title":  "Thư mục đã chia sẻ",
-    "col_prefix":  "Tiền tố / URL",
+    "col_prefix":  "Thư mục / Liên kết truy cập",
     "col_path":  "Đường dẫn cục bộ",
     "col_mode":  "Chế độ",
     "col_port":  "Cổng",
@@ -34,7 +34,7 @@
     "btn_save":  "Lưu",
     "btn_cancel":  "Hủy",
     "btn_open_app_dir":  "Thư mục chương trình",
-    "settings_title":  "Cài đặt chung",
+    "settings_title":  "Cài đặt máy chủ",
     "start_port":  "Cổng bắt đầu mặc định",
     "admin_path":  "Đường dẫn ẩn quản lý",
     "admin_allow_remote":  "Cho phép truy cập quản lý từ xa",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini đã thoát. Bạn có thể đóng trang này.",
     "btn_quit_app":  "Thoát",
     "nav_website":  "Trang web",
-    "btn_copy_link":  "Sao chép liên kết"
+    "btn_copy_link":  "Sao chép liên kết",
+    "btn_more":  "Thêm"
 }

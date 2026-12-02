@@ -10,13 +10,13 @@
     "lang_label":  "भाषा",
     "add_path_title":  "फ़ोल्डर या फ़ाइल जोड़ें",
     "path_placeholder":  "फ़ोल्डर या फ़ाइल का पथ पेस्ट करें",
-    "paste_auto_start":  "पेस्ट करने के बाद स्वतः प्रारंभ",
-    "auto_open_page":  "पेज स्वतः खोलें",
+    "paste_auto_start":  "पेस्ट करने पर शेयरिंग शुरू करें",
+    "auto_open_page":  "शुरू होने पर लिंक खोलें",
     "mode_shared":  "साझा पोर्ट",
     "mode_dedicated":  "समर्पित पोर्ट",
     "btn_add_start":  "जोड़ें और शुरू करें",
     "routes_title":  "साझा फ़ोल्डर",
-    "col_prefix":  "उपसर्ग / URL",
+    "col_prefix":  "फ़ोल्डर / एक्सेस लिंक",
     "col_path":  "स्थानीय पथ",
     "col_mode":  "मोड",
     "col_port":  "पोर्ट",
@@ -34,7 +34,7 @@
     "btn_save":  "सहेजें",
     "btn_cancel":  "रद्द करें",
     "btn_open_app_dir":  "प्रोग्राम फ़ोल्डर",
-    "settings_title":  "वैश्विक सेटिंग्स",
+    "settings_title":  "सर्वर सेटिंग्स",
     "start_port":  "डिफ़ॉल्ट प्रारंभिक पोर्ट",
     "admin_path":  "छिपा हुआ एडमिन पथ",
     "admin_allow_remote":  "एडमिन पैनल तक रिमोट एक्सेस की अनुमति दें",
@@ -100,5 +100,6 @@
     "app_exited_msg":  "HFS Mini बंद हो गया है। आप इस पृष्ठ को बंद कर सकते हैं।",
     "btn_quit_app":  "ऐप बंद करें",
     "nav_website":  "वेबसाइट",
-    "btn_copy_link":  "लिंक कॉपी करें"
+    "btn_copy_link":  "लिंक कॉपी करें",
+    "btn_more":  "अधिक"
 }
