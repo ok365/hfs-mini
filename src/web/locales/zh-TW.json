@@ -14,7 +14,7 @@
     "auto_open_page":  "啟動共享後自動造訪連結",
     "mode_shared":  "單連接埠聚合",
     "mode_dedicated":  "獨立連接埠",
-    "btn_add_start":  "新增並啟動",
+    "btn_add_start":  "新增至共享資料夾",
     "routes_title":  "已共享的資料夾",
     "col_prefix":  "資料夾名稱 / 存取連結",
     "col_path":  "本地路徑",

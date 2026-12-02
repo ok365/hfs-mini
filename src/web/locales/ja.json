@@ -14,7 +14,7 @@
     "auto_open_page":  "共有開始後に自動で開く",
     "mode_shared":  "共有ポート",
     "mode_dedicated":  "専用ポート",
-    "btn_add_start":  "追加して起動",
+    "btn_add_start":  "共有フォルダーに追加",
     "routes_title":  "共有フォルダー",
     "col_prefix":  "フォルダー名 / アクセスURL",
     "col_path":  "ローカルパス",

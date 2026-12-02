@@ -36,7 +36,7 @@
         <option value="dedicated" data-i18n="mode_dedicated">Dedicated Port</option>
       </select>
       <input id="dedicatedPortInput" type="number" min="1" max="65535" placeholder="Port" style="width:96px;display:none;">
-      <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">Add &amp; Start</button>
+      <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">Add to Shared Folders</button>
     </div>
     <div class="quick-toggles">
       <label><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">Auto start after paste</span></label>
@@ -52,7 +52,6 @@
           <option value="http">HTTP</option>
           <option value="https">HTTPS</option>
         </select>
-        <select id="ipPreviewSelect"></select>
       </div>
     </div>
     <div class="table-wrap">
@@ -61,8 +60,7 @@
           <tr>
             <th data-sort="prefix" data-i18n="col_prefix">Folder / Access URL</th>
             <th data-i18n="col_path">Local Path</th>
-            <th data-i18n="col_mode">Mode</th>
-            <th data-i18n="col_port">Port</th>
+            <th><span data-i18n="col_port">Port</span> / <span data-i18n="col_mode">Mode</span></th>
             <th data-i18n="col_status">Status</th>
             <th data-i18n="col_actions">Actions</th>
           </tr>

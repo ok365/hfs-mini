@@ -87,17 +87,15 @@
   }
 
   function shareIP() {
-    var sel = document.getElementById('ipPreviewSelect').value;
-    if (!isLoopbackIP(sel)) return sel;
     var ips = (state && state.ips) || [];
     for (var i = 0; i < ips.length; i++) {
       if (!isLoopbackIP(ips[i])) return ips[i];
     }
-    return sel || '127.0.0.1';
+    return ips[0] || '127.0.0.1';
   }
 
   function routeURL(r, overrideIP) {
-    var ip = overrideIP || document.getElementById('ipPreviewSelect').value || '127.0.0.1';
+    var ip = overrideIP || shareIP();
     if (r.mode === 'dedicated') {
       var port = r.actual_port || r.port || state.main_port;
       return 'http://' + ip + ':' + port + '/';
@@ -110,6 +108,14 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  var COPY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></svg>';
+  var QR_SVG = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM9 2h5v5H9V2zm1.5 1.5v2h2v-2h-2zM2 9h5v5H2V9zm1.5 1.5v2h2v-2h-2zM9 9h2v2H9V9zm3 0h2v2h-2V9zm-1.5 2h2v3h-2v-3zm-1.5 1.5h1.5V14H9v-1.5zm3.5 0H14V14h-1.5v-1.5z"/></svg>';
+
+  function urlIconBtns(u, routeId, ip) {
+    return '<button type="button" class="url-icon-btn" data-copy-url="' + escapeHTML(u) + '" title="' + escapeHTML(t('btn_copy_link')) + '">' + COPY_SVG + '</button>' +
+      '<button type="button" class="url-icon-btn" data-qr-id="' + escapeHTML(routeId) + '" data-qr-ip="' + escapeHTML(ip) + '" title="' + escapeHTML(t('show_qr')) + '">' + QR_SVG + '</button>';
+  }
+
   function renderRoutes() {
     var tbody = document.getElementById('routesTbody');
     var empty = document.getElementById('emptyRoutes');
@@ -120,17 +126,13 @@
     }
     empty.style.display = 'none';
     var ips = (state && state.ips) || ['127.0.0.1'];
-    var selIp = document.getElementById('ipPreviewSelect').value;
     var localIp = ips.find(function (ip) { return isLoopbackIP(ip); }) || '127.0.0.1';
     var lanIps = ips.filter(function (ip) { return !isLoopbackIP(ip); });
-    if (!isLoopbackIP(selIp) && lanIps.indexOf(selIp) > 0) {
-      lanIps = [selIp].concat(lanIps.filter(function (ip) { return ip !== selIp; }));
-    }
 
     var html = '';
     state.routes.forEach(function (r) {
       var u1 = routeURL(r, localIp);
-      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a></div>';
+      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a>' + urlIconBtns(u1, r.id, localIp) + '</div>';
       if (lanIps.length > 0) {
         var u2 = routeURL(r, lanIps[0]);
         var moreHtml = '';
@@ -139,12 +141,12 @@
           var popRows = allIps.map(function (ip) {
             var u = routeURL(r, ip);
             return '<div class="url-pop-item"><a href="' + escapeHTML(u) + '" target="_blank" rel="noopener">' + escapeHTML(u) + '</a>' +
-              '<button type="button" class="mini-copy" data-url="' + escapeHTML(u) + '">' + escapeHTML(t('btn_copy')) + '</button></div>';
+              '<span style="display:inline-flex;gap:2px;flex-shrink:0;">' + urlIconBtns(u, r.id, ip) + '</span></div>';
           }).join('');
           moreHtml = '<div class="url-more"><button type="button" class="url-more-btn">' + escapeHTML(t('btn_more')) + ' (' + allIps.length + ')</button>' +
             '<div class="url-more-pop">' + popRows + '</div></div>';
         }
-        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + moreHtml + '</div>';
+        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + urlIconBtns(u2, r.id, lanIps[0]) + moreHtml + '</div>';
       }
       urlHtml += '</div>';
 
@@ -155,22 +157,21 @@
       html += '<tr>' +
         '<td><div><strong>' + escapeHTML(r.mode === 'dedicated' ? '/' : '/' + r.prefix + '/') + '</strong></div>' +
         urlHtml + '</td>' +
-        '<td><a href="#" class="path-link" data-act="reveal" data-id="' + r.id + '" title="' + escapeHTML(t('btn_open_dir')) + '">' +
+        '<td><a href="#" class="path-link" data-act="reveal" data-id="' + r.id + '" title="' + escapeHTML(t('btn_open_dir') + ': ' + r.path) + '">' +
           '<span>' + escapeHTML(r.path) + '</span>' +
           '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/></svg>' +
         '</a></td>' +
-        '<td>' + escapeHTML(modeTxt) + '</td>' +
-        '<td>' + portShow + '</td>' +
+        '<td><div><strong>' + portShow + '</strong></div><div><small style="color:var(--muted)">' + escapeHTML(modeTxt) + '</small></div></td>' +
         '<td><span class="badge ' + statusCls + '">' + escapeHTML(statusTxt) + '</span></td>' +
         '<td><div class="ops">' +
           '<button type="button" class="primary" data-act="open" data-id="' + r.id + '">' + escapeHTML(t('btn_open_url')) + '</button>' +
-          '<button type="button" data-act="copy" data-id="' + r.id + '">' + escapeHTML(t('btn_copy_link')) + '</button>' +
-          '<button type="button" data-act="qr" data-id="' + r.id + '">' + escapeHTML(t('show_qr')) + '</button>' +
           '<button type="button" data-act="toggle" data-id="' + r.id + '">' + escapeHTML(r.enabled ? t('btn_stop') : t('btn_start')) + '</button>' +
-          '<button type="button" class="danger" data-act="del" data-id="' + r.id + '">' + escapeHTML(t('btn_delete')) + '</button>' +
           '<div class="ops-more">' +
             '<button type="button" class="ops-more-btn">' + escapeHTML(t('btn_more')) + ' ▾</button>' +
-            '<div class="ops-more-pop"><button type="button" data-act="edit" data-id="' + r.id + '">' + escapeHTML(t('btn_edit')) + '</button></div>' +
+            '<div class="ops-more-pop">' +
+              '<button type="button" data-act="edit" data-id="' + r.id + '">' + escapeHTML(t('btn_edit')) + '</button>' +
+              '<button type="button" class="danger" data-act="del" data-id="' + r.id + '">' + escapeHTML(t('btn_delete')) + '</button>' +
+            '</div>' +
           '</div>' +
         '</div></td>' +
       '</tr>';
@@ -223,20 +224,6 @@
     document.getElementById('cacheWarn').style.display = s.cache_mode === 'strong' ? 'block' : 'none';
     document.getElementById('remoteWarn').style.display = s.admin_allow_remote ? 'block' : 'none';
 
-    var ipSel = document.getElementById('ipPreviewSelect');
-    var prev = ipSel.value;
-    ipSel.innerHTML = '';
-    (data.ips || ['127.0.0.1']).forEach(function (ip) {
-      var o = document.createElement('option');
-      o.value = ip; o.textContent = ip;
-      ipSel.appendChild(o);
-    });
-    if (prev && (data.ips || []).indexOf(prev) > -1) {
-      ipSel.value = prev;
-    } else {
-      var firstLan = (data.ips || []).find(function (ip) { return !isLoopbackIP(ip); });
-      if (firstLan) ipSel.value = firstLan;
-    }
     renderRoutes();
   }
 
@@ -386,10 +373,16 @@
   });
 
   document.getElementById('routesTbody').addEventListener('click', function (e) {
-    var miniCopy = e.target.closest ? e.target.closest('.mini-copy') : null;
-    if (miniCopy) {
-      copyText(miniCopy.getAttribute('data-url') || '');
+    var copyIcon = e.target.closest ? e.target.closest('.url-icon-btn[data-copy-url]') : null;
+    if (copyIcon) {
+      copyText(copyIcon.getAttribute('data-copy-url') || '');
       toast(t('copied_ok'));
+      return;
+    }
+    var qrIcon = e.target.closest ? e.target.closest('.url-icon-btn[data-qr-id]') : null;
+    if (qrIcon) {
+      closeAllMenus(null);
+      openQrModal(qrIcon.getAttribute('data-qr-id'), qrIcon.getAttribute('data-qr-ip'));
       return;
     }
     var moreBtn = e.target.closest ? e.target.closest('.url-more-btn, .ops-more-btn') : null;
@@ -411,7 +404,7 @@
     if (!route) return;
 
     if (act === 'open') {
-      window.open(routeURL(route), '_blank');
+      window.open(routeURL(route, shareIP()), '_blank');
     } else if (act === 'reveal') {
       api('routes/' + id + '/reveal', { method: 'POST' }).catch(function (e) { toast(e.message); });
     } else if (act === 'copy') {
@@ -473,7 +466,7 @@
     renderQRToImg(document.getElementById('qrModalImg'), u);
   }
 
-  function openQrModal(targetId) {
+  function openQrModal(targetId, overrideIP) {
     var tSel = document.getElementById('qrTargetSelect');
     tSel.innerHTML = '';
     var adminOpt = document.createElement('option');
@@ -495,8 +488,8 @@
       o.value = ip; o.textContent = ip;
       ipSel.appendChild(o);
     });
-    var previewIp = document.getElementById('ipPreviewSelect').value;
-    if (previewIp) ipSel.value = previewIp;
+    var chosenIp = overrideIP || shareIP();
+    if (chosenIp) ipSel.value = chosenIp;
 
     refreshQrModal();
     document.getElementById('qrModal').style.display = 'flex';
@@ -623,7 +616,6 @@
     }).catch(function (e) { toast(e.message); });
   });
 
-  document.getElementById('ipPreviewSelect').addEventListener('change', renderRoutes);
   document.getElementById('langSelect').addEventListener('change', function (e) {
     currentLang = e.target.value;
     localStorage.setItem('hfs_admin_lang', currentLang);

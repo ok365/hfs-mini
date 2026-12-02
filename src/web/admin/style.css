@@ -64,7 +64,15 @@ tr:last-child td { border-bottom: none; }
 .url-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 .url-link { color: var(--accent); text-decoration: none; word-break: break-all; }
 .url-link:hover { text-decoration: underline; }
-.path-link { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; word-break: break-all; }
+.url-icon-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 22px; height: 22px; padding: 0; border-radius: 5px;
+  background: transparent; border: 1px solid transparent; color: var(--muted); cursor: pointer; flex-shrink: 0;
+}
+.url-icon-btn:hover { background: var(--bg); border-color: var(--border); color: var(--accent); }
+.url-icon-btn svg { width: 13px; height: 13px; display: block; }
+.path-link { color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; max-width: 240px; }
+.path-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .path-link:hover { color: var(--accent); text-decoration: underline; }
 .path-link svg { width: 13px; height: 13px; flex-shrink: 0; opacity: 0.65; }
 .path-link:hover svg { opacity: 1; }

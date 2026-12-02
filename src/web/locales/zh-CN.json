@@ -14,7 +14,7 @@
     "auto_open_page":  "启动共享后自动访问链接",
     "mode_shared":  "单端口聚合",
     "mode_dedicated":  "独立端口",
-    "btn_add_start":  "添加并启动",
+    "btn_add_start":  "添加到共享文件夹",
     "routes_title":  "已共享的文件夹",
     "col_prefix":  "文件夹名 / 访问链接",
     "col_path":  "本地路径",
