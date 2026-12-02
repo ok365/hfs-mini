@@ -155,13 +155,15 @@
       html += '<tr>' +
         '<td><div><strong>' + escapeHTML(r.mode === 'dedicated' ? '/' : '/' + r.prefix + '/') + '</strong></div>' +
         urlHtml + '</td>' +
-        '<td style="word-break:break-all;">' + escapeHTML(r.path) + '</td>' +
+        '<td><a href="#" class="path-link" data-act="reveal" data-id="' + r.id + '" title="' + escapeHTML(t('btn_open_dir')) + '">' +
+          '<span>' + escapeHTML(r.path) + '</span>' +
+          '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/></svg>' +
+        '</a></td>' +
         '<td>' + escapeHTML(modeTxt) + '</td>' +
         '<td>' + portShow + '</td>' +
         '<td><span class="badge ' + statusCls + '">' + escapeHTML(statusTxt) + '</span></td>' +
         '<td><div class="ops">' +
-          '<button type="button" data-act="open" data-id="' + r.id + '">' + escapeHTML(t('btn_open_url')) + '</button>' +
-          '<button type="button" data-act="reveal" data-id="' + r.id + '">' + escapeHTML(t('btn_open_dir')) + '</button>' +
+          '<button type="button" class="primary" data-act="open" data-id="' + r.id + '">' + escapeHTML(t('btn_open_url')) + '</button>' +
           '<button type="button" data-act="copy" data-id="' + r.id + '">' + escapeHTML(t('btn_copy_link')) + '</button>' +
           '<button type="button" data-act="qr" data-id="' + r.id + '">' + escapeHTML(t('show_qr')) + '</button>' +
           '<button type="button" data-act="toggle" data-id="' + r.id + '">' + escapeHTML(r.enabled ? t('btn_stop') : t('btn_start')) + '</button>' +
@@ -398,8 +400,9 @@
       wrap.classList.toggle('open', !wasOpen);
       return;
     }
-    var btn = e.target.closest ? e.target.closest('button[data-act]') : e.target;
+    var btn = e.target.closest ? e.target.closest('[data-act]') : e.target;
     if (!btn || !btn.getAttribute) return;
+    if (btn.tagName === 'A') e.preventDefault();
     closeAllMenus(null);
     var act = btn.getAttribute('data-act');
     var id = btn.getAttribute('data-id');

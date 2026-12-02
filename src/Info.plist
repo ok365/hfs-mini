@@ -9,9 +9,9 @@
   <key>CFBundleIdentifier</key>
   <string>com.janqi.it365.hfs-mini</string>
   <key>CFBundleVersion</key>
-  <string>1.3.10</string>
+  <string>1.3.11</string>
   <key>CFBundleShortVersionString</key>
-  <string>1.3.10</string>
+  <string>1.3.11</string>
   <key>CFBundleExecutable</key>
   <string>hfs-mini</string>
   <key>CFBundleIconFile</key>
