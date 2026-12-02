@@ -14,6 +14,7 @@
 </div>
 
 <p align="center">
+  <img src="hfs-en-file-list-en.png" alt="HFS Mini File List" width="820">
   <img src="hfs-en-en.png" alt="HFS Mini" width="820">
 </p>
 
