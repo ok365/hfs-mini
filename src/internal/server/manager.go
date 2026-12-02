@@ -820,6 +820,17 @@ func (m *Manager) apiRevealRoute(w http.ResponseWriter, id string) {
 	writeErr(w, http.StatusNotFound, "route not found")
 }
 
+// FirstEnabledRouteURL 返回首个已启用挂载目录的本地访问地址
+func (m *Manager) FirstEnabledRouteURL() string {
+	snap := m.store.Snapshot()
+	for _, rt := range snap.Routes {
+		if rt.Enabled {
+			return m.buildOpenURL(rt, "", false)
+		}
+	}
+	return ""
+}
+
 func (m *Manager) buildOpenURL(rt config.RouteItem, fileName string, isFile bool) string {
 	m.mu.RLock()
 	mainPort := m.mainPort

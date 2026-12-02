@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strconv"
 	"strings"
 	"time"
@@ -365,6 +366,70 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 		}
 		return nil
 	})
+}
+
+// EnsureDefaultMount 当配置中没有任何历史挂载目录时，自动挂载当前目录为共享服务，降低首次上手门槛
+func EnsureDefaultMount(store *config.Store) (bool, error) {
+	snap := store.Snapshot()
+	if len(snap.Routes) > 0 {
+		return false, nil
+	}
+	dir := resolveDefaultMountDir()
+	if dir == "" {
+		return false, nil
+	}
+	info, err := os.Stat(dir)
+	if err != nil || !info.IsDir() {
+		return false, nil
+	}
+
+	prefix := pathutil.UniquePrefix(dir, nil)
+	err = store.Update(func(c *config.Config) error {
+		if len(c.Routes) > 0 {
+			return nil
+		}
+		c.Routes = append(c.Routes, config.RouteItem{
+			ID:        fmt.Sprintf("%d-0", time.Now().UnixNano()),
+			Path:      dir,
+			Prefix:    prefix,
+			Mode:      config.RouteModeShared,
+			Enabled:   true,
+			CreatedAt: time.Now().Unix(),
+		})
+		return nil
+	})
+	if err != nil {
+		return false, err
+	}
+	return true, nil
+}
+
+func resolveDefaultMountDir() string {
+	wd, err := os.Getwd()
+	if err == nil && wd != "" {
+		if runtime.GOOS != "darwin" || (wd != "/" && !strings.Contains(wd, ".app/Contents") && !strings.Contains(wd, "AppTranslocation")) {
+			return filepath.Clean(wd)
+		}
+	}
+	if exe, err := os.Executable(); err == nil && exe != "" {
+		if realExe, err := filepath.EvalSymlinks(exe); err == nil {
+			exe = realExe
+		}
+		if runtime.GOOS == "darwin" {
+			if idx := strings.Index(exe, ".app/Contents/"); idx > 0 {
+				appPath := exe[:idx+4]
+				if !strings.Contains(appPath, "AppTranslocation") {
+					return filepath.Dir(appPath)
+				}
+			}
+		} else {
+			return filepath.Dir(exe)
+		}
+	}
+	if home, err := os.UserHomeDir(); err == nil && home != "" {
+		return home
+	}
+	return ""
 }
 
 // StopRunningInstance 向指定配置对应的运行中实例发送优雅退出请求

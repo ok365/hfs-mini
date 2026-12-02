@@ -54,6 +54,11 @@ func main() {
 		os.Exit(2)
 	}
 
+	autoMounted, err := cli.EnsureDefaultMount(store)
+	if err != nil {
+		log.Fatalf("ensure default mount failed: %v", err)
+	}
+
 	mgr := server.NewManager(store)
 	mgr.OnQuit = tray.Quit
 	if err := mgr.Start(); err != nil {
@@ -94,7 +99,12 @@ func main() {
 		openOnReady = true
 	}
 
-	tray.Run(store, mgr, openOnReady)
+	extraOpenURL := ""
+	if autoMounted || len(opts.Dirs) > 0 {
+		extraOpenURL = mgr.FirstEnabledRouteURL()
+	}
+
+	tray.Run(store, mgr, openOnReady, extraOpenURL)
 }
 
 func writeRuntimeState(path string, st cli.RuntimeState) {

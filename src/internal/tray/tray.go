@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"runtime"
 	"sync"
+	"time"
 
 	"fyne.io/systray"
 
@@ -35,16 +36,18 @@ type Controller struct {
 	mAutoStart  *systray.MenuItem
 	mLang       *systray.MenuItem
 	mQuit       *systray.MenuItem
-	langItems   []langMenuItem
-	openOnReady bool
+	langItems    []langMenuItem
+	openOnReady  bool
+	extraOpenURL string
 }
 
 // Run 启动系统托盘主循环（阻塞直到退出）
-func Run(store *config.Store, mgr *server.Manager, openOnReady bool) {
+func Run(store *config.Store, mgr *server.Manager, openOnReady bool, extraOpenURL string) {
 	c := &Controller{
-		store:       store,
-		mgr:         mgr,
-		openOnReady: openOnReady,
+		store:        store,
+		mgr:          mgr,
+		openOnReady:  openOnReady,
+		extraOpenURL: extraOpenURL,
 	}
 	mgr.OnSettingsChanged = func(cfg config.Config) {
 		c.SyncAutoStart(cfg.Settings.AutoStart)
@@ -140,6 +143,13 @@ func (c *Controller) onReady() {
 
 	if c.openOnReady {
 		_ = pathutil.OpenBrowser(c.mgr.AdminURL())
+		if c.extraOpenURL != "" {
+			extra := c.extraOpenURL
+			go func() {
+				time.Sleep(250 * time.Millisecond)
+				_ = pathutil.OpenBrowser(extra)
+			}()
+		}
 	}
 
 	// 为每个语言子菜单启动监听转发到统一 channel
