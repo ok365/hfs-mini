@@ -6,7 +6,7 @@
 
 **超輕量的 Http 檔案伺服器，支援 Windows/Mac/Linux，程式 < 10 MB，記憶體約 10 MB，用於檔案分享、區域網路檔案傳輸、Web 除錯，類似 [HFS](https://github.com/rejetto/hfs)。**
 
-[官方網站](https://it365.janqi.com/hfs-mini/) · [版本下載](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / 下載](https://github.com/ok365/hfs-lite-ok365/releases) · [官方網站](https://it365.janqi.com/hfs-mini/)
 
 **語言**：
 [English](../README.md) |

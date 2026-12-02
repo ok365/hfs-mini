@@ -6,7 +6,7 @@
 
 **Ultralichte HTTP-bestandsserver voor Windows/Mac/Linux (programma < 10 MB, geheugen ~10 MB), voor bestandsdeling, LAN-bestandsoverdracht en webdebugging, vergelijkbaar met [HFS](https://github.com/rejetto/hfs).**
 
-[Website](https://it365.janqi.com/hfs-mini/) · [Downloads](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / Downloads](https://github.com/ok365/hfs-lite-ok365/releases) · [Website](https://it365.janqi.com/hfs-mini/)
 
 **Talen**：
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | Nederlands | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)

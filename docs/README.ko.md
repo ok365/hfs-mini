@@ -6,7 +6,7 @@
 
 **초경량 HTTP 파일 서버. Windows/Mac/Linux 지원, 프로그램 < 10 MB, 메모리 약 10 MB. 파일 공유, LAN 파일 전송, 웹 디버깅에 적합하며 [HFS](https://github.com/rejetto/hfs)와 유사합니다.**
 
-[공식 홈페이지](https://it365.janqi.com/hfs-mini/) · [다운로드](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / 다운로드](https://github.com/ok365/hfs-lite-ok365/releases) · [공식 홈페이지](https://it365.janqi.com/hfs-mini/)
 
 **언어**：
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)

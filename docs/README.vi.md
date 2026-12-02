@@ -6,7 +6,7 @@
 
 **Máy chủ tệp HTTP siêu nhẹ hỗ trợ Windows/Mac/Linux (chương trình < 10 MB, bộ nhớ ~10 MB), dùng để chia sẻ tệp, truyền tệp LAN và gỡ lỗi web, tương tự [HFS](https://github.com/rejetto/hfs).**
 
-[Trang chủ](https://it365.janqi.com/hfs-mini/) · [Tải xuống](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / Tải xuống](https://github.com/ok365/hfs-lite-ok365/releases) · [Trang chủ](https://it365.janqi.com/hfs-mini/)
 
 **Ngôn ngữ**：
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | Tiếng Việt | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)

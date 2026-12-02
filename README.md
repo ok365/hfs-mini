@@ -6,7 +6,9 @@
 
 **Ultra-lightweight HTTP file server supporting Windows/Mac/Linux (<10 MB binary, ~10 MB memory) for file sharing, LAN file transfer, and web debugging, similar to [HFS](https://github.com/rejetto/hfs).**
 
-[Homepage](https://it365.janqi.com/hfs-mini/) · [Releases](https://github.com/ok365/hfs-lite-ok365/releases)
+**超轻量的 Http 文件服务器，支持 Windows/Mac/Linux，程序 < 10 MB，内存约 10 MB，用于文件分享、局域网文件传输、Web 调试，类似 [HFS](https://github.com/rejetto/hfs)。**
+
+[Releases / Download 下载](https://github.com/ok365/hfs-lite-ok365/releases) · [Homepage](https://it365.janqi.com/hfs-mini/)
 
 **Languages**:
 English |

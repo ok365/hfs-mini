@@ -6,7 +6,7 @@
 
 **خادم ملفات HTTP فائق الخفة يدعم Windows/Mac/Linux (حجم البرنامج < 10 MB، الذاكرة ~10 MB) لمشاركة الملفات ونقلها عبر LAN وتصحيح أخطاء الويب، مشابه لـ [HFS](https://github.com/rejetto/hfs).**
 
-[الموقع الرسمي](https://it365.janqi.com/hfs-mini/) · [التنزيلات](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / التنزيلات](https://github.com/ok365/hfs-lite-ok365/releases) · [الموقع الرسمي](https://it365.janqi.com/hfs-mini/)
 
 **اللغات**：
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | العربية | [हिन्दी](README.hi.md) | [Українська](README.uk.md)

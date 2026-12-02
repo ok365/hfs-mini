@@ -6,7 +6,7 @@
 
 **Windows/Mac/Linux destekli ultra hafif HTTP dosya sunucusu (program < 10 MB, bellek ~10 MB); dosya paylaşımı, LAN dosya aktarımı ve web hata ayıklama için, [HFS](https://github.com/rejetto/hfs) benzeri.**
 
-[Web Sitesi](https://it365.janqi.com/hfs-mini/) · [Sürümler](https://github.com/ok365/hfs-lite-ok365/releases)
+[Releases / İndir](https://github.com/ok365/hfs-lite-ok365/releases) · [Web Sitesi](https://it365.janqi.com/hfs-mini/)
 
 **Diller**：
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | Türkçe | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)
