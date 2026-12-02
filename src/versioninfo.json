@@ -1,0 +1,39 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": {
+      "Major": 1,
+      "Minor": 3,
+      "Patch": 9,
+      "Build": 0
+    },
+    "ProductVersion": {
+      "Major": 1,
+      "Minor": 3,
+      "Patch": 9,
+      "Build": 0
+    },
+    "FileFlagsMask": "3f",
+    "FileFlags ": "00",
+    "FileOS": "040004",
+    "FileType": "01",
+    "FileSubType": "00"
+  },
+  "StringFileInfo": {
+    "Comments": "https://it365.janqi.com/hfs-mini/",
+    "CompanyName": "https://it365.janqi.com/hfs-mini/",
+    "FileDescription": "HFS Mini - Lightweight Static Web Server (https://it365.janqi.com/hfs-mini/)",
+    "FileVersion": "1.3.9",
+    "InternalName": "HFS Mini",
+    "LegalCopyright": "https://it365.janqi.com/hfs-mini/",
+    "OriginalFilename": "hfs-mini.exe",
+    "ProductName": "HFS Mini",
+    "ProductVersion": "1.3.9"
+  },
+  "VarFileInfo": {
+    "Translation": {
+      "LangID": "0409",
+      "CharsetID": "04B0"
+    }
+  },
+  "IconPath": "internal/tray/icon.ico"
+}

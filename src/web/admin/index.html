@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="https://it365.janqi.com/hfs-mini/">
+  <title>HFS Mini v1.3.9</title>
+  <link rel="icon" type="image/svg+xml" href="/_hfs_favicon*.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <h1 data-i18n="app_title">HFS Mini</h1>
+      <span id="appVersionBadge" class="ver-badge">v1.3.9</span>
+      <a class="brand-link" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="brand-link" href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener" data-i18n="nav_website">Website</a>
+    </div>
+    <div class="top-actions">
+      <button id="openQrModalBtn" type="button" data-i18n="show_qr">QR Code</button>
+      <button id="revealAppBtn" type="button" data-i18n="btn_open_app_dir">Open Program Folder</button>
+      <select id="langSelect"></select>
+      <button id="themeBtn" type="button">🌙</button>
+      <button id="quitAppBtn" type="button" class="danger" data-i18n="btn_quit_app">Quit App</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2 data-i18n="add_path_title">Quick Add Directory or File</h2>
+    <div class="add-row">
+      <input id="pathInput" type="text" placeholder="Paste folder or file path...">
+      <button id="pickFolderBtn" type="button" data-i18n="btn_pick_folder">Browse...</button>
+      <select id="modeSelect">
+        <option value="shared" data-i18n="mode_shared">Shared Port</option>
+        <option value="dedicated" data-i18n="mode_dedicated">Dedicated Port</option>
+      </select>
+      <input id="dedicatedPortInput" type="number" min="1" max="65535" placeholder="Port" style="width:96px;display:none;">
+      <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">Add &amp; Start</button>
+    </div>
+    <div class="quick-toggles">
+      <label><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">Auto start after paste</span></label>
+      <label><input id="chkAutoOpen" type="checkbox"> <span data-i18n="auto_open_page">Auto open page</span></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="section-head">
+      <h2 data-i18n="routes_title">Mounted Services</h2>
+      <div class="top-actions">
+        <select id="protoPreviewSelect" style="display:none;">
+          <option value="http">HTTP</option>
+          <option value="https">HTTPS</option>
+        </select>
+        <select id="ipPreviewSelect"></select>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th data-sort="prefix" data-i18n="col_prefix">Prefix / URL</th>
+            <th data-i18n="col_path">Local Path</th>
+            <th data-i18n="col_mode">Mode</th>
+            <th data-i18n="col_port">Port</th>
+            <th data-i18n="col_status">Status</th>
+            <th data-i18n="col_actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="routesTbody"></tbody>
+      </table>
+      <div id="emptyRoutes" class="empty" style="display:none;" data-i18n="empty_routes"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 data-i18n="settings_title">Global Settings</h2>
+    <div class="settings-grid">
+      <label>
+        <span data-i18n="start_port">Default Start Port</span>
+        <input id="setStartPort" type="number" min="1" max="65535">
+      </label>
+      <label>
+        <span data-i18n="admin_path">Admin Hidden Path</span>
+        <input id="setAdminPath" type="text">
+      </label>
+      <label>
+        <span data-i18n="file_ip_mode">File Server IP Access</span>
+        <select id="setFileIPMode">
+          <option value="local" data-i18n="ip_local_only">Localhost only</option>
+          <option value="all" data-i18n="ip_unlimited">Unlimited</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="cache_mode">HTTP Cache Mode</span>
+        <select id="setCacheMode">
+          <option value="none" data-i18n="cache_none">No Cache (no-store)</option>
+          <option value="negotiate" data-i18n="cache_negotiate">Negotiate (ETag / 304)</option>
+          <option value="strong" data-i18n="cache_strong">Strong Cache (max-age=86400)</option>
+        </select>
+      </label>
+      <label>
+        <span data-i18n="rate_limit_kb">Bandwidth Limit (KB/s, 0 = Unlimited)</span>
+        <input id="setRateLimitKB" type="number" min="0" placeholder="0">
+      </label>
+      <label>
+        <span data-i18n="https_mode">HTTPS Mode</span>
+        <select id="setHTTPSMode">
+          <option value="off" data-i18n="https_off">Off (HTTP only)</option>
+          <option value="self" data-i18n="https_self">Self-Signed (127 / LAN IP)</option>
+          <option value="custom" data-i18n="https_custom">Custom Certificate</option>
+          <option value="acme" data-i18n="https_acme">Let's Encrypt (ACME)</option>
+        </select>
+      </label>
+      <label id="httpsPortWrap" style="display:none;">
+        <span data-i18n="https_port">HTTPS Port</span>
+        <input id="setHTTPSPort" type="number" min="1" max="65535" placeholder="3443">
+      </label>
+      <label id="tlsCertWrap" style="display:none;">
+        <span data-i18n="tls_cert_file">Cert File (.crt / .pem)</span>
+        <input id="setTLSCertFile" type="text" placeholder="C:\certs\cert.pem">
+      </label>
+      <label id="tlsKeyWrap" style="display:none;">
+        <span data-i18n="tls_key_file">Key File (.key)</span>
+        <input id="setTLSKeyFile" type="text" placeholder="C:\certs\key.pem">
+      </label>
+      <label id="acmeDomainWrap" style="display:none;">
+        <span data-i18n="acme_domain">Domain (Optional for Self-Signed)</span>
+        <input id="setACMEDomain" type="text" placeholder="files.example.com">
+      </label>
+      <label id="acmeEmailWrap" style="display:none;">
+        <span data-i18n="acme_email">ACME Email (Optional)</span>
+        <input id="setACMEEmail" type="text" placeholder="admin@example.com">
+      </label>
+      <div class="checks">
+        <label><input id="setAutoStart" type="checkbox"> <span data-i18n="autostart">Launch at Startup</span></label>
+        <label><input id="setSilentStart" type="checkbox"> <span data-i18n="silent_start">Silent Startup</span></label>
+        <label><input id="setEnableCORS" type="checkbox"> <span data-i18n="enable_cors">Enable CORS</span></label>
+        <label><input id="setEnableSAB" type="checkbox"> <span data-i18n="enable_sab">Enable SharedArrayBuffer (COOP/COEP)</span></label>
+        <label><input id="setEnableAccessLog" type="checkbox"> <span data-i18n="enable_access_log">Enable Access Log</span></label>
+        <label><input id="setAdminRemote" type="checkbox"> <span data-i18n="admin_allow_remote">Allow non-localhost access</span></label>
+      </div>
+    </div>
+    <div id="cacheWarn" class="warn" style="display:none;" data-i18n="cache_warn"></div>
+    <div id="remoteWarn" class="warn" style="display:none;" data-i18n="admin_remote_warn"></div>
+    <div class="settings-actions">
+      <a id="downloadSelfCertBtn" href="api/self-cert" class="btn-link" style="display:none;" data-i18n="btn_download_cert">Download .crt</a>
+      <button id="openHeadersModalBtn" type="button" data-i18n="btn_headers_cfg">MIME / Header Rules</button>
+      <button id="saveSettingsBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+    </div>
+  </section>
+
+  <footer class="app-footer">
+    <div class="footer-title">
+      <a href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener"><span id="footerVersion">HFS Mini v1.3.9</span></a>
+    </div>
+    <div class="footer-tags">
+      <span class="tag" data-i18n="tag_open_source">Open Source &amp; Free</span>
+      <span class="tag" data-i18n="tag_lightweight">Ultra Lightweight</span>
+      <span class="tag" data-i18n="tag_file_share">File Sharing</span>
+      <span class="tag" data-i18n="tag_lan_transfer">LAN Transfer</span>
+      <span class="tag" data-i18n="tag_cross_platform">Windows / Mac / Linux</span>
+    </div>
+    <div class="footer-url">
+      <a id="footerHomepage" href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener">https://it365.janqi.com/hfs-mini/</a>
+      <span> · </span>
+      <a id="footerSourceCode" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">Source Code</a>
+    </div>
+  </footer>
+</div>
+
+<div id="editModal" class="modal" style="display:none;">
+  <div class="modal-box">
+    <h3 data-i18n="btn_edit">Edit</h3>
+    <div class="modal-fields">
+      <label><span data-i18n="col_path">Local Path</span><input id="editPath" type="text"></label>
+      <label><span data-i18n="col_prefix">Prefix</span><input id="editPrefix" type="text"></label>
+      <label><span data-i18n="col_mode">Mode</span>
+        <select id="editMode">
+          <option value="shared" data-i18n="mode_shared">Shared Port</option>
+          <option value="dedicated" data-i18n="mode_dedicated">Dedicated Port</option>
+        </select>
+      </label>
+      <label><span data-i18n="col_port">Port</span><input id="editPort" type="number" min="1" max="65535"></label>
+    </div>
+    <div class="modal-actions">
+      <button id="editCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
+      <button id="editSaveBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="qrModal" class="modal" style="display:none;">
+  <div class="modal-box">
+    <h3 data-i18n="show_qr">QR Code</h3>
+    <div class="modal-fields">
+      <label><span data-i18n="col_prefix">Target</span><select id="qrTargetSelect"></select></label>
+      <label><span data-i18n="select_ip">IP</span><select id="qrIpSelect"></select></label>
+      <div class="qr-preview">
+        <img id="qrModalImg" alt="QR">
+        <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button>
+      <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">Close</button>
+    </div>
+  </div>
+</div>
+
+<div id="headersModal" class="modal" style="display:none;">
+  <div class="modal-box modal-wide">
+    <h3 data-i18n="btn_headers_cfg">MIME / Header Rules</h3>
+    <div class="rule-section">
+      <div class="rule-head">
+        <strong data-i18n="custom_mimes_title">Custom MIME Types</strong>
+        <button id="addMimeRowBtn" type="button" data-i18n="btn_add_rule">+ Add</button>
+      </div>
+      <div id="mimeRows" class="rule-rows"></div>
+    </div>
+    <div class="rule-section">
+      <div class="rule-head">
+        <strong data-i18n="custom_headers_title">Custom Response Headers (*, *.ext, /path/*)</strong>
+        <button id="addHeaderRowBtn" type="button" data-i18n="btn_add_rule">+ Add</button>
+      </div>
+      <div id="headerRows" class="rule-rows"></div>
+    </div>
+    <div class="modal-actions">
+      <button id="headersCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
+      <button id="headersSaveBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+<script src="qrcode.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

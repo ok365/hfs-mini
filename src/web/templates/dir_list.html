@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="{{.DefaultLang}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="https://it365.janqi.com/hfs-mini/">
+<title>{{.Title}}</title>
+<link rel="icon" type="image/svg+xml" href="/_hfs_favicon*.svg">
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --hover: #f1f5f9; --accent: #2563eb; --accent-fg: #ffffff;
+  }
+  [data-theme="dark"] {
+    --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+    --border: #334155; --hover: #293548; --accent: #3b82f6; --accent-fg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.5;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+  }
+  .breadcrumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-weight: 600; font-size: 15px; }
+  .breadcrumbs a { color: var(--accent); text-decoration: none; padding: 2px 6px; border-radius: 4px; }
+  .breadcrumbs a:hover { background: var(--hover); }
+  .breadcrumbs .sep { color: var(--muted); }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  input[type="search"], select, button {
+    background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 6px 10px; font-size: 13px; outline: none;
+  }
+  input[type="search"] { width: 280px; max-width: 100%; }
+  input[type="search"]:focus, select:focus { border-color: var(--accent); }
+  button { cursor: pointer; }
+  button:hover { background: var(--hover); }
+  button.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  .qr-panel {
+    display: none; align-items: center; gap: 16px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+  }
+  .qr-panel.open { display: flex; }
+  .qr-panel img { width: 140px; height: 140px; border-radius: 6px; background: #fff; padding: 4px; }
+  .qr-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; }
+  .qr-side textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit; resize: vertical; outline: none; }
+  .qr-side textarea:focus { border-color: var(--accent); }
+  .table-wrap {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  th { font-weight: 600; color: var(--muted); cursor: pointer; user-select: none; white-space: nowrap; }
+  th:hover { color: var(--text); background: var(--hover); }
+  tr:last-child td { border-bottom: none; }
+  tbody tr:hover { background: var(--hover); }
+  .name-cell { display: flex; align-items: center; gap: 8px; min-width: 200px; }
+  .name-cell a { color: var(--text); text-decoration: none; word-break: break-all; }
+  .name-cell a:hover { color: var(--accent); text-decoration: underline; }
+  .num { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .act { white-space: nowrap; text-align: right; }
+  .act-ops { display: inline-flex; gap: 6px; align-items: center; }
+  a.btn-link {
+    display: inline-block; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 6px; padding: 5px 10px; font-size: 13px; text-decoration: none; cursor: pointer;
+  }
+  a.btn-link:hover { background: var(--hover); }
+  .footer {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    margin-top: 12px; color: var(--muted); font-size: 13px; gap: 8px;
+  }
+  .pager { display: flex; align-items: center; gap: 8px; }
+  .empty { text-align: center; padding: 32px; color: var(--muted); }
+  .app-footer { display: flex; flex-direction: column; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; margin-top: 18px; padding: 8px 0 12px; text-align: center; }
+  .footer-title { font-weight: 600; color: var(--text); }
+  .footer-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .footer-tags .tag { padding: 2px 8px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); color: var(--muted); font-size: 11px; }
+  .app-footer a { color: var(--accent); text-decoration: none; }
+  .app-footer a:hover { text-decoration: underline; }
+  .lb-overlay {
+    position: fixed; inset: 0; z-index: 9999; display: none; flex-direction: column;
+    background: rgba(10, 12, 18, 0.92); color: #f3f4f6; user-select: none;
+  }
+  .lb-overlay.open { display: flex; }
+  .lb-top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 10px 16px; background: rgba(0, 0, 0, 0.45); font-size: 13px;
+  }
+  .lb-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+  .lb-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lb-sub { color: #9ca3af; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .lb-top-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+  .lb-btn, a.lb-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    background: rgba(255, 255, 255, 0.12); color: #f3f4f6; border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px; padding: 5px 10px; font-size: 13px; text-decoration: none; cursor: pointer;
+  }
+  .lb-btn:hover, a.lb-btn:hover { background: rgba(255, 255, 255, 0.22); }
+  .lb-stage {
+    position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+    overflow: hidden; touch-action: none;
+  }
+  .lb-img {
+    max-width: 92vw; max-height: 78vh; object-fit: contain; transform-origin: center center;
+    transition: transform 0.12s ease-out; cursor: grab;
+  }
+  .lb-img.dragging { transition: none; cursor: grabbing; }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%); z-index: 2;
+    width: 44px; height: 56px; border-radius: 8px; font-size: 26px; line-height: 1;
+    background: rgba(0, 0, 0, 0.45); color: #fff; border: 1px solid rgba(255, 255, 255, 0.18); cursor: pointer;
+  }
+  .lb-nav:hover { background: rgba(0, 0, 0, 0.72); }
+  .lb-prev { left: 14px; }
+  .lb-next { right: 14px; }
+  .lb-bar {
+    display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px;
+    padding: 10px 16px; background: rgba(0, 0, 0, 0.45);
+  }
+  .lb-zoom-txt { min-width: 52px; text-align: center; font-size: 13px; color: #d1d5db; font-variant-numeric: tabular-nums; }
+  @media (max-width: 640px) {
+    body { padding: 10px; }
+    input[type="search"], select, button, a.btn-link { font-size: 16px; }
+    input[type="search"] { width: 100%; flex: 1 1 100%; }
+    th, td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="toolbar">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="{{.MountPrefix}}" data-i18n="root_dir">Root</a><span class="sep">/</span>
+      {{range $i, $c := .Breadcrumbs}}
+        {{if $i}}<span class="sep">/</span>{{end}}
+        <a href="{{$c.Href}}">{{$c.Name}}</a>
+      {{end}}
+    </nav>
+    <div class="controls">
+      <input id="searchInput" type="search" placeholder="Search...">
+      <select id="ipSelect" title="IP">
+        {{range .LocalIPs}}
+        <option value="{{.}}">{{.}}</option>
+        {{end}}
+      </select>
+      <button id="zipBtn" type="button" class="active" style="display:none;"></button>
+      <button id="qrBtn" type="button">QR Code</button>
+      <select id="langSelect" title="Language"></select>
+      <button id="themeBtn" type="button">🌙</button>
+    </div>
+  </div>
+
+  <div id="qrPanel" class="qr-panel">
+    <img id="qrImg" alt="QR">
+    <div class="qr-side">
+      <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+      <div><button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:34px;cursor:default;"><input id="selectAll" type="checkbox"></th>
+          <th data-sort="name"><span data-i18n="col_name">Name</span> <span class="sort-ind"></span></th>
+          <th data-sort="size"><span data-i18n="col_size">Size</span> <span class="sort-ind"></span></th>
+          <th data-sort="mtime"><span data-i18n="col_mtime">Modified</span> <span class="sort-ind"></span></th>
+          <th class="act" data-i18n="col_actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="fileTbody">
+        {{range .InitialItems}}
+        <tr data-name="{{.Name}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-size="{{.Size}}" data-mtime="{{.MTime}}">
+          <td><input type="checkbox" class="row-chk" value="{{.Name}}"></td>
+          <td class="name-cell">
+            <span>{{if .IsDir}}📁{{else}}📄{{end}}</span>
+            <a href="{{.Href}}">{{.Name}}{{if .IsDir}}/{{end}}</a>
+          </td>
+          <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
+          <td class="num">{{.HumanTime}}</td>
+          <td class="act"><span class="act-ops"><a class="btn-link" href="{{.Href}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n="btn_open">Open</a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?download=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="copy-btn" data-href="{{.Href}}" data-i18n="btn_copy">Copy</button><button type="button" class="qr-item-btn" data-href="{{.Href}}" data-i18n="show_qr">QR Code</button></span></td>
+        </tr>
+        {{end}}
+      </tbody>
+    </table>
+    <div id="emptyBox" class="empty" style="display:none;" data-i18n="empty_dir">Empty directory</div>
+  </div>
+
+  <div class="footer">
+    <span id="totalText"></span>
+    <div id="pager" class="pager" style="display:none;">
+      <button id="prevBtn" type="button" data-i18n="prev_page">Prev</button>
+      <span id="pageInfo"></span>
+      <button id="nextBtn" type="button" data-i18n="next_page">Next</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <div class="footer-title">
+      <a href="{{.Homepage}}" target="_blank" rel="noopener">HFS Mini v{{.Version}}</a>
+    </div>
+    <div class="footer-tags">
+      <span class="tag" data-i18n="tag_open_source">Open Source &amp; Free</span>
+      <span class="tag" data-i18n="tag_lightweight">Ultra Lightweight</span>
+      <span class="tag" data-i18n="tag_file_share">File Sharing</span>
+      <span class="tag" data-i18n="tag_lan_transfer">LAN Transfer</span>
+      <span class="tag" data-i18n="tag_cross_platform">Windows / Mac / Linux</span>
+    </div>
+    <div class="footer-url">
+      <a href="{{.Homepage}}" target="_blank" rel="noopener">{{.Homepage}}</a>
+      <span> · </span>
+      <a href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">Source Code</a>
+    </div>
+  </footer>
+</div>
+
+<div id="lbOverlay" class="lb-overlay" role="dialog" aria-modal="true">
+  <div class="lb-top">
+    <div class="lb-meta">
+      <span id="lbName" class="lb-name"></span>
+      <span id="lbSub" class="lb-sub"></span>
+    </div>
+    <div class="lb-top-acts">
+      <a id="lbOpen" class="lb-btn" href="#" target="_blank" rel="noopener" data-i18n="btn_open">Open</a>
+      <a id="lbDownload" class="lb-btn" href="#" download data-i18n="btn_download">Download</a>
+      <button id="lbCopy" class="lb-btn" type="button" data-i18n="btn_copy">Copy</button>
+      <button id="lbClose" class="lb-btn" type="button" title="Esc">✕</button>
+    </div>
+  </div>
+  <div id="lbStage" class="lb-stage">
+    <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous">‹</button>
+    <img id="lbImg" class="lb-img" alt="">
+    <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next">›</button>
+  </div>
+  <div class="lb-bar">
+    <button id="lbZoomOut" class="lb-btn" type="button" title="-">－</button>
+    <span id="lbZoomTxt" class="lb-zoom-txt">100%</span>
+    <button id="lbZoomIn" class="lb-btn" type="button" title="+">＋</button>
+    <button id="lbFit" class="lb-btn" type="button" title="0">1:1 / Fit</button>
+    <button id="lbRotL" class="lb-btn" type="button">↺ 90°</button>
+    <button id="lbRotR" class="lb-btn" type="button" title="R">↻ 90°</button>
+  </div>
+</div>
+
+<script>
+{{.QRScript}}
+</script>
+<script>
+window.__LOCALES__ = {{.LocalesJSON}};
+window.__LANGS__ = {{.LangsJSON}};
+window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
+</script>
+<script>
+(function() {
+  var PAGE_SIZE = 5000;
+  var locales = window.__LOCALES__ || {};
+  var langs = window.__LANGS__ || [];
+
+  function matchLang(tag) {
+    var t = String(tag || '').toLowerCase().split(/[,;]/)[0].replace(/_/g, '-');
+    if (t.indexOf('zh') === 0) {
+      return (t.indexOf('tw') > -1 || t.indexOf('hk') > -1 || t.indexOf('hant') > -1) ? 'zh-TW' : 'zh-CN';
+    }
+    var list = ['en','ja','ko','es','fr','de','pt','ru','it','nl','pl','tr','vi','th','id','ar','hi','uk'];
+    for (var i = 0; i < list.length; i++) {
+      if (t === list[i] || t.indexOf(list[i] + '-') === 0) return list[i];
+    }
+    return 'en';
+  }
+
+  var currentLang = localStorage.getItem('hfs_dir_lang') || matchLang(navigator.language);
+  if (!locales[currentLang]) currentLang = 'en';
+
+  function t(key) {
+    return (locales[currentLang] && locales[currentLang][key]) || (locales['en'] && locales['en'][key]) || key;
+  }
+
+  var langSel = document.getElementById('langSelect');
+  langs.forEach(function(l) {
+    var opt = document.createElement('option');
+    opt.value = l.code;
+    opt.textContent = l.name;
+    if (l.code === currentLang) opt.selected = true;
+    langSel.appendChild(opt);
+  });
+
+  function applyI18n() {
+    document.querySelectorAll('[data-i18n]').forEach(function(el) {
+      el.textContent = t(el.getAttribute('data-i18n'));
+    });
+    document.getElementById('searchInput').placeholder = t('search_placeholder');
+    document.getElementById('qrBtn').textContent = t('show_qr');
+    var qrInp = document.getElementById('qrTextInput');
+    if (qrInp) qrInp.placeholder = t('qr_input_placeholder');
+    updateZipBtn();
+    updateCountText();
+  }
+
+  langSel.addEventListener('change', function() {
+    currentLang = langSel.value;
+    localStorage.setItem('hfs_dir_lang', currentLang);
+    applyI18n();
+  });
+
+  // Theme
+  var themeBtn = document.getElementById('themeBtn');
+  var savedTheme = localStorage.getItem('hfs_dir_theme');
+  var currentTheme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  function applyTheme(th) {
+    currentTheme = th;
+    document.documentElement.setAttribute('data-theme', th);
+    themeBtn.textContent = th === 'dark' ? '☀️' : '🌙';
+  }
+  applyTheme(currentTheme);
+  themeBtn.addEventListener('click', function() {
+    var next = currentTheme === 'dark' ? 'light' : 'dark';
+    localStorage.setItem('hfs_dir_theme', next);
+    applyTheme(next);
+  });
+
+  // IP & QR (default hidden)
+  var ipSel = document.getElementById('ipSelect');
+  var curHost = location.hostname;
+  for (var i = 0; i < ipSel.options.length; i++) {
+    if (ipSel.options[i].value === curHost) { ipSel.selectedIndex = i; break; }
+  }
+  var qrBtn = document.getElementById('qrBtn');
+  var qrPanel = document.getElementById('qrPanel');
+  var qrImg = document.getElementById('qrImg');
+  var qrInput = document.getElementById('qrTextInput');
+  var qrOpen = false;
+  var qrTargetHref = '';
+
+  function renderQRToImg(imgEl, text) {
+    if (!window.qrcode) return;
+    if (!text) {
+      imgEl.removeAttribute('src');
+      return;
+    }
+    try {
+      window.qrcode.stringToBytes = window.qrcode.stringToBytesFuncs['UTF-8'];
+      var qr = window.qrcode(0, 'M');
+      qr.addData(text);
+      qr.make();
+      imgEl.src = qr.createDataURL(6, 2);
+    } catch (e) {
+      imgEl.removeAttribute('src');
+    }
+  }
+
+  function buildTargetURL(relPath) {
+    var port = location.port ? (':' + location.port) : '';
+    var ip = ipSel.value || location.hostname;
+    var path = relPath ? (location.pathname.replace(/\/?$/, '/') + relPath.replace(/^\//, '')) : location.pathname;
+    return location.protocol + '//' + ip + port + path;
+  }
+
+  function refreshQR() {
+    if (!qrOpen) return;
+    var u = buildTargetURL(qrTargetHref);
+    qrInput.value = u;
+    renderQRToImg(qrImg, u);
+  }
+
+  qrInput.addEventListener('input', function() {
+    renderQRToImg(qrImg, qrInput.value);
+  });
+  document.getElementById('qrCopyBtn').addEventListener('click', function() {
+    copyText(qrInput.value);
+    var b = document.getElementById('qrCopyBtn');
+    b.textContent = t('copied_ok');
+    setTimeout(function() { b.textContent = t('btn_copy'); }, 1200);
+  });
+
+  qrBtn.addEventListener('click', function() {
+    if (qrOpen && qrTargetHref !== '') {
+      qrTargetHref = '';
+      refreshQR();
+      return;
+    }
+    qrOpen = !qrOpen;
+    if (qrOpen) qrTargetHref = '';
+    qrBtn.classList.toggle('active', qrOpen);
+    qrPanel.classList.toggle('open', qrOpen);
+    refreshQR();
+  });
+  ipSel.addEventListener('change', refreshQR);
+
+  // Collect initial DOM items + extra JS items
+  var tbody = document.getElementById('fileTbody');
+  var allItems = [];
+  Array.prototype.forEach.call(tbody.querySelectorAll('tr'), function(tr) {
+    var a = tr.querySelector('a');
+    allItems.push({
+      name: tr.getAttribute('data-name'),
+      isDir: tr.getAttribute('data-dir') === '1',
+      size: Number(tr.getAttribute('data-size')) || 0,
+      mtime: Number(tr.getAttribute('data-mtime')) || 0,
+      href: a ? a.getAttribute('href') : ''
+    });
+  });
+
+  (window.__EXTRA_ITEMS__ || []).forEach(function(arr) {
+    var name = arr[0];
+    var isDir = arr[1] === 1;
+    var href = encodeURIComponent(name) + (isDir ? '/' : '');
+    allItems.push({ name: name, isDir: isDir, size: arr[2], mtime: arr[3], href: href });
+  });
+
+  var filtered = allItems.slice();
+  var sortKey = 'name';
+  var sortAsc = true;
+  var page = 1;
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + ' B';
+    var units = ['KB', 'MB', 'GB', 'TB'];
+    var v = bytes / 1024, u = 0;
+    while (v >= 1024 && u < units.length - 1) { v /= 1024; u++; }
+    return v.toFixed(2) + ' ' + units[u];
+  }
+
+  function formatTime(unix) {
+    var d = new Date(unix * 1000);
+    var p = function(n) { return n < 10 ? '0' + n : '' + n; };
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+  }
+
+  function escapeHTML(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function isImageName(name) {
+    return /\.(jpg|jpeg|png|gif|webp|svg|bmp|ico|avif)$/i.test(String(name || ''));
+  }
+
+  function updateCountText() {
+    document.getElementById('totalText').textContent = t('total_items').replace('{n}', filtered.length);
+  }
+
+  function sortItems() {
+    filtered.sort(function(a, b) {
+      if (a.isDir !== b.isDir) return a.isDir ? -1 : 1;
+      var cmp = 0;
+      if (sortKey === 'name') cmp = a.name.localeCompare(b.name);
+      else if (sortKey === 'size') cmp = a.size - b.size;
+      else if (sortKey === 'mtime') cmp = a.mtime - b.mtime;
+      return sortAsc ? cmp : -cmp;
+    });
+  }
+
+  function render() {
+    var totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    if (page > totalPages) page = totalPages;
+    var start = (page - 1) * PAGE_SIZE;
+    var slice = filtered.slice(start, start + PAGE_SIZE);
+
+    if (slice.length === 0) {
+      tbody.innerHTML = '';
+      document.getElementById('emptyBox').style.display = 'block';
+    } else {
+      document.getElementById('emptyBox').style.display = 'none';
+      var html = '';
+      for (var i = 0; i < slice.length; i++) {
+        var it = slice[i];
+        var icon = it.isDir ? '📁' : (isImageName(it.name) ? '🖼️' : '📄');
+        var display = escapeHTML(it.name) + (it.isDir ? '/' : '');
+        var sz = it.isDir ? '-' : formatSize(it.size);
+        var tm = formatTime(it.mtime);
+        var ops = '<a class="btn-link" href="' + escapeHTML(it.href) + '"' + (it.isDir ? '' : ' target="_blank"') + ' data-i18n="btn_open">' + escapeHTML(t('btn_open')) + '</a>';
+        if (!it.isDir) {
+          ops += '<a class="btn-link" href="' + escapeHTML(it.href) + '?download=1" download="' + escapeHTML(it.name) + '" data-i18n="btn_download">' + escapeHTML(t('btn_download')) + '</a>';
+        }
+        ops += '<button type="button" class="copy-btn" data-href="' + escapeHTML(it.href) + '" data-i18n="btn_copy">' + escapeHTML(t('btn_copy')) + '</button>';
+        ops += '<button type="button" class="qr-item-btn" data-href="' + escapeHTML(it.href) + '" data-i18n="show_qr">' + escapeHTML(t('show_qr')) + '</button>';
+        html += '<tr><td><input type="checkbox" class="row-chk" value="' + escapeHTML(it.name) + '"></td>' +
+                '<td class="name-cell"><span>' + icon + '</span><a href="' + escapeHTML(it.href) + '">' + display + '</a></td>' +
+                '<td class="num">' + sz + '</td><td class="num">' + tm + '</td>' +
+                '<td class="act"><span class="act-ops">' + ops + '</span></td></tr>';
+      }
+      tbody.innerHTML = html;
+    }
+    var selAll = document.getElementById('selectAll');
+    if (selAll) selAll.checked = false;
+    updateZipBtn();
+
+    var pager = document.getElementById('pager');
+    if (filtered.length > PAGE_SIZE) {
+      pager.style.display = 'flex';
+      document.getElementById('pageInfo').textContent = page + ' / ' + totalPages;
+      document.getElementById('prevBtn').disabled = page <= 1;
+      document.getElementById('nextBtn').disabled = page >= totalPages;
+    } else {
+      pager.style.display = 'none';
+    }
+    updateCountText();
+  }
+
+  function applySearch(raw) {
+    var q = String(raw || '').trim().toLowerCase();
+    if (!q) {
+      filtered = allItems.slice();
+    } else {
+      var keys = q.split(/\s+/);
+      filtered = allItems.filter(function(it) {
+        var low = it.name.toLowerCase();
+        for (var i = 0; i < keys.length; i++) {
+          if (low.indexOf(keys[i]) === -1) return false;
+        }
+        return true;
+      });
+    }
+    page = 1;
+    sortItems();
+    render();
+  }
+
+  document.getElementById('searchInput').addEventListener('input', function(e) {
+    applySearch(e.target.value);
+  });
+
+  document.querySelectorAll('th[data-sort]').forEach(function(th) {
+    th.addEventListener('click', function() {
+      var k = th.getAttribute('data-sort');
+      if (sortKey === k) sortAsc = !sortAsc;
+      else { sortKey = k; sortAsc = true; }
+      document.querySelectorAll('.sort-ind').forEach(function(el) { el.textContent = ''; });
+      th.querySelector('.sort-ind').textContent = sortAsc ? '▲' : '▼';
+      page = 1;
+      sortItems();
+      render();
+    });
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', function() {
+    if (page > 1) { page--; render(); }
+  });
+  document.getElementById('nextBtn').addEventListener('click', function() {
+    page++; render();
+  });
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(function() { fallbackCopy(text); });
+    }
+    fallbackCopy(text);
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  tbody.addEventListener('click', function(e) {
+    var nameLink = e.target && e.target.closest ? e.target.closest('td.name-cell a') : null;
+    if (nameLink && !e.ctrlKey && !e.metaKey && !e.shiftKey && e.button === 0) {
+      var tr = nameLink.closest('tr');
+      var rowHref = nameLink.getAttribute('href') || '';
+      var rowName = (tr && tr.getAttribute('data-name')) || nameLink.textContent || '';
+      var isDirRow = tr ? tr.getAttribute('data-dir') === '1' : rowHref.slice(-1) === '/';
+      if (!isDirRow && isImageName(rowName)) {
+        e.preventDefault();
+        openLightboxByHref(rowHref);
+        return;
+      }
+    }
+    if (e.target && e.target.classList.contains('copy-btn')) {
+      var href = e.target.getAttribute('data-href');
+      var full = buildTargetURL(href);
+      copyText(full);
+      e.target.textContent = t('copied_ok');
+      setTimeout(function() { e.target.textContent = t('btn_copy'); }, 1200);
+    } else if (e.target && e.target.classList.contains('qr-item-btn')) {
+      qrTargetHref = e.target.getAttribute('data-href') || '';
+      qrOpen = true;
+      qrBtn.classList.add('active');
+      qrPanel.classList.add('open');
+      refreshQR();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+
+  function updateZipBtn() {
+    var btn = document.getElementById('zipBtn');
+    if (!btn) return;
+    var checked = tbody.querySelectorAll('.row-chk:checked');
+    if (checked.length > 0) {
+      btn.style.display = 'inline-block';
+      btn.textContent = (t('btn_download_zip') || 'Download ZIP') + ' (' + checked.length + ')';
+    } else {
+      btn.style.display = 'none';
+    }
+  }
+
+  document.getElementById('selectAll').addEventListener('change', function(e) {
+    var on = e.target.checked;
+    tbody.querySelectorAll('.row-chk').forEach(function(cb) { cb.checked = on; });
+    updateZipBtn();
+  });
+
+  tbody.addEventListener('change', function(e) {
+    if (e.target && e.target.classList.contains('row-chk')) {
+      updateZipBtn();
+    }
+  });
+
+  document.getElementById('zipBtn').addEventListener('click', function() {
+    var checked = tbody.querySelectorAll('.row-chk:checked');
+    if (checked.length === 0) return;
+    var form = document.createElement('form');
+    form.method = 'POST';
+    form.action = '?zip=1';
+    form.style.display = 'none';
+    checked.forEach(function(cb) {
+      var inp = document.createElement('input');
+      inp.type = 'hidden';
+      inp.name = 'items';
+      inp.value = cb.value;
+      form.appendChild(inp);
+    });
+    document.body.appendChild(form);
+    form.submit();
+    document.body.removeChild(form);
+  });
+
+  // Image Lightbox
+  var lbOverlay = document.getElementById('lbOverlay');
+  var lbStage = document.getElementById('lbStage');
+  var lbImg = document.getElementById('lbImg');
+  var lbName = document.getElementById('lbName');
+  var lbSub = document.getElementById('lbSub');
+  var lbOpen = document.getElementById('lbOpen');
+  var lbDownload = document.getElementById('lbDownload');
+  var lbCopy = document.getElementById('lbCopy');
+  var lbZoomTxt = document.getElementById('lbZoomTxt');
+  var lbImages = [];
+  var lbIdx = 0;
+  var lbScale = 1, lbDeg = 0, lbX = 0, lbY = 0;
+  var lbDragging = false, lbStartX = 0, lbStartY = 0, lbBaseX = 0, lbBaseY = 0, lbMoved = false;
+
+  function applyLbTransform() {
+    lbImg.style.transform = 'translate(' + lbX + 'px,' + lbY + 'px) scale(' + lbScale + ') rotate(' + lbDeg + 'deg)';
+    lbZoomTxt.textContent = Math.round(lbScale * 100) + '%';
+  }
+
+  function resetLbTransform() {
+    lbScale = 1; lbDeg = 0; lbX = 0; lbY = 0;
+    applyLbTransform();
+  }
+
+  function showLbItem(idx) {
+    if (!lbImages.length) return;
+    lbIdx = (idx + lbImages.length) % lbImages.length;
+    var it = lbImages[lbIdx];
+    resetLbTransform();
+    lbImg.src = it.href;
+    lbImg.alt = it.name;
+    lbName.textContent = it.name;
+    lbSub.textContent = (lbIdx + 1) + ' / ' + lbImages.length + ' · ' + formatSize(it.size);
+    lbOpen.href = it.href;
+    lbDownload.href = it.href + '?download=1';
+    lbDownload.setAttribute('download', it.name);
+    var multi = lbImages.length > 1;
+    document.getElementById('lbPrev').style.display = multi ? '' : 'none';
+    document.getElementById('lbNext').style.display = multi ? '' : 'none';
+  }
+
+  function openLightboxByHref(href) {
+    lbImages = filtered.filter(function(it) { return !it.isDir && isImageName(it.name); });
+    if (!lbImages.length) return;
+    var target = 0;
+    for (var i = 0; i < lbImages.length; i++) {
+      if (lbImages[i].href === href) { target = i; break; }
+    }
+    lbOverlay.classList.add('open');
+    showLbItem(target);
+  }
+
+  function closeLightbox() {
+    lbOverlay.classList.remove('open');
+    lbImg.removeAttribute('src');
+  }
+
+  function zoomLb(factor) {
+    lbScale = Math.min(8, Math.max(0.2, lbScale * factor));
+    if (lbScale <= 1) { lbX = 0; lbY = 0; }
+    applyLbTransform();
+  }
+
+  function toggleFitOrOne() {
+    if (Math.abs(lbScale - 1) > 0.05) {
+      lbScale = 1; lbX = 0; lbY = 0;
+    } else if (lbImg.naturalWidth && lbImg.clientWidth) {
+      var ratio = lbImg.naturalWidth / lbImg.clientWidth;
+      lbScale = ratio > 1.15 ? Math.min(8, ratio) : 2;
+      lbX = 0; lbY = 0;
+    } else {
+      lbScale = 2;
+    }
+    applyLbTransform();
+  }
+
+  document.getElementById('lbClose').addEventListener('click', closeLightbox);
+  document.getElementById('lbPrev').addEventListener('click', function() { showLbItem(lbIdx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function() { showLbItem(lbIdx + 1); });
+  document.getElementById('lbZoomIn').addEventListener('click', function() { zoomLb(1.25); });
+  document.getElementById('lbZoomOut').addEventListener('click', function() { zoomLb(0.8); });
+  document.getElementById('lbFit').addEventListener('click', toggleFitOrOne);
+  document.getElementById('lbRotL').addEventListener('click', function() { lbDeg -= 90; applyLbTransform(); });
+  document.getElementById('lbRotR').addEventListener('click', function() { lbDeg += 90; applyLbTransform(); });
+  lbCopy.addEventListener('click', function() {
+    if (!lbImages[lbIdx]) return;
+    copyText(buildTargetURL(lbImages[lbIdx].href));
+    lbCopy.textContent = t('copied_ok');
+    setTimeout(function() { lbCopy.textContent = t('btn_copy'); }, 1200);
+  });
+
+  lbStage.addEventListener('click', function(e) {
+    if (e.target === lbStage && !lbMoved) closeLightbox();
+  });
+  lbStage.addEventListener('wheel', function(e) {
+    if (!lbOverlay.classList.contains('open')) return;
+    e.preventDefault();
+    zoomLb(e.deltaY < 0 ? 1.15 : 0.87);
+  }, { passive: false });
+  lbImg.addEventListener('dblclick', function(e) {
+    e.stopPropagation();
+    toggleFitOrOne();
+  });
+
+  lbImg.addEventListener('pointerdown', function(e) {
+    if (e.button !== 0) return;
+    lbDragging = true;
+    lbMoved = false;
+    lbStartX = e.clientX;
+    lbStartY = e.clientY;
+    lbBaseX = lbX;
+    lbBaseY = lbY;
+    lbImg.classList.add('dragging');
+    try { lbImg.setPointerCapture(e.pointerId); } catch (err) {}
+  });
+  lbImg.addEventListener('pointermove', function(e) {
+    if (!lbDragging) return;
+    var dx = e.clientX - lbStartX;
+    var dy = e.clientY - lbStartY;
+    if (Math.abs(dx) > 4 || Math.abs(dy) > 4) lbMoved = true;
+    if (lbScale > 1.02) {
+      lbX = lbBaseX + dx;
+      lbY = lbBaseY + dy;
+      applyLbTransform();
+    }
+  });
+  function endDrag(e) {
+    if (!lbDragging) return;
+    lbDragging = false;
+    lbImg.classList.remove('dragging');
+    if (lbScale <= 1.02 && lbImages.length > 1) {
+      var dx = e.clientX - lbStartX;
+      if (dx > 60) showLbItem(lbIdx - 1);
+      else if (dx < -60) showLbItem(lbIdx + 1);
+    }
+  }
+  lbImg.addEventListener('pointerup', endDrag);
+  lbImg.addEventListener('pointercancel', endDrag);
+
+  document.addEventListener('keydown', function(e) {
+    if (!lbOverlay.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') showLbItem(lbIdx - 1);
+    else if (e.key === 'ArrowRight') showLbItem(lbIdx + 1);
+    else if (e.key === '+' || e.key === '=') zoomLb(1.25);
+    else if (e.key === '-') zoomLb(0.8);
+    else if (e.key === '0') resetLbTransform();
+    else if (e.key === 'r' || e.key === 'R') { lbDeg += 90; applyLbTransform(); }
+  });
+
+  // Update initial SSR image icons
+  tbody.querySelectorAll('tr[data-dir="0"]').forEach(function(tr) {
+    var name = tr.getAttribute('data-name') || '';
+    if (isImageName(name)) {
+      var sp = tr.querySelector('td.name-cell span');
+      if (sp) sp.textContent = '🖼️';
+    }
+  });
+
+  applyI18n();
+  var initQuery = new URLSearchParams(location.search).get('name');
+  if (initQuery) {
+    document.getElementById('searchInput').value = initQuery;
+    applySearch(initQuery);
+  } else if (allItems.length > PAGE_SIZE) {
+    render();
+  }
+})();
+</script>
+</body>
+</html>

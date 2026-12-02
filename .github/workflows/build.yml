@@ -1,0 +1,228 @@
+name: Build & Release HFS Mini
+
+on:
+  push:
+    branches: [main, master]
+    tags: ["v*"]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: src/go.sum
+
+      - name: Convert SVG, Minify JS & Build Windows (amd64 / 386 / arm64)
+        working-directory: src
+        shell: pwsh
+        run: |
+          $verLine = Select-String -Path "internal/version/version.go" -Pattern 'Version\s*=\s*"([^"]+)"'
+          $ver = "v" + $verLine.Matches[0].Groups[1].Value
+
+          if (-not (Get-Command magick -ErrorAction SilentlyContinue)) {
+            choco install imagemagick -y --no-progress
+            $env:Path = [System.Environment]::GetEnvironmentVariable("Path","Machine") + ";" + [System.Environment]::GetEnvironmentVariable("Path","User")
+          }
+          magick -background none web/assets/icon.svg -resize 64x64 internal/tray/icon.png
+          magick -background none web/assets/icon.svg -define icon:auto-resize=256,48,32,16 internal/tray/icon.ico
+          npx --yes esbuild web/shared/qrcode.js --minify --allow-overwrite --outfile=web/shared/qrcode.js
+          npx --yes esbuild web/admin/app.js --minify --allow-overwrite --outfile=web/admin/app.js
+
+          go mod tidy
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -64 -o resource_windows_amd64.syso versioninfo.json
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -o resource_windows_386.syso versioninfo.json
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -64 -arm -o resource_windows_arm64.syso versioninfo.json
+
+          New-Item -ItemType Directory -Force -Path "../dist" | Out-Null
+          foreach ($arch in @("amd64", "386", "arm64")) {
+            $env:CGO_ENABLED = "0"
+            $env:GOOS = "windows"
+            $env:GOARCH = $arch
+            $stage = "../build/win-$arch"
+            New-Item -ItemType Directory -Force -Path $stage | Out-Null
+            go build -trimpath -ldflags="-H windowsgui -s -w" -o "$stage/hfs-mini.exe" .
+            Compress-Archive -Path "$stage/hfs-mini.exe" -DestinationPath "../dist/hfs-mini-$ver-windows-$arch.zip" -Force
+          }
+
+      - name: Upload Windows Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfs-mini-windows
+          path: dist/hfs-mini-*-windows-*.zip
+          if-no-files-found: error
+
+  build-macos:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: src/go.sum
+
+      - name: Install dependencies
+        run: brew install librsvg
+
+      - name: Convert SVG, Minify JS & Build macOS (arm64 / intel)
+        working-directory: src
+        run: |
+          VER="v$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' internal/version/version.go | head -n1)"
+          rsvg-convert -w 64 -h 64 web/assets/icon.svg -o internal/tray/icon.png
+
+          mkdir -p ../build/icon.iconset
+          for sz in 16 32 128 256 512; do
+            rsvg-convert -w $sz -h $sz web/assets/icon.svg -o "../build/icon.iconset/icon_${sz}x${sz}.png"
+            dbl=$((sz * 2))
+            rsvg-convert -w $dbl -h $dbl web/assets/icon.svg -o "../build/icon.iconset/icon_${sz}x${sz}@2x.png"
+          done
+          iconutil -c icns ../build/icon.iconset -o ../build/icon.icns
+          npx --yes esbuild web/shared/qrcode.js --minify --allow-overwrite --outfile=web/shared/qrcode.js
+          npx --yes esbuild web/admin/app.js --minify --allow-overwrite --outfile=web/admin/app.js
+
+          go mod tidy
+          CGO_ENABLED=1 GOOS=darwin GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o ../build/hfs-mini-arm64 .
+          CGO_ENABLED=1 GOOS=darwin GOARCH=amd64 CGO_CFLAGS="-arch x86_64" CGO_LDFLAGS="-arch x86_64" go build -trimpath -ldflags="-s -w" -o ../build/hfs-mini-intel .
+
+          mkdir -p ../dist
+          for tag in arm64 intel; do
+            STAGE="../build/mac-$tag"
+            APP_DIR="$STAGE/HFS Mini.app"
+            mkdir -p "$APP_DIR/Contents/MacOS" "$APP_DIR/Contents/Resources"
+            cp "../build/hfs-mini-$tag" "$APP_DIR/Contents/MacOS/hfs-mini"
+            chmod +x "$APP_DIR/Contents/MacOS/hfs-mini"
+            cp ../build/icon.icns "$APP_DIR/Contents/Resources/icon.icns"
+            cp Info.plist "$APP_DIR/Contents/Info.plist"
+            (cd "$STAGE" && zip -r -y "../../dist/hfs-mini-${VER}-macos-${tag}.zip" "HFS Mini.app")
+          done
+
+      - name: Upload macOS Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfs-mini-macos
+          path: dist/hfs-mini-*-macos-*.zip
+          if-no-files-found: error
+
+  build-linux:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            goarch: amd64
+          - os: ubuntu-22.04-arm
+            goarch: arm64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+          cache-dependency-path: src/go.sum
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc pkg-config libgtk-3-dev libayatana-appindicator3-dev librsvg2-bin
+
+      - name: Convert SVG, Minify JS & Build Linux (${{ matrix.goarch }})
+        working-directory: src
+        env:
+          CGO_ENABLED: "1"
+          GOOS: linux
+          GOARCH: ${{ matrix.goarch }}
+        run: |
+          VER="v$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' internal/version/version.go | head -n1)"
+          rsvg-convert -w 64 -h 64 web/assets/icon.svg -o internal/tray/icon.png
+          npx --yes esbuild web/shared/qrcode.js --minify --allow-overwrite --outfile=web/shared/qrcode.js
+          npx --yes esbuild web/admin/app.js --minify --allow-overwrite --outfile=web/admin/app.js
+          go mod tidy
+          mkdir -p ../build/linux ../dist
+          go build -trimpath -ldflags="-s -w" -o ../build/linux/hfs-mini .
+          chmod +x ../build/linux/hfs-mini
+          tar -C ../build/linux -czf "../dist/hfs-mini-${VER}-linux-${{ matrix.goarch }}.tar.gz" hfs-mini
+
+      - name: Upload Linux Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hfs-mini-linux-${{ matrix.goarch }}
+          path: dist/hfs-mini-*-linux-${{ matrix.goarch }}.tar.gz
+          if-no-files-found: error
+
+  release:
+    needs: [build-windows, build-macos, build-linux]
+    if: always() && (needs.build-windows.result == 'success' || needs.build-macos.result == 'success' || needs.build-linux.result == 'success')
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: all-dist
+          merge-multiple: true
+
+      - name: Generate SHA256 checksums & Release Notes
+        run: |
+          VER="v$(grep -oE '[0-9]+\.[0-9]+\.[0-9]+' src/internal/version/version.go | head -n1)"
+          (cd all-dist && sha256sum * > checksums.txt && cat checksums.txt)
+
+          BASE_URL="https://github.com/${{ github.repository }}/releases/download/${VER}"
+          {
+            echo "## HFS Mini ${VER}"
+            echo ""
+            echo "### Downloads"
+            echo ""
+            echo "#### Windows"
+            echo "- [Windows 64-bit (x64)](${BASE_URL}/hfs-mini-${VER}-windows-amd64.zip)"
+            echo "- [Windows 32-bit (x86)](${BASE_URL}/hfs-mini-${VER}-windows-386.zip)"
+            echo "- [Windows ARM64](${BASE_URL}/hfs-mini-${VER}-windows-arm64.zip)"
+            echo ""
+            echo "#### macOS"
+            echo "- [macOS Apple Silicon (ARM64)](${BASE_URL}/hfs-mini-${VER}-macos-arm64.zip)"
+            echo "- [macOS Intel (x64)](${BASE_URL}/hfs-mini-${VER}-macos-intel.zip)"
+            echo ""
+            echo "#### Linux & Checksums"
+            echo "- [Linux 64-bit (x64)](${BASE_URL}/hfs-mini-${VER}-linux-amd64.tar.gz)"
+            echo "- [Linux ARM64](${BASE_URL}/hfs-mini-${VER}-linux-arm64.tar.gz)"
+            echo "- [SHA256 Checksums (checksums.txt)](${BASE_URL}/checksums.txt)"
+          } > release_notes.md
+
+      - name: Upload checksums artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: checksums
+          path: all-dist/checksums.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          body_path: release_notes.md
+          files: |
+            all-dist/hfs-mini-*-windows-amd64.zip
+            all-dist/hfs-mini-*-windows-386.zip
+            all-dist/hfs-mini-*-windows-arm64.zip
+            all-dist/hfs-mini-*-macos-arm64.zip
+            all-dist/hfs-mini-*-macos-intel.zip
+            all-dist/hfs-mini-*-linux-amd64.tar.gz
+            all-dist/hfs-mini-*-linux-arm64.tar.gz
+            all-dist/checksums.txt
