@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**초경량, 의존성 제로의 크로스 플랫폼 데스크톱 HTTP/HTTPS 파일 서버. 파일 공유, LAN 전송, 로컬 웹 개발에 최적화되어 있습니다.**
+**초경량 HTTP 파일 서버. Windows/Mac/Linux 지원, 프로그램 < 10 MB, 메모리 약 10 MB. 파일 공유, LAN 파일 전송, 웹 디버깅에 적합하며 [HFS](https://github.com/rejetto/hfs)와 유사합니다.**
 
 [공식 홈페이지](https://it365.janqi.com/hfs-mini/) · [다운로드](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -12,6 +12,10 @@
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | 한국어 | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**极致轻量、零依赖的跨平台桌面 HTTP/HTTPS 文件服务器，专注于文件分享、局域网传输与本地 Web 调试。**
+**超轻量的 Http 文件服务器，支持 Windows/Mac/Linux，程序 < 10 MB，内存约 10 MB，用于文件分享、局域网文件传输、Web 调试，类似 [HFS](https://github.com/rejetto/hfs)。**
 
 [官方网站](https://it365.janqi.com/hfs-mini/) · [版本下载](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -31,6 +31,10 @@
 [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-mini-zh.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

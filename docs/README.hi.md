@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**फ़ाइल शेयरिंग, LAN ट्रांसफ़र और स्थानीय वेब डेवलपमेंट के लिए अत्यंत हल्का, शून्य-निर्भरता वाला डेस्कटॉप HTTP/HTTPS फ़ाइल सर्वर।**
+**Windows/Mac/Linux समर्थित अत्यंत हल्का HTTP फ़ाइल सर्वर (प्रोग्राम < 10 MB, मेमोरी ~10 MB), फ़ाइल शेयरिंग, LAN फ़ाइल ट्रांसफ़र और वेब डिबगिंग के लिए, [HFS](https://github.com/rejetto/hfs) के समान।**
 
 [आधिकारिक वेबसाइट](https://it365.janqi.com/hfs-mini/) · [डाउनलोड](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -12,6 +12,10 @@
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | हिन्दी | [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

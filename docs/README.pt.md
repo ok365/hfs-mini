@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Servidor de arquivos HTTP/HTTPS ultraleve e sem dependências para compartilhamento de arquivos, transferência em LAN e desenvolvimento web local.**
+**Servidor de arquivos HTTP ultraleve com suporte a Windows/Mac/Linux (programa < 10 MB, memória ~10 MB), para compartilhamento de arquivos, transferência em LAN e depuração web, semelhante ao [HFS](https://github.com/rejetto/hfs).**
 
 [Site oficial](https://it365.janqi.com/hfs-mini/) · [Downloads](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -12,6 +12,10 @@
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | Português | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

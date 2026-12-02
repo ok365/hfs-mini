@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**超軽量・依存関係ゼロのクロスプラットフォーム HTTP/HTTPS ファイルサーバー。ファイル共有、LAN転送、ローカルWeb開発に最適です。**
+**超軽量な HTTP ファイルサーバー。Windows/Mac/Linux 対応、アプリ < 10 MB・メモリ約 10 MB。ファイル共有、LAN ファイル転送、Web デバッグ向けで、[HFS](https://github.com/rejetto/hfs) に似ています。**
 
 [公式サイト](https://it365.janqi.com/hfs-mini/) · [ダウンロード](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -12,6 +12,10 @@
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | 日本語 | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | [ไทย](README.th.md) | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

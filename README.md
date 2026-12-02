@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Ultra-lightweight, zero-dependency desktop HTTP/HTTPS file server for sharing files, LAN transfer, and local web development.**
+**Ultra-lightweight HTTP file server supporting Windows/Mac/Linux (<10 MB binary, ~10 MB memory) for file sharing, LAN file transfer, and web debugging, similar to [HFS](https://github.com/rejetto/hfs).**
 
 [Homepage](https://it365.janqi.com/hfs-mini/) · [Releases](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -31,6 +31,10 @@ English |
 [Українська](docs/README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="docs/hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 

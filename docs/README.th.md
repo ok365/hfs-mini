@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**เซิร์ฟเวอร์ไฟล์ HTTP/HTTPS ขนาดเล็กพิเศษ ไร้การพึ่งพา สำหรับแชร์ไฟล์ ส่งไฟล์ผ่าน LAN และพัฒนาเว็บในเครื่อง**
+**เซิร์ฟเวอร์ไฟล์ HTTP น้ำหนักเบาเป็นพิเศษ รองรับ Windows/Mac/Linux (โปรแกรม < 10 MB, หน่วยความจำ ~10 MB) สำหรับแชร์ไฟล์ ส่งไฟล์ผ่าน LAN และดีบักเว็บ คล้าย [HFS](https://github.com/rejetto/hfs)**
 
 [เว็บไซต์](https://it365.janqi.com/hfs-mini/) · [ดาวน์โหลด](https://github.com/ok365/hfs-lite-ok365/releases)
 
@@ -12,6 +12,10 @@
 [English](../README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Português](README.pt.md) | [Русский](README.ru.md) | [Italiano](README.it.md) | [Nederlands](README.nl.md) | [Polski](README.pl.md) | [Türkçe](README.tr.md) | [Tiếng Việt](README.vi.md) | ไทย | [Bahasa Indonesia](README.id.md) | [العربية](README.ar.md) | [हिन्दी](README.hi.md) | [Українська](README.uk.md)
 
 </div>
+
+<p align="center">
+  <img src="hfs-en-en.png" alt="HFS Mini" width="820">
+</p>
 
 ---
 
