@@ -101,5 +101,6 @@
     "btn_quit_app":  "ออกจากโปรแกรม",
     "nav_website":  "เว็บไซต์",
     "btn_copy_link":  "คัดลอกลิงก์",
-    "btn_more":  "เพิ่มเติม"
+    "btn_more":  "เพิ่มเติม",
+    "qr_edit_hint":  "แก้ไขลิงก์และสร้าง QR Code"
 }

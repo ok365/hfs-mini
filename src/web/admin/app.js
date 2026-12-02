@@ -111,9 +111,9 @@
   var COPY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></svg>';
   var QR_SVG = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM9 2h5v5H9V2zm1.5 1.5v2h2v-2h-2zM2 9h5v5H2V9zm1.5 1.5v2h2v-2h-2zM9 9h2v2H9V9zm3 0h2v2h-2V9zm-1.5 2h2v3h-2v-3zm-1.5 1.5h1.5V14H9v-1.5zm3.5 0H14V14h-1.5v-1.5z"/></svg>';
 
-  function urlIconBtns(u, routeId, ip) {
+  function urlIconBtns(u) {
     return '<button type="button" class="url-icon-btn" data-copy-url="' + escapeHTML(u) + '" title="' + escapeHTML(t('btn_copy_link')) + '">' + COPY_SVG + '</button>' +
-      '<button type="button" class="url-icon-btn" data-qr-id="' + escapeHTML(routeId) + '" data-qr-ip="' + escapeHTML(ip) + '" title="' + escapeHTML(t('show_qr')) + '">' + QR_SVG + '</button>';
+      '<button type="button" class="url-icon-btn" data-qr-url="' + escapeHTML(u) + '" title="' + escapeHTML(t('show_qr')) + '">' + QR_SVG + '</button>';
   }
 
   function renderRoutes() {
@@ -132,7 +132,7 @@
     var html = '';
     state.routes.forEach(function (r) {
       var u1 = routeURL(r, localIp);
-      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a>' + urlIconBtns(u1, r.id, localIp) + '</div>';
+      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a>' + urlIconBtns(u1) + '</div>';
       if (lanIps.length > 0) {
         var u2 = routeURL(r, lanIps[0]);
         var moreHtml = '';
@@ -141,12 +141,12 @@
           var popRows = allIps.map(function (ip) {
             var u = routeURL(r, ip);
             return '<div class="url-pop-item"><a href="' + escapeHTML(u) + '" target="_blank" rel="noopener">' + escapeHTML(u) + '</a>' +
-              '<span style="display:inline-flex;gap:2px;flex-shrink:0;">' + urlIconBtns(u, r.id, ip) + '</span></div>';
+              '<span style="display:inline-flex;gap:2px;flex-shrink:0;">' + urlIconBtns(u) + '</span></div>';
           }).join('');
           moreHtml = '<div class="url-more"><button type="button" class="url-more-btn">' + escapeHTML(t('btn_more')) + ' (' + allIps.length + ')</button>' +
             '<div class="url-more-pop">' + popRows + '</div></div>';
         }
-        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + urlIconBtns(u2, r.id, lanIps[0]) + moreHtml + '</div>';
+        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + urlIconBtns(u2) + moreHtml + '</div>';
       }
       urlHtml += '</div>';
 
@@ -379,10 +379,10 @@
       toast(t('copied_ok'));
       return;
     }
-    var qrIcon = e.target.closest ? e.target.closest('.url-icon-btn[data-qr-id]') : null;
+    var qrIcon = e.target.closest ? e.target.closest('.url-icon-btn[data-qr-url]') : null;
     if (qrIcon) {
       closeAllMenus(null);
-      openQrModal(qrIcon.getAttribute('data-qr-id'), qrIcon.getAttribute('data-qr-ip'));
+      openQrModalDirect(qrIcon.getAttribute('data-qr-url') || '');
       return;
     }
     var moreBtn = e.target.closest ? e.target.closest('.url-more-btn, .ops-more-btn') : null;
@@ -427,20 +427,10 @@
     }
   });
 
-  function buildQrUrl() {
-    var targetVal = document.getElementById('qrTargetSelect').value;
+  function buildAdminQrUrl() {
     var ip = document.getElementById('qrIpSelect').value || '127.0.0.1';
     var pp = activeProtoAndPort(0);
-    if (targetVal === '__admin__') {
-      return pp.proto + '://' + ip + ':' + pp.port + (state.settings.admin_path || '/admin*/');
-    }
-    var r = (state.routes || []).find(function (item) { return item.id === targetVal; });
-    if (!r) return pp.proto + '://' + ip + ':' + pp.port + '/';
-    if (r.mode === 'dedicated') {
-      var port = r.actual_port || r.port || state.main_port;
-      return 'http://' + ip + ':' + port + '/';
-    }
-    return pp.proto + '://' + ip + ':' + pp.port + '/' + encodeURIComponent(r.prefix) + '/';
+    return pp.proto + '://' + ip + ':' + pp.port + (state.settings.admin_path || '/admin*/');
   }
 
   function renderQRToImg(imgEl, text) {
@@ -461,26 +451,13 @@
   }
 
   function refreshQrModal() {
-    var u = buildQrUrl();
+    var u = buildAdminQrUrl();
     document.getElementById('qrTextInput').value = u;
     renderQRToImg(document.getElementById('qrModalImg'), u);
   }
 
-  function openQrModal(targetId, overrideIP) {
-    var tSel = document.getElementById('qrTargetSelect');
-    tSel.innerHTML = '';
-    var adminOpt = document.createElement('option');
-    adminOpt.value = '__admin__';
-    adminOpt.textContent = t('app_title') + ' (' + (state.settings.admin_path || '/admin*/') + ')';
-    tSel.appendChild(adminOpt);
-    (state.routes || []).forEach(function (r) {
-      var o = document.createElement('option');
-      o.value = r.id;
-      o.textContent = (r.mode === 'dedicated' ? ':' + (r.actual_port || r.port) + '/' : '/' + r.prefix + '/') + ' — ' + r.path;
-      tSel.appendChild(o);
-    });
-    if (targetId) tSel.value = targetId;
-
+  function openQrModalAdmin() {
+    document.getElementById('qrIpField').style.display = 'flex';
     var ipSel = document.getElementById('qrIpSelect');
     ipSel.innerHTML = '';
     (state.ips || ['127.0.0.1']).forEach(function (ip) {
@@ -488,16 +465,19 @@
       o.value = ip; o.textContent = ip;
       ipSel.appendChild(o);
     });
-    var chosenIp = overrideIP || shareIP();
-    if (chosenIp) ipSel.value = chosenIp;
-
+    ipSel.value = shareIP();
     refreshQrModal();
     document.getElementById('qrModal').style.display = 'flex';
   }
 
-  document.getElementById('openQrModalBtn').addEventListener('click', function () {
-    openQrModal('__admin__');
-  });
+  function openQrModalDirect(url) {
+    document.getElementById('qrIpField').style.display = 'none';
+    document.getElementById('qrTextInput').value = url;
+    renderQRToImg(document.getElementById('qrModalImg'), url);
+    document.getElementById('qrModal').style.display = 'flex';
+  }
+
+  document.getElementById('openQrModalBtn').addEventListener('click', openQrModalAdmin);
   document.getElementById('revealAppBtn').addEventListener('click', function () {
     api('reveal-app', { method: 'POST' }).catch(function (e) { toast(e.message); });
   });
@@ -514,7 +494,6 @@
         '</div>';
     }).catch(function (e) { toast(e.message); });
   });
-  document.getElementById('qrTargetSelect').addEventListener('change', refreshQrModal);
   document.getElementById('qrIpSelect').addEventListener('change', refreshQrModal);
   document.getElementById('qrTextInput').addEventListener('input', function (e) {
     renderQRToImg(document.getElementById('qrModalImg'), e.target.value);

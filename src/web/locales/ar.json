@@ -101,5 +101,6 @@
     "btn_quit_app":  "إنهاء البرنامج",
     "nav_website":  "الموقع",
     "btn_copy_link":  "نسخ الرابط",
-    "btn_more":  "المزيد"
+    "btn_more":  "المزيد",
+    "qr_edit_hint":  "تعديل الرابط وإنشاء رمز QR"
 }

@@ -39,15 +39,22 @@
   button { cursor: pointer; }
   button:hover { background: var(--hover); }
   button.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-  .qr-panel {
-    display: none; align-items: center; gap: 16px; background: var(--card);
-    border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-bottom: 12px;
+  .qr-modal {
+    position: fixed; inset: 0; z-index: 9000; display: none; align-items: center; justify-content: center;
+    background: rgba(0, 0, 0, 0.45); padding: 16px;
   }
-  .qr-panel.open { display: flex; }
-  .qr-panel img { width: 140px; height: 140px; border-radius: 6px; background: #fff; padding: 4px; }
-  .qr-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px; }
-  .qr-side textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit; resize: vertical; outline: none; }
-  .qr-side textarea:focus { border-color: var(--accent); }
+  .qr-modal.open { display: flex; }
+  .qr-modal-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    padding: 18px; width: 380px; max-width: 100%; display: flex; flex-direction: column; gap: 12px;
+  }
+  .qr-modal-box h3 { margin: 0; font-size: 16px; }
+  .qr-preview { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .qr-preview img { width: 180px; height: 180px; border-radius: 8px; background: #fff; padding: 6px; }
+  .qr-preview label { width: 100%; display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+  .qr-preview textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px; font-size: 13px; font-family: inherit; resize: vertical; outline: none; }
+  .qr-preview textarea:focus { border-color: var(--accent); }
+  .qr-modal-actions { display: flex; justify-content: flex-end; gap: 8px; }
   .table-wrap {
     background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow-x: auto;
   }
@@ -144,11 +151,6 @@
     </nav>
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Search...">
-      <select id="ipSelect" title="IP">
-        {{range .LocalIPs}}
-        <option value="{{.}}">{{.}}</option>
-        {{end}}
-      </select>
       <button id="zipBtn" type="button" class="active" style="display:none;"></button>
       <button id="qrBtn" type="button">QR Code</button>
       <select id="langSelect" title="Language"></select>
@@ -158,11 +160,20 @@
     </div>
   </div>
 
-  <div id="qrPanel" class="qr-panel">
-    <img id="qrImg" alt="QR">
-    <div class="qr-side">
-      <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
-      <div><button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button></div>
+  <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true">
+    <div class="qr-modal-box">
+      <h3 data-i18n="show_qr">QR Code</h3>
+      <div class="qr-preview">
+        <img id="qrImg" alt="QR">
+        <label>
+          <span data-i18n="qr_edit_hint">Edit link &amp; generate QR code</span>
+          <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+        </label>
+      </div>
+      <div class="qr-modal-actions">
+        <button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button>
+        <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">Close</button>
+      </div>
     </div>
   </div>
 
@@ -187,7 +198,7 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="btn-link" href="{{.Href}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n="btn_open">Open</a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?download=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="copy-btn" data-href="{{.Href}}" data-i18n="btn_copy">Copy</button><button type="button" class="qr-item-btn" data-href="{{.Href}}" data-i18n="show_qr">QR Code</button></span></td>
+          <td class="act"><span class="act-ops"><a class="btn-link" href="{{.Href}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n="btn_open">Open</a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?download=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="copy-btn" data-name="{{.Name}}" data-i18n="btn_copy">Copy</button><button type="button" class="qr-item-btn" data-href="{{.Href}}" data-i18n="show_qr">QR Code</button></span></td>
         </tr>
         {{end}}
       </tbody>
@@ -327,18 +338,11 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     applyTheme(next);
   });
 
-  // IP & QR (default hidden)
-  var ipSel = document.getElementById('ipSelect');
-  var curHost = location.hostname;
-  for (var i = 0; i < ipSel.options.length; i++) {
-    if (ipSel.options[i].value === curHost) { ipSel.selectedIndex = i; break; }
-  }
+  // QR Modal
   var qrBtn = document.getElementById('qrBtn');
-  var qrPanel = document.getElementById('qrPanel');
+  var qrModal = document.getElementById('qrModal');
   var qrImg = document.getElementById('qrImg');
   var qrInput = document.getElementById('qrTextInput');
-  var qrOpen = false;
-  var qrTargetHref = '';
 
   function renderQRToImg(imgEl, text) {
     if (!window.qrcode) return;
@@ -359,16 +363,19 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
 
   function buildTargetURL(relPath) {
     var port = location.port ? (':' + location.port) : '';
-    var ip = ipSel.value || location.hostname;
     var path = relPath ? (location.pathname.replace(/\/?$/, '/') + relPath.replace(/^\//, '')) : location.pathname;
-    return location.protocol + '//' + ip + port + path;
+    return location.protocol + '//' + location.hostname + port + path;
   }
 
-  function refreshQR() {
-    if (!qrOpen) return;
-    var u = buildTargetURL(qrTargetHref);
+  function openQrModal(relPath) {
+    var u = buildTargetURL(relPath || '');
     qrInput.value = u;
     renderQRToImg(qrImg, u);
+    qrModal.classList.add('open');
+  }
+
+  function closeQrModal() {
+    qrModal.classList.remove('open');
   }
 
   qrInput.addEventListener('input', function() {
@@ -380,20 +387,17 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     b.textContent = t('copied_ok');
     setTimeout(function() { b.textContent = t('btn_copy'); }, 1200);
   });
+  document.getElementById('qrCloseBtn').addEventListener('click', closeQrModal);
+  qrModal.addEventListener('click', function(e) {
+    if (e.target === qrModal) closeQrModal();
+  });
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQrModal();
+  });
 
   qrBtn.addEventListener('click', function() {
-    if (qrOpen && qrTargetHref !== '') {
-      qrTargetHref = '';
-      refreshQR();
-      return;
-    }
-    qrOpen = !qrOpen;
-    if (qrOpen) qrTargetHref = '';
-    qrBtn.classList.toggle('active', qrOpen);
-    qrPanel.classList.toggle('open', qrOpen);
-    refreshQR();
+    openQrModal('');
   });
-  ipSel.addEventListener('change', refreshQR);
 
   // Collect initial DOM items + extra JS items
   var tbody = document.getElementById('fileTbody');
@@ -480,7 +484,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
         if (!it.isDir) {
           ops += '<a class="btn-link" href="' + escapeHTML(it.href) + '?download=1" download="' + escapeHTML(it.name) + '" data-i18n="btn_download">' + escapeHTML(t('btn_download')) + '</a>';
         }
-        ops += '<button type="button" class="copy-btn" data-href="' + escapeHTML(it.href) + '" data-i18n="btn_copy">' + escapeHTML(t('btn_copy')) + '</button>';
+        ops += '<button type="button" class="copy-btn" data-name="' + escapeHTML(it.name) + '" data-i18n="btn_copy">' + escapeHTML(t('btn_copy')) + '</button>';
         ops += '<button type="button" class="qr-item-btn" data-href="' + escapeHTML(it.href) + '" data-i18n="show_qr">' + escapeHTML(t('show_qr')) + '</button>';
         html += '<tr><td><input type="checkbox" class="row-chk" value="' + escapeHTML(it.name) + '"></td>' +
                 '<td class="name-cell"><span>' + icon + '</span><a href="' + escapeHTML(it.href) + '">' + display + '</a></td>' +
@@ -580,18 +584,12 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       }
     }
     if (e.target && e.target.classList.contains('copy-btn')) {
-      var href = e.target.getAttribute('data-href');
-      var full = buildTargetURL(href);
-      copyText(full);
+      var name = e.target.getAttribute('data-name') || '';
+      copyText(name);
       e.target.textContent = t('copied_ok');
       setTimeout(function() { e.target.textContent = t('btn_copy'); }, 1200);
     } else if (e.target && e.target.classList.contains('qr-item-btn')) {
-      qrTargetHref = e.target.getAttribute('data-href') || '';
-      qrOpen = true;
-      qrBtn.classList.add('active');
-      qrPanel.classList.add('open');
-      refreshQR();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      openQrModal(e.target.getAttribute('data-href') || '');
     }
   });
 

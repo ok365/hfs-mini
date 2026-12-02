@@ -192,11 +192,13 @@
   <div class="modal-box">
     <h3 data-i18n="show_qr">QR Code</h3>
     <div class="modal-fields">
-      <label><span data-i18n="col_prefix">Target</span><select id="qrTargetSelect"></select></label>
-      <label><span data-i18n="select_ip">IP</span><select id="qrIpSelect"></select></label>
+      <label id="qrIpField"><span data-i18n="select_ip">IP</span><select id="qrIpSelect"></select></label>
       <div class="qr-preview">
         <img id="qrModalImg" alt="QR">
-        <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+        <label style="width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);">
+          <span data-i18n="qr_edit_hint">Edit link &amp; generate QR code</span>
+          <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+        </label>
       </div>
     </div>
     <div class="modal-actions">

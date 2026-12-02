@@ -101,5 +101,6 @@
     "btn_quit_app":  "結束程式",
     "nav_website":  "網站",
     "btn_copy_link":  "複製連結",
-    "btn_more":  "更多"
+    "btn_more":  "更多",
+    "qr_edit_hint":  "可修改連結並生成 QR Code"
 }

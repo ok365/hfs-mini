@@ -101,5 +101,6 @@
     "btn_quit_app":  "Quitter",
     "nav_website":  "Site web",
     "btn_copy_link":  "Copier le lien",
-    "btn_more":  "Plus"
+    "btn_more":  "Plus",
+    "qr_edit_hint":  "Modifier le lien et générer le QR Code"
 }

@@ -101,5 +101,6 @@
     "btn_quit_app":  "Keluar",
     "nav_website":  "Situs Web",
     "btn_copy_link":  "Salin Tautan",
-    "btn_more":  "Lainnya"
+    "btn_more":  "Lainnya",
+    "qr_edit_hint":  "Edit tautan \u0026 buat kode QR"
 }

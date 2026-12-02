@@ -101,5 +101,6 @@
     "btn_quit_app":  "退出程序",
     "nav_website":  "网站",
     "btn_copy_link":  "复制链接",
-    "btn_more":  "更多"
+    "btn_more":  "更多",
+    "qr_edit_hint":  "可修改链接\u0026生成二维码"
 }

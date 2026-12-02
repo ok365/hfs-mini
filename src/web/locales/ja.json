@@ -101,5 +101,6 @@
     "btn_quit_app":  "終了",
     "nav_website":  "公式サイト",
     "btn_copy_link":  "リンクをコピー",
-    "btn_more":  "その他"
+    "btn_more":  "その他",
+    "qr_edit_hint":  "リンクを編集してQRコードを生成"
 }

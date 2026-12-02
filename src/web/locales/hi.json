@@ -101,5 +101,6 @@
     "btn_quit_app":  "ऐप बंद करें",
     "nav_website":  "वेबसाइट",
     "btn_copy_link":  "लिंक कॉपी करें",
-    "btn_more":  "अधिक"
+    "btn_more":  "अधिक",
+    "qr_edit_hint":  "लिंक संपादित करें और QR कोड बनाएं"
 }
