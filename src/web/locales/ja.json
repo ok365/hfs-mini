@@ -12,6 +12,7 @@
     "path_placeholder":  "フォルダまたはファイルのパスを貼り付け",
     "paste_auto_start":  "貼り付け後に共有を自動開始",
     "auto_open_page":  "共有開始後に自動で開く",
+    "enable_index":  "デフォルトのインデックスページを有効化",
     "mode_shared":  "共有ポート",
     "mode_dedicated":  "専用ポート",
     "btn_add_start":  "共有フォルダーに追加",

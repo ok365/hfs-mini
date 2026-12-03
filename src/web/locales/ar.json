@@ -12,6 +12,7 @@
     "path_placeholder":  "الصق مسار المجلد أو الملف",
     "paste_auto_start":  "بدء المشاركة تلقائياً عند اللصق",
     "auto_open_page":  "فتح الرابط تلقائياً بعد المشاركة",
+    "enable_index":  "تفعيل ملف الفهرس",
     "mode_shared":  "منفذ مشترك",
     "mode_dedicated":  "منفذ مخصص",
     "btn_add_start":  "إضافة إلى المجلدات المشتركة",

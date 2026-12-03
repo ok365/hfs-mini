@@ -101,7 +101,7 @@ func safeJoinAndCheck(rootDir string, reqRelPath string) (string, error) {
 }
 
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
 	target, err := safeJoinAndCheck(rootDir, relPath)
 	if err != nil {
@@ -139,7 +139,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		return
 	}
 
-	if r.URL.Query().Get("HFSminiView") != "list" {
+	if !disableIndex && r.URL.Query().Get("HFSminiView") != "list" {
 		indexFile := filepath.Join(target, "index.html")
 		if idxInfo, idxErr := os.Stat(indexFile); idxErr == nil && !idxInfo.IsDir() {
 			http.ServeFile(w, r, indexFile)

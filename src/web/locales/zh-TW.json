@@ -12,6 +12,7 @@
     "path_placeholder":  "貼上或輸入資料夾/檔案路徑",
     "paste_auto_start":  "貼上後自動啟動共享",
     "auto_open_page":  "啟動共享後自動造訪連結",
+    "enable_index":  "啟用預設首頁",
     "mode_shared":  "單連接埠聚合",
     "mode_dedicated":  "獨立連接埠",
     "btn_add_start":  "新增至共享資料夾",

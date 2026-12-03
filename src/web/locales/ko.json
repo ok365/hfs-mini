@@ -12,6 +12,7 @@
     "path_placeholder":  "폴더 또는 파일 경로 붙여넣기",
     "paste_auto_start":  "붙여넣기 후 공유 자동 시작",
     "auto_open_page":  "공유 시작 후 자동 열기",
+    "enable_index":  "기본 인덱스 페이지 사용",
     "mode_shared":  "공유 포트",
     "mode_dedicated":  "전용 포트",
     "btn_add_start":  "공유 폴더에 추가",

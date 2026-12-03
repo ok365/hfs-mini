@@ -12,6 +12,7 @@
     "path_placeholder":  "Cole o caminho da pasta ou arquivo",
     "paste_auto_start":  "Iniciar compartilhamento ao colar",
     "auto_open_page":  "Abrir link ao iniciar",
+    "enable_index":  "Ativar arquivo de índice",
     "mode_shared":  "Porta compartilhada",
     "mode_dedicated":  "Porta dedicada",
     "btn_add_start":  "Adicionar às pastas compartilhadas",

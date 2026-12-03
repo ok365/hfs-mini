@@ -12,6 +12,7 @@
     "path_placeholder":  "Coller le chemin du dossier ou fichier",
     "paste_auto_start":  "Démarrer le partage au collage",
     "auto_open_page":  "Ouvrir le lien après partage",
+    "enable_index":  "Activer la page d'index",
     "mode_shared":  "Port partagé",
     "mode_dedicated":  "Port dédié",
     "btn_add_start":  "Ajouter aux dossiers partagés",

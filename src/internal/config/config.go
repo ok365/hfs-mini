@@ -33,8 +33,9 @@ type RouteItem struct {
 	Mode       string `json:"mode"` // "shared" | "dedicated"
 	Port       int    `json:"port"` // 独立端口模式下期望端口
 	ActualPort int    `json:"actual_port,omitempty"`
-	Enabled    bool   `json:"enabled"`
-	Source     string `json:"source,omitempty"` // "auto" | "cli" | "manual"
+	Enabled       bool   `json:"enabled"`
+	DisableIndex  bool   `json:"disable_index,omitempty"`
+	Source        string `json:"source,omitempty"` // "auto" | "cli" | "manual"
 	Note          string `json:"note"`
 	CreatedAt     int64  `json:"created_at"`
 	UpdatedAt     int64  `json:"updated_at,omitempty"`

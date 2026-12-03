@@ -12,6 +12,7 @@
     "path_placeholder":  "Pegar ruta de carpeta o archivo",
     "paste_auto_start":  "Iniciar compartido al pegar",
     "auto_open_page":  "Abrir enlace al iniciar compartido",
+    "enable_index":  "Habilitar página de inicio (index.html)",
     "mode_shared":  "Puerto compartido",
     "mode_dedicated":  "Puerto dedicado",
     "btn_add_start":  "Añadir a carpetas compartidas",

@@ -12,6 +12,7 @@
     "path_placeholder":  "Ordner- oder Dateipfad einfügen",
     "paste_auto_start":  "Freigabe beim Einfügen starten",
     "auto_open_page":  "Link nach Freigabe öffnen",
+    "enable_index":  "Index-Datei aktivieren",
     "mode_shared":  "Gemeinsamer Port",
     "mode_dedicated":  "Eigener Port",
     "btn_add_start":  "Zu freigegebenen Ordnern hinzufügen",

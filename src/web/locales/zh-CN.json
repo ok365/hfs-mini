@@ -12,6 +12,7 @@
     "path_placeholder":  "粘贴或输入文件夹/文件路径",
     "paste_auto_start":  "粘贴后自动启动共享",
     "auto_open_page":  "启动共享后自动访问链接",
+    "enable_index":  "启用默认首页",
     "mode_shared":  "单端口聚合",
     "mode_dedicated":  "独立端口",
     "btn_add_start":  "添加到共享文件夹",

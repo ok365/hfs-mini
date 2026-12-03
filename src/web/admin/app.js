@@ -252,10 +252,11 @@
     if (!raw) return;
     var mode = document.getElementById('modeSelect').value;
     var port = Number(document.getElementById('dedicatedPortInput').value) || 0;
+    var disableIndex = !document.getElementById('chkEnableIndex').checked;
     api('routes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ raw_path: raw, mode: mode, port: port })
+      body: JSON.stringify({ raw_path: raw, mode: mode, port: port, disable_index: disableIndex })
     }).then(function (res) {
       document.getElementById('pathInput').value = '';
       renderState(res.state);
@@ -423,6 +424,7 @@
       document.getElementById('editPrefix').value = route.prefix;
       document.getElementById('editMode').value = route.mode;
       document.getElementById('editPort').value = route.port || state.main_port;
+      document.getElementById('editEnableIndex').checked = !route.disable_index;
       document.getElementById('editModal').style.display = 'flex';
     }
   });
@@ -586,7 +588,8 @@
         path: document.getElementById('editPath').value,
         prefix: document.getElementById('editPrefix').value,
         mode: document.getElementById('editMode').value,
-        port: Number(document.getElementById('editPort').value) || 0
+        port: Number(document.getElementById('editPort').value) || 0,
+        disable_index: !document.getElementById('editEnableIndex').checked
       })
     }).then(function (res) {
       document.getElementById('editModal').style.display = 'none';

@@ -337,7 +337,7 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs)
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex)
 				return
 			}
 		}
@@ -387,6 +387,7 @@ func (m *Manager) syncDedicatedServers() {
 		port := pathutil.FindAvailablePort(desired, usedPorts)
 		usedPorts[port] = true
 
+		routeID := id
 		routePath := rt.Path
 		h := m.wrapCommon(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path == "/_hfs_favicon*.svg" {
@@ -398,7 +399,14 @@ func (m *Manager) syncDedicatedServers() {
 				http.Error(w, "Forbidden", http.StatusForbidden)
 				return
 			}
-			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs)
+			disableIdx := false
+			for _, curRt := range curCfg.Routes {
+				if curRt.ID == routeID {
+					disableIdx = curRt.DisableIndex
+					break
+				}
+			}
+			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx)
 		}), func(r *http.Request) int64 {
 			if target, err := safeJoinAndCheck(routePath, r.URL.Path); err == nil {
 				if fi, err := os.Stat(target); err == nil && !fi.IsDir() {
@@ -667,9 +675,10 @@ func (m *Manager) handleAPI(w http.ResponseWriter, r *http.Request, endpoint str
 
 func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 	var body struct {
-		RawPath string `json:"raw_path"`
-		Mode    string `json:"mode"`
-		Port    int    `json:"port"`
+		RawPath      string `json:"raw_path"`
+		Mode         string `json:"mode"`
+		Port         int    `json:"port"`
+		DisableIndex bool   `json:"disable_index"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -712,6 +721,7 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 		Mode:          body.Mode,
 		Port:          body.Port,
 		Enabled:       true,
+		DisableIndex:  body.DisableIndex,
 		Source:        "manual",
 		CreatedAt:     now,
 		UpdatedAt:     now,
@@ -742,10 +752,11 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 
 func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id string) {
 	var body struct {
-		Path   string `json:"path"`
-		Prefix string `json:"prefix"`
-		Mode   string `json:"mode"`
-		Port   int    `json:"port"`
+		Path         string `json:"path"`
+		Prefix       string `json:"prefix"`
+		Mode         string `json:"mode"`
+		Port         int    `json:"port"`
+		DisableIndex *bool  `json:"disable_index"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -769,6 +780,9 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				}
 				c.Routes[i].Mode = body.Mode
 				c.Routes[i].Port = body.Port
+				if body.DisableIndex != nil {
+					c.Routes[i].DisableIndex = *body.DisableIndex
+				}
 				c.Routes[i].UpdatedAt = time.Now().Unix()
 				return nil
 			}

@@ -12,6 +12,7 @@
     "path_placeholder":  "Paste folder or file path",
     "paste_auto_start":  "Auto-start sharing on paste",
     "auto_open_page":  "Auto-open link after sharing",
+    "enable_index":  "Enable Index File",
     "mode_shared":  "Shared Port",
     "mode_dedicated":  "Dedicated Port",
     "btn_add_start":  "Add to Shared Folders",

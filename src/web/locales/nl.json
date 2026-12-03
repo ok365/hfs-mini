@@ -12,6 +12,7 @@
     "path_placeholder":  "Plak map- of bestandspad",
     "paste_auto_start":  "Delen starten na plakken",
     "auto_open_page":  "Link openen na starten",
+    "enable_index":  "Indexbestand inschakelen",
     "mode_shared":  "Gedeelde poort",
     "mode_dedicated":  "Eigen poort",
     "btn_add_start":  "Toevoegen aan gedeelde mappen",

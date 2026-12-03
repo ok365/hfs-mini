@@ -12,6 +12,7 @@
     "path_placeholder":  "Dán đường dẫn thư mục hoặc tệp",
     "paste_auto_start":  "Tự động chia sẻ khi dán",
     "auto_open_page":  "Tự mở liên kết sau khi bật",
+    "enable_index":  "Bật trang mặc định",
     "mode_shared":  "Cổng dùng chung",
     "mode_dedicated":  "Cổng riêng",
     "btn_add_start":  "Thêm vào thư mục chia sẻ",
