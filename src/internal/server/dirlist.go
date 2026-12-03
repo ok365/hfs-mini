@@ -158,7 +158,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		return
 	}
 	if r.URL.Query().Get("HFSminiUpload") == "1" {
-		serveChunkUpload(w, r, target, allowUpload, allowDotfiles)
+		serveChunkUpload(w, r, target, allowUpload)
 		return
 	}
 
@@ -493,7 +493,7 @@ func uniqueUploadTarget(dirTarget, name string) (string, string) {
 	return alt, filepath.Join(dirTarget, alt)
 }
 
-func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, allowUpload bool, allowDotfiles bool) {
+func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, allowUpload bool) {
 	if !allowUpload {
 		writeErr(w, http.StatusForbidden, "upload disabled")
 		return
@@ -508,10 +508,6 @@ func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, 
 	if rawName == "" || baseName == "" || baseName == "." || baseName == ".." ||
 		strings.ContainsAny(rawName, `/\`) || strings.ContainsRune(baseName, 0) {
 		writeErr(w, http.StatusBadRequest, "invalid file name")
-		return
-	}
-	if !allowDotfiles && strings.HasPrefix(baseName, ".") {
-		writeErr(w, http.StatusForbidden, "dotfiles are not allowed")
 		return
 	}
 
