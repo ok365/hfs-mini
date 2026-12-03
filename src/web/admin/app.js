@@ -123,6 +123,15 @@
     return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  function formatShortPath(p, maxLen) {
+    var s = String(p || '');
+    maxLen = maxLen || 32;
+    if (s.length <= maxLen) return s;
+    var head = Math.max(8, Math.floor((maxLen - 3) * 0.42));
+    var tail = Math.max(10, maxLen - 3 - head);
+    return s.slice(0, head) + '...' + s.slice(s.length - tail);
+  }
+
   var COPY_SVG = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.2"/><path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8"/></svg>';
   var QR_SVG = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M2 2h5v5H2V2zm1.5 1.5v2h2v-2h-2zM9 2h5v5H9V2zm1.5 1.5v2h2v-2h-2zM2 9h5v5H2V9zm1.5 1.5v2h2v-2h-2zM9 9h2v2H9V9zm3 0h2v2h-2V9zm-1.5 2h2v3h-2v-3zm-1.5 1.5h1.5V14H9v-1.5zm3.5 0H14V14h-1.5v-1.5z"/></svg>';
 
@@ -173,7 +182,7 @@
         '<td><div><strong>' + escapeHTML(r.mode === 'dedicated' ? '/' : '/' + r.prefix + '/') + '</strong></div>' +
         urlHtml + '</td>' +
         '<td><a href="#" class="path-link" data-act="reveal" data-id="' + r.id + '" title="' + escapeHTML(t('btn_open_dir') + ': ' + r.path) + '">' +
-          '<span>' + escapeHTML(r.path) + '</span>' +
+          '<span>' + escapeHTML(formatShortPath(r.path, 32)) + '</span>' +
           '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6.5 3.5H3.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-3"/><path d="M9.5 2.5h4v4"/><path d="M13.5 2.5L7.5 8.5"/></svg>' +
         '</a></td>' +
         '<td><div><strong>' + portShow + '</strong></div><div><small style="color:var(--muted)">' + escapeHTML(modeTxt) + '</small></div></td>' +
