@@ -338,6 +338,59 @@ func withAccessLog(logger *accessLogger, enabled func() bool, next http.Handler)
 	})
 }
 
+func rateLimitChunkSize(bytesPerSec int64) int {
+	chunkSize := int(bytesPerSec / 10)
+	if chunkSize < 1024 {
+		return 1024
+	}
+	if chunkSize > 32*1024 {
+		return 32 * 1024
+	}
+	return chunkSize
+}
+
+func waitRateLimit(ctx context.Context, transferredBytes, bytesPerSec int64, startTime time.Time) error {
+	expected := time.Duration(float64(transferredBytes) / float64(bytesPerSec) * float64(time.Second))
+	elapsed := time.Since(startTime)
+	if expected <= elapsed {
+		return nil
+	}
+	timer := time.NewTimer(expected - elapsed)
+	select {
+	case <-ctx.Done():
+		timer.Stop()
+		return ctx.Err()
+	case <-timer.C:
+		return nil
+	}
+}
+
+type rateLimitReader struct {
+	io.ReadCloser
+	ctx         context.Context
+	bytesPerSec int64
+	startTime   time.Time
+	readBytes   int64
+}
+
+func (rr *rateLimitReader) Read(p []byte) (int, error) {
+	if rr.bytesPerSec <= 0 {
+		return rr.ReadCloser.Read(p)
+	}
+	maxRead := rateLimitChunkSize(rr.bytesPerSec)
+	if len(p) > maxRead {
+		p = p[:maxRead]
+	}
+	n, err := rr.ReadCloser.Read(p)
+	rr.readBytes += int64(n)
+	if n > 0 {
+		if waitErr := waitRateLimit(rr.ctx, rr.readBytes, rr.bytesPerSec, rr.startTime); waitErr != nil && err == nil {
+			return n, waitErr
+		}
+	}
+	return n, err
+}
+
 type rateLimitWriter struct {
 	http.ResponseWriter
 	ctx         context.Context
@@ -350,13 +403,7 @@ func (rw *rateLimitWriter) Write(p []byte) (int, error) {
 	if rw.bytesPerSec <= 0 {
 		return rw.ResponseWriter.Write(p)
 	}
-	chunkSize := int(rw.bytesPerSec / 10)
-	if chunkSize < 1024 {
-		chunkSize = 1024
-	}
-	if chunkSize > 32*1024 {
-		chunkSize = 32 * 1024
-	}
+	chunkSize := rateLimitChunkSize(rw.bytesPerSec)
 
 	written := 0
 	for written < len(p) {
@@ -370,17 +417,8 @@ func (rw *rateLimitWriter) Write(p []byte) (int, error) {
 		if err != nil {
 			return written, err
 		}
-
-		expected := time.Duration(float64(rw.sentBytes) / float64(rw.bytesPerSec) * float64(time.Second))
-		elapsed := time.Since(rw.startTime)
-		if expected > elapsed {
-			timer := time.NewTimer(expected - elapsed)
-			select {
-			case <-rw.ctx.Done():
-				timer.Stop()
-				return written, rw.ctx.Err()
-			case <-timer.C:
-			}
+		if waitErr := waitRateLimit(rw.ctx, rw.sentBytes, rw.bytesPerSec, rw.startTime); waitErr != nil {
+			return written, waitErr
 		}
 	}
 	return written, nil
@@ -403,11 +441,21 @@ func withRateLimit(limitKBLookup func() int, isAdmin func(*http.Request) bool, n
 			next.ServeHTTP(w, r)
 			return
 		}
+		bytesPerSec := int64(kb) * 1024
+		now := time.Now()
+		if r.Body != nil && r.Body != http.NoBody {
+			r.Body = &rateLimitReader{
+				ReadCloser:  r.Body,
+				ctx:         r.Context(),
+				bytesPerSec: bytesPerSec,
+				startTime:   now,
+			}
+		}
 		rlw := &rateLimitWriter{
 			ResponseWriter: w,
 			ctx:            r.Context(),
-			bytesPerSec:    int64(kb) * 1024,
-			startTime:      time.Now(),
+			bytesPerSec:    bytesPerSec,
+			startTime:      now,
 		}
 		next.ServeHTTP(rlw, r)
 	})
