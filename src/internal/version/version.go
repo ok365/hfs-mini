@@ -1,6 +1,6 @@
 package version
 
 const (
-	Version  = "1.5.3"
+	Version  = "1.5.4"
 	Homepage = "https://it365.janqi.com/hfs-mini/"
 )
