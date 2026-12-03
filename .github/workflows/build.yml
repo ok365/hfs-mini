@@ -22,7 +22,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.27"
+          go-version: "1.19"
           cache-dependency-path: src/go.sum
 
       - name: Convert SVG, Minify JS & Build Windows (amd64 / 386 / arm64)
@@ -75,7 +75,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.27"
+          go-version: "1.19"
           cache-dependency-path: src/go.sum
 
       - name: Install dependencies
@@ -139,7 +139,7 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v5
         with:
-          go-version: "1.27"
+          go-version: "1.19"
           cache-dependency-path: src/go.sum
 
       - name: Install Linux dependencies
