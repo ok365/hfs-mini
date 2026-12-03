@@ -65,6 +65,9 @@ type dirTemplateData struct {
 	LocalIPs       []string
 	AllowUpload    bool
 	AllowDelete    bool
+	HasUpdate      bool
+	LatestVersion  string
+	ReleaseURL     string
 	InitialItems   []dirEntryView
 	ExtraItemsJSON template.JS
 	LocalesJSON    template.JS
@@ -117,7 +120,7 @@ func hasDotSegment(relPath string) bool {
 }
 
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool, upd UpdateInfo) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
 	if !allowDotfiles && hasDotSegment(relPath) {
 		serveNotFound(w, r)
@@ -244,6 +247,9 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		LocalIPs:       pathutil.GetLocalIPs(),
 		AllowUpload:    allowUpload,
 		AllowDelete:    allowDelete,
+		HasUpdate:      upd.HasUpdate,
+		LatestVersion:  upd.LatestVersion,
+		ReleaseURL:     upd.ReleaseURL,
 		InitialItems:   initial,
 		ExtraItemsJSON: template.JS(extraBytes),
 		LocalesJSON:    template.JS(localesBytes),

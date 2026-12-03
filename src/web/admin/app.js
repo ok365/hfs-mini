@@ -66,6 +66,17 @@
     document.title = label;
     document.getElementById('appVersionBadge').textContent = 'v' + ver;
     document.getElementById('footerVersion').textContent = label;
+    var updEl = document.getElementById('footerUpdateLink');
+    if (updEl) {
+      var u = state && state.update_info;
+      if (u && u.has_update && u.latest_version) {
+        updEl.href = u.release_url || 'https://github.com/ok365/hfs-mini/releases';
+        updEl.textContent = t('new_version_available') + ' v' + u.latest_version;
+        updEl.style.display = 'inline-block';
+      } else {
+        updEl.style.display = 'none';
+      }
+    }
   }
 
   function applyI18n() {
@@ -241,6 +252,7 @@
     document.getElementById('setEnableCORS').checked = s.enable_cors !== false;
     document.getElementById('setEnableSAB').checked = !!s.enable_sab;
     document.getElementById('setEnableAccessLog').checked = !!s.enable_access_log;
+    document.getElementById('setEnableUpdateCheck').checked = !s.disable_update_check;
     document.getElementById('setAdminRemote').checked = !!s.admin_allow_remote;
     document.getElementById('cacheWarn').style.display = s.cache_mode === 'strong' ? 'block' : 'none';
     document.getElementById('remoteWarn').style.display = s.admin_allow_remote ? 'block' : 'none';
@@ -361,6 +373,7 @@
       cache_mode: document.getElementById('setCacheMode').value,
       enable_sab: document.getElementById('setEnableSAB').checked,
       enable_access_log: document.getElementById('setEnableAccessLog').checked,
+      disable_update_check: !document.getElementById('setEnableUpdateCheck').checked,
       rate_limit_kb: Math.max(0, Number(document.getElementById('setRateLimitKB').value) || 0),
       https_mode: document.getElementById('setHTTPSMode').value,
       https_port: Number(document.getElementById('setHTTPSPort').value) || 3443,

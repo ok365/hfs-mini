@@ -73,8 +73,9 @@ type Settings struct {
 	EnableCORS       bool         `json:"enable_cors"`
 	CacheMode        string       `json:"cache_mode"` // "none" | "negotiate" | "strong"
 	EnableSAB        bool         `json:"enable_sab"`
-	EnableAccessLog  bool         `json:"enable_access_log"`
-	RateLimitKB      int          `json:"rate_limit_kb"` // 0 表示不限速，单位 KB/s
+	EnableAccessLog    bool         `json:"enable_access_log"`
+	DisableUpdateCheck bool         `json:"disable_update_check,omitempty"`
+	RateLimitKB        int          `json:"rate_limit_kb"` // 0 表示不限速，单位 KB/s
 	HTTPSMode        string       `json:"https_mode"`    // "off" | "self" | "custom" | "acme"
 	HTTPSPort        int          `json:"https_port"`
 	TLSCertFile      string       `json:"tls_cert_file"`

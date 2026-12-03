@@ -39,7 +39,10 @@ type Manager struct {
 	adminFS           http.Handler
 	logger            *accessLogger
 	shutdownToken     string
+	updateMu          sync.RWMutex
+	updateInfo        UpdateInfo
 	OnSettingsChanged func(cfg config.Config)
+	OnUpdateAvailable func(info UpdateInfo)
 	OnQuit            func()
 }
 
@@ -110,6 +113,7 @@ func (m *Manager) Start() error {
 
 	m.syncDedicatedServers()
 	_ = m.syncHTTPSServer()
+	m.StartUpdateChecker()
 	return nil
 }
 
@@ -337,7 +341,7 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, !rt.HideDotfiles, !rt.DisableUpload, !rt.DisableDelete)
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, !rt.HideDotfiles, !rt.DisableUpload, !rt.DisableDelete, m.UpdateInfo())
 				return
 			}
 		}
@@ -412,7 +416,7 @@ func (m *Manager) syncDedicatedServers() {
 					break
 				}
 			}
-			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload, allowDelete)
+			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload, allowDelete, m.UpdateInfo())
 		}), func(r *http.Request) int64 {
 			if target, err := safeJoinAndCheck(routePath, r.URL.Path); err == nil {
 				if fi, err := os.Stat(target); err == nil && !fi.IsDir() {
@@ -593,6 +597,7 @@ func (m *Manager) handleAPI(w http.ResponseWriter, r *http.Request, endpoint str
 			c.Settings.CacheMode = req.CacheMode
 			c.Settings.EnableSAB = req.EnableSAB
 			c.Settings.EnableAccessLog = req.EnableAccessLog
+			c.Settings.DisableUpdateCheck = req.DisableUpdateCheck
 			c.Settings.RateLimitKB = req.RateLimitKB
 			c.Settings.HTTPSMode = req.HTTPSMode
 			c.Settings.HTTPSPort = req.HTTPSPort
@@ -635,6 +640,11 @@ func (m *Manager) handleAPI(w http.ResponseWriter, r *http.Request, endpoint str
 
 		_ = autostart.SetEnabled(req.AutoStart, req.SilentStart)
 		snap := m.store.Snapshot()
+		if snap.Settings.DisableUpdateCheck {
+			m.setUpdateInfo(UpdateInfo{})
+		} else {
+			go m.checkUpdateOnce()
+		}
 		if m.OnSettingsChanged != nil {
 			m.OnSettingsChanged(snap)
 		}
@@ -934,8 +944,9 @@ func (m *Manager) statePayload() map[string]any {
 		"main_port":  mp,
 		"https_port": hp,
 		"ips":        pathutil.GetLocalIPs(),
-		"settings":   snap.Settings,
-		"routes":     snap.Routes,
+		"settings":    snap.Settings,
+		"routes":      snap.Routes,
+		"update_info": m.UpdateInfo(),
 	}
 }
 

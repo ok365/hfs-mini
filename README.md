@@ -41,6 +41,20 @@ English |
 
 ---
 
+## Best Alternative to `python -m http.server`
+
+Tired of setting up a runtime and typing commands just to serve a folder? HFS Mini replaces `python -m http.server` (and `npx http-server`) with a one-click workflow:
+
+| | `python -m http.server` | **HFS Mini** |
+|---|---|---|
+| **Environment Setup** | Requires installing Python (and watching out for Python 2/3 differences) | **Zero dependencies** — single `<10 MB` executable |
+| **Startup Workflow** | Open terminal, `cd` into folder, type tedious CLI flags every time | **One-click launch** — double-click to auto-share current folder (or paste any path) |
+| **Browser Access** | Manually copy/type `http://localhost:8000` in your browser | **Auto-opens browser** with both Admin UI and file list, plus instant LAN QR codes |
+| **Background Running** | Stops as soon as you close the terminal window | **System tray & autostart** — ~10 MB RAM, restores previous folders on reboot |
+| **Transfer & Dev Features** | No search, no ZIP, no upload, no `Range` seek, no `Gzip`, no HTTPS/CORS | **Search, streaming ZIP, chunked upload, `Range`, `Gzip`, `CORS`, `COOP/COEP`, HTTPS** |
+
+---
+
 ## Features
 
 - **Single Binary, Zero Dependencies**: Built with Go and embedded web assets (no Node.js, no external CDN, runs 100% offline).

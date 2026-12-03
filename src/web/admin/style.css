@@ -130,6 +130,12 @@ tr:last-child td { border-bottom: none; }
   padding: 8px 14px; border-radius: 6px; font-size: 13px; opacity: 0; pointer-events: none; transition: opacity 0.2s;
 }
 .toast.show { opacity: 1; }
+.update-badge {
+  display: inline-block; margin-left: 8px; padding: 2px 9px; border-radius: 999px;
+  background: var(--accent); color: #fff !important; font-size: 11px; font-weight: 600;
+  text-decoration: none; vertical-align: middle;
+}
+.update-badge:hover { opacity: 0.9; text-decoration: none !important; }
 @media (max-width: 640px) {
   body { padding: 10px; }
   input[type="text"], input[type="number"], select, button { font-size: 16px; }

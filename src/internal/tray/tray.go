@@ -30,18 +30,21 @@ type langMenuItem struct {
 
 // Controller 管理托盘菜单及状态同步
 type Controller struct {
-	store       *config.Store
-	mgr         *server.Manager
-	mTitle      *systray.MenuItem
-	mOpen       *systray.MenuItem
-	mCopy       *systray.MenuItem
-	mRevealApp  *systray.MenuItem
-	mAutoStart  *systray.MenuItem
-	mLang       *systray.MenuItem
-	mQuit       *systray.MenuItem
+	store        *config.Store
+	mgr          *server.Manager
+	mTitle       *systray.MenuItem
+	mGithub      *systray.MenuItem
+	mOpen        *systray.MenuItem
+	mCopy        *systray.MenuItem
+	mRevealApp   *systray.MenuItem
+	mAutoStart   *systray.MenuItem
+	mLang        *systray.MenuItem
+	mQuit        *systray.MenuItem
 	langItems    []langMenuItem
 	openOnReady  bool
 	extraOpenURL string
+	urlMu        sync.RWMutex
+	githubURL    string
 }
 
 // Run 启动系统托盘主循环（阻塞直到退出）
@@ -51,6 +54,7 @@ func Run(store *config.Store, mgr *server.Manager, openOnReady bool, extraOpenUR
 		mgr:          mgr,
 		openOnReady:  openOnReady,
 		extraOpenURL: extraOpenURL,
+		githubURL:    "https://github.com/ok365/hfs-mini",
 	}
 	mgr.OnSettingsChanged = func(cfg config.Config) {
 		c.SyncAutoStart(cfg.Settings.AutoStart)
@@ -60,7 +64,39 @@ func Run(store *config.Store, mgr *server.Manager, openOnReady bool, extraOpenUR
 		}
 		c.ApplyLanguage(lang)
 	}
+	mgr.OnUpdateAvailable = func(info server.UpdateInfo) {
+		c.ApplyUpdateInfo(info)
+	}
 	systray.Run(c.onReady, c.onExit)
+}
+
+// ApplyUpdateInfo 更新托盘第 2 项的标题与跳转地址
+func (c *Controller) ApplyUpdateInfo(info server.UpdateInfo) {
+	c.urlMu.Lock()
+	if info.HasUpdate && info.ReleaseURL != "" {
+		c.githubURL = info.ReleaseURL
+	} else {
+		c.githubURL = "https://github.com/ok365/hfs-mini"
+	}
+	c.urlMu.Unlock()
+
+	if c.mGithub == nil {
+		return
+	}
+	if info.HasUpdate {
+		c.mGithub.SetTitle("HFS mini (New)")
+	} else {
+		c.mGithub.SetTitle("HFS mini GitHub")
+	}
+}
+
+func (c *Controller) getGithubURL() string {
+	c.urlMu.RLock()
+	defer c.urlMu.RUnlock()
+	if c.githubURL != "" {
+		return c.githubURL
+	}
+	return "https://github.com/ok365/hfs-mini"
 }
 
 // SyncAutoStart 同步托盘菜单上的开机启动勾选状态
@@ -145,7 +181,7 @@ func (c *Controller) onReady() {
 	}
 
 	c.mTitle = systray.AddMenuItem("HFS Mini", "")
-	c.mTitle.Disable()
+	c.mGithub = systray.AddMenuItem("HFS mini GitHub", "")
 	systray.AddSeparator()
 
 	c.mOpen = systray.AddMenuItem("Open", "")
@@ -162,6 +198,7 @@ func (c *Controller) onReady() {
 
 	c.mQuit = systray.AddMenuItem("Quit", "")
 	c.ApplyLanguage(activeLang)
+	c.ApplyUpdateInfo(c.mgr.UpdateInfo())
 
 	if c.openOnReady {
 		_ = pathutil.OpenBrowser(c.mgr.AdminURL())
@@ -189,6 +226,10 @@ func (c *Controller) onReady() {
 	go func() {
 		for {
 			select {
+			case <-c.mTitle.ClickedCh:
+				_ = pathutil.OpenBrowser(version.Homepage)
+			case <-c.mGithub.ClickedCh:
+				_ = pathutil.OpenBrowser(c.getGithubURL())
 			case <-c.mOpen.ClickedCh:
 				_ = pathutil.OpenBrowser(c.mgr.AdminURL())
 			case <-c.mCopy.ClickedCh:
