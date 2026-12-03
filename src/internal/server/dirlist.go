@@ -14,6 +14,7 @@ import (
 	"path"
 	"path/filepath"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 
@@ -62,6 +63,7 @@ type dirTemplateData struct {
 	MountPrefix    string
 	Breadcrumbs    []breadcrumbItem
 	LocalIPs       []string
+	AllowUpload    bool
 	InitialItems   []dirEntryView
 	ExtraItemsJSON template.JS
 	LocalesJSON    template.JS
@@ -114,7 +116,7 @@ func hasDotSegment(relPath string) bool {
 }
 
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
 	if !allowDotfiles && hasDotSegment(relPath) {
 		serveNotFound(w, r)
@@ -155,6 +157,10 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		serveStreamZip(w, r, rootDir, relPath, target, allowDotfiles)
 		return
 	}
+	if r.URL.Query().Get("HFSminiUpload") == "1" {
+		serveChunkUpload(w, r, target, allowUpload, allowDotfiles)
+		return
+	}
 
 	if !disableIndex && r.URL.Query().Get("HFSminiView") != "list" {
 		indexFile := filepath.Join(target, "index.html")
@@ -173,6 +179,9 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	items := make([]dirEntryView, 0, len(entries))
 	for _, entry := range entries {
 		name := entry.Name()
+		if strings.HasPrefix(name, ".hfsmini_part_") {
+			continue
+		}
 		if !allowDotfiles && strings.HasPrefix(name, ".") {
 			continue
 		}
@@ -228,6 +237,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		MountPrefix:    mountPrefix,
 		Breadcrumbs:    buildBreadcrumbs(fullReqPath),
 		LocalIPs:       pathutil.GetLocalIPs(),
+		AllowUpload:    allowUpload,
 		InitialItems:   initial,
 		ExtraItemsJSON: template.JS(extraBytes),
 		LocalesJSON:    template.JS(localesBytes),
@@ -447,4 +457,144 @@ func addFileToZip(zw *zip.Writer, filePath, zipEntryPath string, fi os.FileInfo)
 	}
 	_, err = io.Copy(writer, f)
 	return err
+}
+
+func sanitizeUploadID(raw string) string {
+	var b strings.Builder
+	for _, r := range raw {
+		if (r >= 'a' && r <= 'z') || (r >= 'A' && r <= 'Z') || (r >= '0' && r <= '9') || r == '-' || r == '_' {
+			b.WriteRune(r)
+			if b.Len() >= 48 {
+				break
+			}
+		}
+	}
+	if b.Len() == 0 {
+		return "0"
+	}
+	return b.String()
+}
+
+func uniqueUploadTarget(dirTarget, name string) (string, string) {
+	candidate := filepath.Join(dirTarget, name)
+	if _, err := os.Stat(candidate); os.IsNotExist(err) {
+		return name, candidate
+	}
+	ext := filepath.Ext(name)
+	stem := strings.TrimSuffix(name, ext)
+	for i := 1; i < 10000; i++ {
+		alt := fmt.Sprintf("%s (%d)%s", stem, i, ext)
+		p := filepath.Join(dirTarget, alt)
+		if _, err := os.Stat(p); os.IsNotExist(err) {
+			return alt, p
+		}
+	}
+	alt := fmt.Sprintf("%s (%d)%s", stem, os.Getpid(), ext)
+	return alt, filepath.Join(dirTarget, alt)
+}
+
+func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, allowUpload bool, allowDotfiles bool) {
+	if !allowUpload {
+		writeErr(w, http.StatusForbidden, "upload disabled")
+		return
+	}
+	if r.Method != http.MethodPost {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	q := r.URL.Query()
+	rawName := strings.TrimSpace(q.Get("name"))
+	baseName := filepath.Base(rawName)
+	if rawName == "" || baseName == "" || baseName == "." || baseName == ".." ||
+		strings.ContainsAny(rawName, `/\`) || strings.ContainsRune(baseName, 0) {
+		writeErr(w, http.StatusBadRequest, "invalid file name")
+		return
+	}
+	if !allowDotfiles && strings.HasPrefix(baseName, ".") {
+		writeErr(w, http.StatusForbidden, "dotfiles are not allowed")
+		return
+	}
+
+	uploadID := sanitizeUploadID(q.Get("id"))
+	partPath := filepath.Join(dirTarget, ".hfsmini_part_"+uploadID+"_"+baseName)
+
+	if q.Get("action") == "delete" {
+		_ = os.Remove(partPath)
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+		return
+	}
+
+	offset, err := strconv.ParseInt(q.Get("offset"), 10, 64)
+	if err != nil || offset < 0 {
+		writeErr(w, http.StatusBadRequest, "invalid offset")
+		return
+	}
+	total, err := strconv.ParseInt(q.Get("total"), 10, 64)
+	if err != nil || total < 0 || offset > total {
+		writeErr(w, http.StatusBadRequest, "invalid total")
+		return
+	}
+
+	var f *os.File
+	if offset == 0 {
+		f, err = os.OpenFile(partPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0644)
+		if err != nil {
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+	} else {
+		fi, statErr := os.Stat(partPath)
+		if statErr != nil {
+			writeErr(w, http.StatusConflict, "upload part not found")
+			return
+		}
+		if fi.Size() != offset {
+			writeJSON(w, http.StatusConflict, map[string]any{
+				"error":         "offset mismatch",
+				"actual_offset": fi.Size(),
+			})
+			return
+		}
+		f, err = os.OpenFile(partPath, os.O_WRONLY, 0644)
+		if err != nil {
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		if _, err := f.Seek(offset, io.SeekStart); err != nil {
+			_ = f.Close()
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+	}
+
+	written, copyErr := io.Copy(f, r.Body)
+	closeErr := f.Close()
+	if copyErr != nil {
+		writeErr(w, http.StatusInternalServerError, copyErr.Error())
+		return
+	}
+	if closeErr != nil {
+		writeErr(w, http.StatusInternalServerError, closeErr.Error())
+		return
+	}
+
+	newOffset := offset + written
+	if newOffset >= total {
+		finalName, finalPath := uniqueUploadTarget(dirTarget, baseName)
+		if err := os.Rename(partPath, finalPath); err != nil {
+			writeErr(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{
+			"done":   true,
+			"name":   finalName,
+			"offset": newOffset,
+		})
+		return
+	}
+
+	writeJSON(w, http.StatusOK, map[string]any{
+		"done":   false,
+		"offset": newOffset,
+	})
 }

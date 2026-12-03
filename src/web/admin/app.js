@@ -265,10 +265,11 @@
     var mode = document.getElementById('modeSelect').value;
     var port = Number(document.getElementById('dedicatedPortInput').value) || 0;
     var disableIndex = !document.getElementById('chkEnableIndex').checked;
+    var disableUpload = !document.getElementById('chkEnableUpload').checked;
     api('routes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ raw_path: raw, mode: mode, port: port, disable_index: disableIndex })
+      body: JSON.stringify({ raw_path: raw, mode: mode, port: port, disable_index: disableIndex, disable_upload: disableUpload })
     }).then(function (res) {
       document.getElementById('pathInput').value = '';
       renderState(res.state);
@@ -438,6 +439,7 @@
       document.getElementById('editPort').value = route.port || state.main_port;
       document.getElementById('editEnableIndex').checked = !route.disable_index;
       document.getElementById('editNoDotfiles').checked = !route.allow_dotfiles;
+      document.getElementById('editEnableUpload').checked = !route.disable_upload;
       document.getElementById('editModal').style.display = 'flex';
     }
   });
@@ -603,7 +605,8 @@
         mode: document.getElementById('editMode').value,
         port: Number(document.getElementById('editPort').value) || 0,
         disable_index: !document.getElementById('editEnableIndex').checked,
-        allow_dotfiles: !document.getElementById('editNoDotfiles').checked
+        allow_dotfiles: !document.getElementById('editNoDotfiles').checked,
+        disable_upload: !document.getElementById('editEnableUpload').checked
       })
     }).then(function (res) {
       document.getElementById('editModal').style.display = 'none';

@@ -36,6 +36,7 @@ type RouteItem struct {
 	Enabled       bool   `json:"enabled"`
 	DisableIndex  bool   `json:"disable_index,omitempty"`
 	AllowDotfiles bool   `json:"allow_dotfiles,omitempty"`
+	DisableUpload bool   `json:"disable_upload,omitempty"`
 	Source        string `json:"source,omitempty"` // "auto" | "cli" | "manual"
 	Note          string `json:"note"`
 	CreatedAt     int64  `json:"created_at"`
@@ -112,6 +113,7 @@ func DefaultConfig() Config {
 			AutoOpenOnStart:  false,
 			EnableCORS:       true,
 			CacheMode:        CacheModeNone,
+			RateLimitKB:      20480,
 			HTTPSMode:        HTTPSModeOff,
 			HTTPSPort:        3443,
 		},

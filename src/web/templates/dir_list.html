@@ -139,6 +139,36 @@
     padding: 10px 16px; background: rgba(0, 0, 0, 0.45);
   }
   .lb-zoom-txt { min-width: 52px; text-align: center; font-size: 13px; color: #d1d5db; font-variant-numeric: tabular-nums; }
+  .drop-overlay {
+    position: fixed; inset: 0; z-index: 9500; display: none; align-items: center; justify-content: center;
+    background: rgba(9, 105, 218, 0.16); backdrop-filter: blur(2px); pointer-events: none; padding: 24px;
+  }
+  .drop-overlay.open { display: flex; }
+  .drop-box {
+    background: var(--card); color: var(--text); border: 2px dashed var(--accent); border-radius: 14px;
+    padding: 32px 44px; font-size: 16px; font-weight: 600; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  }
+  .upload-panel {
+    position: fixed; right: 16px; bottom: 16px; z-index: 9200; width: 360px; max-width: calc(100vw - 24px);
+    max-height: 55vh; display: none; flex-direction: column; background: var(--card); border: 1px solid var(--border);
+    border-radius: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22); overflow: hidden;
+  }
+  .upload-panel.open { display: flex; }
+  .upload-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-bottom: 1px solid var(--border); font-weight: 600; font-size: 13px;
+  }
+  .upload-list { overflow-y: auto; padding: 8px 12px; display: flex; flex-direction: column; gap: 8px; }
+  .upload-item {
+    border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; background: var(--bg);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .upload-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .upload-name { font-size: 13px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; }
+  .upload-acts { display: inline-flex; gap: 4px; flex-shrink: 0; }
+  .upload-bar { height: 5px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .upload-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.12s linear; }
+  .upload-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
   @media (max-width: 640px) {
     body { padding: 10px; }
     input[type="search"], select, button, a.btn-link { font-size: 16px; }
@@ -160,6 +190,7 @@
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Search...">
       <button id="zipBtn" type="button" class="active" style="display:none;"></button>
+      {{if .AllowUpload}}<button id="uploadBtn" type="button" class="active" data-i18n="btn_upload">Upload</button><input id="uploadInput" type="file" multiple style="display:none;">{{end}}
       <button id="qrBtn" type="button">QR Code</button>
       <select id="langSelect" title="Language"></select>
       <button id="themeBtn" type="button">🌙</button>
@@ -270,6 +301,21 @@
   </div>
 </div>
 
+{{if .AllowUpload}}
+<div id="dropOverlay" class="drop-overlay">
+  <div class="drop-box" data-i18n="upload_drop_hint">Drop files here to upload</div>
+</div>
+<div id="uploadPanel" class="upload-panel" role="region" aria-label="Uploads">
+  <div class="upload-head">
+    <span id="uploadTitle" data-i18n="upload_manager">Uploads</span>
+    <div style="display:flex;gap:6px;align-items:center;">
+      <button id="uploadClearBtn" type="button" data-i18n="upload_clear_done" style="padding:3px 8px;font-size:12px;">Clear Done</button>
+      <button id="uploadCloseBtn" type="button" style="padding:3px 8px;font-size:12px;">✕</button>
+    </div>
+  </div>
+  <div id="uploadList" class="upload-list"></div>
+</div>
+{{end}}
 <script>
 {{.QRScript}}
 </script>
@@ -839,6 +885,266 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   } else if (allItems.length > PAGE_SIZE) {
     render();
   }
+
+  {{if .AllowUpload}}
+  (function() {
+    var CHUNK_SIZE = 2 * 1024 * 1024;
+    var SVG_PAUSE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+    var SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+    var SVG_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+    var uploadBtn = document.getElementById('uploadBtn');
+    var uploadInput = document.getElementById('uploadInput');
+    var uploadPanel = document.getElementById('uploadPanel');
+    var uploadList = document.getElementById('uploadList');
+    var uploadCloseBtn = document.getElementById('uploadCloseBtn');
+    var uploadClearBtn = document.getElementById('uploadClearBtn');
+    var dropOverlay = document.getElementById('dropOverlay');
+
+    var queue = [];
+    var uploadSeq = 0;
+    var dragDepth = 0;
+    var completedAny = false;
+
+    function statusText(it) {
+      if (it.status === 'uploading') return t('upload_uploading');
+      if (it.status === 'paused') return t('upload_paused');
+      if (it.status === 'done') return t('upload_done');
+      if (it.status === 'error') return it.error || t('upload_failed');
+      return t('upload_queued');
+    }
+
+    function renderQueue() {
+      if (!queue.length) {
+        uploadPanel.classList.remove('open');
+        uploadList.innerHTML = '';
+        return;
+      }
+      uploadPanel.classList.add('open');
+      var html = '';
+      for (var i = 0; i < queue.length; i++) {
+        var it = queue[i];
+        var total = it.file.size || 0;
+        var sent = Math.min(total, it.offset + (it.loadedInChunk || 0));
+        var pct = total > 0 ? Math.min(100, Math.round((sent / total) * 100)) : (it.status === 'done' ? 100 : 0);
+        var toggleBtn = '';
+        if (it.status === 'uploading' || it.status === 'queued') {
+          var pTitle = escapeHTML(t('upload_pause'));
+          toggleBtn = '<button type="button" class="icon-btn up-toggle" data-uid="' + it.id + '" title="' + pTitle + '" aria-label="' + pTitle + '">' + SVG_PAUSE + '</button>';
+        } else if (it.status === 'paused' || it.status === 'error') {
+          var rTitle = escapeHTML(t('upload_resume'));
+          toggleBtn = '<button type="button" class="icon-btn up-toggle" data-uid="' + it.id + '" title="' + rTitle + '" aria-label="' + rTitle + '">' + SVG_PLAY + '</button>';
+        }
+        var dTitle = escapeHTML(t('upload_delete'));
+        var delBtn = '<button type="button" class="icon-btn up-del" data-uid="' + it.id + '" title="' + dTitle + '" aria-label="' + dTitle + '">' + SVG_DEL + '</button>';
+        html += '<div class="upload-item">' +
+          '<div class="upload-row"><span class="upload-name" title="' + escapeHTML(it.file.name) + '">' + escapeHTML(it.file.name) + '</span>' +
+          '<span class="upload-acts">' + toggleBtn + delBtn + '</span></div>' +
+          '<div class="upload-bar"><div class="upload-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="upload-meta"><span>' + escapeHTML(statusText(it)) + '</span><span>' + formatSize(sent) + ' / ' + formatSize(total) + ' (' + pct + '%)</span></div>' +
+          '</div>';
+      }
+      uploadList.innerHTML = html;
+    }
+
+    function sendNextChunk(it) {
+      if (it.status !== 'uploading') return;
+      var total = it.file.size || 0;
+      var end = Math.min(total, it.offset + CHUNK_SIZE);
+      var blob = it.file.slice(it.offset, end);
+      var xhr = new XMLHttpRequest();
+      it.xhr = xhr;
+      var url = '?HFSminiUpload=1&id=' + encodeURIComponent(it.id) +
+        '&name=' + encodeURIComponent(it.file.name) +
+        '&offset=' + it.offset + '&total=' + total;
+      xhr.open('POST', url, true);
+      xhr.upload.onprogress = function(ev) {
+        if (ev.lengthComputable && it.status === 'uploading') {
+          it.loadedInChunk = ev.loaded;
+          renderQueue();
+        }
+      };
+      xhr.onload = function() {
+        it.xhr = null;
+        it.loadedInChunk = 0;
+        if (it.status !== 'uploading') return;
+        if (xhr.status >= 200 && xhr.status < 300) {
+          var res = {};
+          try { res = JSON.parse(xhr.responseText || '{}'); } catch (e) {}
+          it.offset = typeof res.offset === 'number' ? res.offset : end;
+          if (res.done || it.offset >= total) {
+            it.status = 'done';
+            completedAny = true;
+            renderQueue();
+            pumpQueue();
+          } else {
+            renderQueue();
+            sendNextChunk(it);
+          }
+        } else {
+          var msg = '';
+          try { msg = (JSON.parse(xhr.responseText || '{}')).error || ''; } catch (e) {}
+          it.status = 'error';
+          it.error = msg || ('HTTP ' + xhr.status);
+          renderQueue();
+          pumpQueue();
+        }
+      };
+      xhr.onerror = function() {
+        it.xhr = null;
+        it.loadedInChunk = 0;
+        if (it.status === 'uploading') {
+          it.status = 'error';
+          it.error = t('upload_failed');
+          renderQueue();
+          pumpQueue();
+        }
+      };
+      xhr.onabort = function() {
+        it.xhr = null;
+        it.loadedInChunk = 0;
+        renderQueue();
+      };
+      xhr.send(blob);
+    }
+
+    function pumpQueue() {
+      var active = queue.some(function(x) { return x.status === 'uploading'; });
+      if (active) return;
+      var next = null;
+      for (var i = 0; i < queue.length; i++) {
+        if (queue[i].status === 'queued') { next = queue[i]; break; }
+      }
+      if (next) {
+        next.status = 'uploading';
+        renderQueue();
+        sendNextChunk(next);
+        return;
+      }
+      if (completedAny) {
+        var hasPending = queue.some(function(x) {
+          return x.status === 'queued' || x.status === 'uploading' || x.status === 'paused' || x.status === 'error';
+        });
+        if (!hasPending) {
+          completedAny = false;
+          setTimeout(function() { location.reload(); }, 450);
+        }
+      }
+    }
+
+    function enqueueFiles(fileList) {
+      if (!fileList || !fileList.length) return;
+      for (var i = 0; i < fileList.length; i++) {
+        var f = fileList[i];
+        if (!f) continue;
+        uploadSeq++;
+        queue.push({
+          id: Date.now().toString(36) + '_' + uploadSeq,
+          file: f,
+          offset: 0,
+          loadedInChunk: 0,
+          status: 'queued',
+          error: '',
+          xhr: null
+        });
+      }
+      renderQueue();
+      pumpQueue();
+    }
+
+    if (uploadBtn && uploadInput) {
+      uploadBtn.addEventListener('click', function() { uploadInput.click(); });
+      uploadInput.addEventListener('change', function() {
+        enqueueFiles(uploadInput.files);
+        uploadInput.value = '';
+      });
+    }
+
+    uploadList.addEventListener('click', function(e) {
+      var tBtn = e.target && e.target.closest ? e.target.closest('.up-toggle') : null;
+      if (tBtn) {
+        var uid = tBtn.getAttribute('data-uid');
+        var it = queue.find(function(x) { return x.id === uid; });
+        if (!it) return;
+        if (it.status === 'uploading' || it.status === 'queued') {
+          it.status = 'paused';
+          if (it.xhr) it.xhr.abort();
+          renderQueue();
+          pumpQueue();
+        } else if (it.status === 'paused' || it.status === 'error') {
+          it.status = 'queued';
+          it.error = '';
+          renderQueue();
+          pumpQueue();
+        }
+        return;
+      }
+      var dBtn = e.target && e.target.closest ? e.target.closest('.up-del') : null;
+      if (dBtn) {
+        var delId = dBtn.getAttribute('data-uid');
+        var idx = queue.findIndex(function(x) { return x.id === delId; });
+        if (idx === -1) return;
+        var item = queue[idx];
+        var wasUploading = item.status === 'uploading';
+        item.status = 'deleted';
+        if (item.xhr) item.xhr.abort();
+        if (item.offset > 0) {
+          fetch('?HFSminiUpload=1&action=delete&id=' + encodeURIComponent(item.id) + '&name=' + encodeURIComponent(item.file.name), { method: 'POST' }).catch(function() {});
+        }
+        queue.splice(idx, 1);
+        renderQueue();
+        if (wasUploading) pumpQueue();
+      }
+    });
+
+    if (uploadClearBtn) {
+      uploadClearBtn.addEventListener('click', function() {
+        queue = queue.filter(function(x) { return x.status !== 'done'; });
+        renderQueue();
+      });
+    }
+    if (uploadCloseBtn) {
+      uploadCloseBtn.addEventListener('click', function() {
+        uploadPanel.classList.remove('open');
+      });
+    }
+
+    function hasFilesTransfer(e) {
+      return e.dataTransfer && e.dataTransfer.types && Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') !== -1;
+    }
+
+    document.addEventListener('dragenter', function(e) {
+      if (!hasFilesTransfer(e)) return;
+      e.preventDefault();
+      dragDepth++;
+      dropOverlay.classList.add('open');
+    });
+    document.addEventListener('dragover', function(e) {
+      if (!hasFilesTransfer(e)) return;
+      e.preventDefault();
+    });
+    document.addEventListener('dragleave', function(e) {
+      if (!hasFilesTransfer(e)) return;
+      dragDepth = Math.max(0, dragDepth - 1);
+      if (dragDepth === 0) dropOverlay.classList.remove('open');
+    });
+    document.addEventListener('drop', function(e) {
+      if (!hasFilesTransfer(e)) return;
+      e.preventDefault();
+      dragDepth = 0;
+      dropOverlay.classList.remove('open');
+      enqueueFiles(e.dataTransfer.files);
+    });
+
+    document.addEventListener('paste', function(e) {
+      var files = e.clipboardData && e.clipboardData.files;
+      if (files && files.length > 0) {
+        e.preventDefault();
+        enqueueFiles(files);
+      }
+    });
+  })();
+  {{end}}
 })();
 </script>
 </body>
