@@ -37,6 +37,7 @@ type RouteItem struct {
 	DisableIndex  bool   `json:"disable_index,omitempty"`
 	AllowDotfiles bool   `json:"allow_dotfiles,omitempty"`
 	DisableUpload bool   `json:"disable_upload,omitempty"`
+	DisableDelete bool   `json:"disable_delete,omitempty"`
 	Source        string `json:"source,omitempty"` // "auto" | "cli" | "manual"
 	Note          string `json:"note"`
 	CreatedAt     int64  `json:"created_at"`

@@ -147,7 +147,7 @@
     var html = '';
     state.routes.forEach(function (r) {
       var u1 = routeURL(r, localIp);
-      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a>' + urlIconBtns(u1) + '</div>';
+      var urlHtml = '<div class="url-lines"><div class="url-line"><a class="url-link" data-route-id="' + r.id + '" href="' + escapeHTML(u1) + '" target="_blank" rel="noopener">' + escapeHTML(u1) + '</a>' + urlIconBtns(u1) + '</div>';
       if (lanIps.length > 0) {
         var u2 = routeURL(r, lanIps[0]);
         var moreHtml = '';
@@ -155,13 +155,13 @@
           var allIps = [localIp].concat(lanIps);
           var popRows = allIps.map(function (ip) {
             var u = routeURL(r, ip);
-            return '<div class="url-pop-item"><a href="' + escapeHTML(u) + '" target="_blank" rel="noopener">' + escapeHTML(u) + '</a>' +
+            return '<div class="url-pop-item"><a data-route-id="' + r.id + '" href="' + escapeHTML(u) + '" target="_blank" rel="noopener">' + escapeHTML(u) + '</a>' +
               '<span style="display:inline-flex;gap:2px;flex-shrink:0;">' + urlIconBtns(u) + '</span></div>';
           }).join('');
           moreHtml = '<div class="url-more"><button type="button" class="url-more-btn">' + escapeHTML(t('btn_more')) + ' (' + allIps.length + ')</button>' +
             '<div class="url-more-pop">' + popRows + '</div></div>';
         }
-        urlHtml += '<div class="url-line"><a class="url-link" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + urlIconBtns(u2) + moreHtml + '</div>';
+        urlHtml += '<div class="url-line"><a class="url-link" data-route-id="' + r.id + '" href="' + escapeHTML(u2) + '" target="_blank" rel="noopener">' + escapeHTML(u2) + '</a>' + urlIconBtns(u2) + moreHtml + '</div>';
       }
       urlHtml += '</div>';
 
@@ -266,10 +266,11 @@
     var port = Number(document.getElementById('dedicatedPortInput').value) || 0;
     var disableIndex = !document.getElementById('chkEnableIndex').checked;
     var disableUpload = !document.getElementById('chkEnableUpload').checked;
+    var disableDelete = !document.getElementById('chkEnableDelete').checked;
     api('routes', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ raw_path: raw, mode: mode, port: port, disable_index: disableIndex, disable_upload: disableUpload })
+      body: JSON.stringify({ raw_path: raw, mode: mode, port: port, disable_index: disableIndex, disable_upload: disableUpload, disable_delete: disableDelete })
     }).then(function (res) {
       document.getElementById('pathInput').value = '';
       renderState(res.state);
@@ -407,6 +408,16 @@
       wrap.classList.toggle('open', !wasOpen);
       return;
     }
+    var routeUrlLink = e.target.closest ? e.target.closest('a[data-route-id]') : null;
+    if (routeUrlLink) {
+      var rid = routeUrlLink.getAttribute('data-route-id');
+      var targetRoute = state.routes.find(function (r) { return r.id === rid; });
+      if (targetRoute && !targetRoute.enabled) {
+        e.preventDefault();
+        toast(t('err_route_stopped'));
+        return;
+      }
+    }
     var btn = e.target.closest ? e.target.closest('[data-act]') : e.target;
     if (!btn || !btn.getAttribute) return;
     if (btn.tagName === 'A') e.preventDefault();
@@ -418,6 +429,10 @@
     if (!route) return;
 
     if (act === 'open') {
+      if (!route.enabled) {
+        toast(t('err_route_stopped'));
+        return;
+      }
       window.open(routeURL(route, shareIP()), '_blank');
     } else if (act === 'reveal') {
       api('routes/' + id + '/reveal', { method: 'POST' }).catch(function (e) { toast(e.message); });
@@ -440,6 +455,7 @@
       document.getElementById('editEnableIndex').checked = !route.disable_index;
       document.getElementById('editNoDotfiles').checked = !route.allow_dotfiles;
       document.getElementById('editEnableUpload').checked = !route.disable_upload;
+      document.getElementById('editEnableDelete').checked = !route.disable_delete;
       document.getElementById('editModal').style.display = 'flex';
     }
   });
@@ -606,7 +622,8 @@
         port: Number(document.getElementById('editPort').value) || 0,
         disable_index: !document.getElementById('editEnableIndex').checked,
         allow_dotfiles: !document.getElementById('editNoDotfiles').checked,
-        disable_upload: !document.getElementById('editEnableUpload').checked
+        disable_upload: !document.getElementById('editEnableUpload').checked,
+        disable_delete: !document.getElementById('editEnableDelete').checked
       })
     }).then(function (res) {
       document.getElementById('editModal').style.display = 'none';

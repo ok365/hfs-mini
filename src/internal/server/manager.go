@@ -337,7 +337,7 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, rt.AllowDotfiles, !rt.DisableUpload)
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, rt.AllowDotfiles, !rt.DisableUpload, !rt.DisableDelete)
 				return
 			}
 		}
@@ -402,15 +402,17 @@ func (m *Manager) syncDedicatedServers() {
 			disableIdx := false
 			allowDotfiles := false
 			allowUpload := true
+			allowDelete := true
 			for _, curRt := range curCfg.Routes {
 				if curRt.ID == routeID {
 					disableIdx = curRt.DisableIndex
 					allowDotfiles = curRt.AllowDotfiles
 					allowUpload = !curRt.DisableUpload
+					allowDelete = !curRt.DisableDelete
 					break
 				}
 			}
-			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload)
+			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload, allowDelete)
 		}), func(r *http.Request) int64 {
 			if target, err := safeJoinAndCheck(routePath, r.URL.Path); err == nil {
 				if fi, err := os.Stat(target); err == nil && !fi.IsDir() {
@@ -684,6 +686,7 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 		Port          int    `json:"port"`
 		DisableIndex  bool   `json:"disable_index"`
 		DisableUpload bool   `json:"disable_upload"`
+		DisableDelete bool   `json:"disable_delete"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -728,6 +731,7 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 		Enabled:       true,
 		DisableIndex:  body.DisableIndex,
 		DisableUpload: body.DisableUpload,
+		DisableDelete: body.DisableDelete,
 		Source:        "manual",
 		CreatedAt:     now,
 		UpdatedAt:     now,
@@ -765,6 +769,7 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 		DisableIndex  *bool  `json:"disable_index"`
 		AllowDotfiles *bool  `json:"allow_dotfiles"`
 		DisableUpload *bool  `json:"disable_upload"`
+		DisableDelete *bool  `json:"disable_delete"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -796,6 +801,9 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				}
 				if body.DisableUpload != nil {
 					c.Routes[i].DisableUpload = *body.DisableUpload
+				}
+				if body.DisableDelete != nil {
+					c.Routes[i].DisableDelete = *body.DisableDelete
 				}
 				c.Routes[i].UpdatedAt = time.Now().Unix()
 				return nil

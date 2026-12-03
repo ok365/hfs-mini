@@ -51,6 +51,8 @@ button.primary:hover { opacity: 0.92; }
 button.danger { color: var(--danger); border-color: var(--danger); }
 .quick-toggles { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 10px; color: var(--muted); font-size: 13px; }
 .quick-toggles label, .checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+.add-card .hover-only { display: none; }
+.add-card:hover .hover-only { display: flex; }
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }

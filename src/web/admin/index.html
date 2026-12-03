@@ -26,7 +26,7 @@
     </div>
   </header>
 
-  <section class="card">
+  <section class="card add-card">
     <h2 data-i18n="add_path_title">Quick Add Directory or File</h2>
     <div class="add-row">
       <input id="pathInput" type="text" placeholder="Paste folder or file path...">
@@ -39,10 +39,11 @@
       <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">Add to Shared Folders</button>
     </div>
     <div class="quick-toggles">
-      <label><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">Auto start after paste</span></label>
-      <label><input id="chkAutoOpen" type="checkbox"> <span data-i18n="auto_open_page">Auto open page</span></label>
+      <label><input id="chkEnableUpload" type="checkbox" checked> <span data-i18n="enable_upload">Allow File Upload</span></label>
+      <label><input id="chkEnableDelete" type="checkbox" checked> <span data-i18n="enable_delete">Allow File Delete</span></label>
       <label><input id="chkEnableIndex" type="checkbox" checked> <span data-i18n="enable_index">Enable Index File</span></label>
-      <label><input id="chkEnableUpload" type="checkbox" checked> <span data-i18n="enable_upload">Enable Upload</span></label>
+      <label class="hover-only"><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">Auto start after paste</span></label>
+      <label class="hover-only"><input id="chkAutoOpen" type="checkbox"> <span data-i18n="auto_open_page">Auto open page</span></label>
     </div>
   </section>
 
@@ -184,7 +185,8 @@
       <label><span data-i18n="col_port">Port</span><input id="editPort" type="number" min="1" max="65535"></label>
       <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableIndex" type="checkbox" style="width:auto;"> <span data-i18n="enable_index">Enable Index File</span></label>
       <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editNoDotfiles" type="checkbox" style="width:auto;"> <span data-i18n="no_dotfiles">Hide Dotfiles (.git / .env)</span></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableUpload" type="checkbox" style="width:auto;"> <span data-i18n="enable_upload">Enable Upload</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableUpload" type="checkbox" style="width:auto;"> <span data-i18n="enable_upload">Allow File Upload</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableDelete" type="checkbox" style="width:auto;"> <span data-i18n="enable_delete">Allow File Delete</span></label>
     </div>
     <div class="modal-actions">
       <button id="editCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>

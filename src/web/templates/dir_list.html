@@ -237,7 +237,7 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="btn_open" title="Open" aria-label="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="btn_copy" title="Copy" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn qr-item-btn" data-href="{{.Href}}" data-i18n-title="show_qr" title="QR Code" aria-label="QR Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg></button></span></td>
+          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="btn_open" title="Open" aria-label="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="btn_download" title="Download" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="btn_copy" title="Copy" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn qr-item-btn" data-href="{{.Href}}" data-i18n-title="show_qr" title="QR Code" aria-label="QR Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg></button>{{if $.AllowDelete}}<button type="button" class="icon-btn del-item-btn" data-name="{{.Name}}" data-i18n-title="btn_delete" title="Delete" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>{{end}}</span></td>
         </tr>
         {{end}}
       </tbody>
@@ -359,9 +359,12 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   });
 
   var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
+  var SVG_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
   var SVG_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
   var SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
   var SVG_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg>';
+  var SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  var ALLOW_DELETE = {{if .AllowDelete}}true{{else}}false{{end}};
 
   function applyI18n() {
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -550,15 +553,20 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
         var sz = it.isDir ? '-' : formatSize(it.size);
         var tm = formatTime(it.mtime);
         var openLabel = escapeHTML(t('btn_open'));
+        var dlLabel = escapeHTML(t('btn_download'));
         var copyLabel = escapeHTML(t('btn_copy'));
         var qrLabel = escapeHTML(t('show_qr'));
+        var delLabel = escapeHTML(t('btn_delete'));
         var openHref = escapeHTML(it.href) + (it.isDir ? '?HFSminiView=list' : '');
         var ops = '<a class="icon-btn" href="' + openHref + '"' + (it.isDir ? '' : ' target="_blank"') + ' data-i18n-title="btn_open" title="' + openLabel + '" aria-label="' + openLabel + '">' + SVG_OPEN + '</a>';
         if (!it.isDir) {
-          ops += '<a class="btn-link" href="' + escapeHTML(it.href) + '?HFSminiDownload=1" download="' + escapeHTML(it.name) + '" data-i18n="btn_download">' + escapeHTML(t('btn_download')) + '</a>';
+          ops += '<a class="icon-btn" href="' + escapeHTML(it.href) + '?HFSminiDownload=1" download="' + escapeHTML(it.name) + '" data-i18n-title="btn_download" title="' + dlLabel + '" aria-label="' + dlLabel + '">' + SVG_DL + '</a>';
         }
         ops += '<button type="button" class="icon-btn copy-btn" data-name="' + escapeHTML(it.name) + '" data-i18n-title="btn_copy" title="' + copyLabel + '" aria-label="' + copyLabel + '">' + SVG_COPY + '</button>';
         ops += '<button type="button" class="icon-btn qr-item-btn" data-href="' + escapeHTML(it.href) + '" data-i18n-title="show_qr" title="' + qrLabel + '" aria-label="' + qrLabel + '">' + SVG_QR + '</button>';
+        if (ALLOW_DELETE) {
+          ops += '<button type="button" class="icon-btn del-item-btn" data-name="' + escapeHTML(it.name) + '" data-i18n-title="btn_delete" title="' + delLabel + '" aria-label="' + delLabel + '">' + SVG_TRASH + '</button>';
+        }
         html += '<tr><td><input type="checkbox" class="row-chk" value="' + escapeHTML(it.name) + '"></td>' +
                 '<td class="name-cell"><span>' + icon + '</span><a href="' + escapeHTML(it.href) + '">' + display + '</a></td>' +
                 '<td class="num">' + sz + '</td><td class="num">' + tm + '</td>' +
@@ -671,6 +679,19 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     var qrItemBtn = e.target && e.target.closest ? e.target.closest('.qr-item-btn') : null;
     if (qrItemBtn) {
       openQrModal(qrItemBtn.getAttribute('data-href') || '');
+      return;
+    }
+    var delItemBtn = e.target && e.target.closest ? e.target.closest('.del-item-btn') : null;
+    if (delItemBtn) {
+      var delName = delItemBtn.getAttribute('data-name') || '';
+      if (!delName || !confirm(t('confirm_delete_file') + ' ' + delName)) return;
+      fetch('?HFSminiDelete=1&name=' + encodeURIComponent(delName), { method: 'POST' })
+        .then(function(r) {
+          if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || ('HTTP ' + r.status)); });
+          allItems = allItems.filter(function(it) { return it.name !== delName; });
+          applySearch(document.getElementById('searchInput').value);
+        })
+        .catch(function(err) { alert(err.message || 'Delete failed'); });
     }
   });
 

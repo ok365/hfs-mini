@@ -64,6 +64,7 @@ type dirTemplateData struct {
 	Breadcrumbs    []breadcrumbItem
 	LocalIPs       []string
 	AllowUpload    bool
+	AllowDelete    bool
 	InitialItems   []dirEntryView
 	ExtraItemsJSON template.JS
 	LocalesJSON    template.JS
@@ -116,7 +117,7 @@ func hasDotSegment(relPath string) bool {
 }
 
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
 	if !allowDotfiles && hasDotSegment(relPath) {
 		serveNotFound(w, r)
@@ -159,6 +160,10 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	}
 	if r.URL.Query().Get("HFSminiUpload") == "1" {
 		serveChunkUpload(w, r, target, allowUpload)
+		return
+	}
+	if r.URL.Query().Get("HFSminiDelete") == "1" {
+		serveDeleteEntry(w, r, rootDir, relPath, allowDelete)
 		return
 	}
 
@@ -238,6 +243,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		Breadcrumbs:    buildBreadcrumbs(fullReqPath),
 		LocalIPs:       pathutil.GetLocalIPs(),
 		AllowUpload:    allowUpload,
+		AllowDelete:    allowDelete,
 		InitialItems:   initial,
 		ExtraItemsJSON: template.JS(extraBytes),
 		LocalesJSON:    template.JS(localesBytes),
@@ -593,4 +599,36 @@ func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, 
 		"done":   false,
 		"offset": newOffset,
 	})
+}
+
+func serveDeleteEntry(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath string, allowDelete bool) {
+	if !allowDelete {
+		writeErr(w, http.StatusForbidden, "delete disabled")
+		return
+	}
+	if r.Method != http.MethodPost {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	rawName := strings.TrimSpace(r.URL.Query().Get("name"))
+	baseName := filepath.Base(rawName)
+	if rawName == "" || baseName == "" || baseName == "." || baseName == ".." ||
+		strings.ContainsAny(rawName, `/\`) || strings.ContainsRune(baseName, 0) {
+		writeErr(w, http.StatusBadRequest, "invalid file name")
+		return
+	}
+	target, err := safeJoinAndCheck(rootDir, path.Join(baseRelPath, baseName))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "not found")
+		return
+	}
+	if rootAbs, err := filepath.Abs(rootDir); err == nil && filepath.Clean(target) == filepath.Clean(rootAbs) {
+		writeErr(w, http.StatusForbidden, "cannot delete root directory")
+		return
+	}
+	if err := os.RemoveAll(target); err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
 }
