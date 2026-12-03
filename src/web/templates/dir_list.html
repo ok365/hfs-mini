@@ -198,7 +198,7 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="btn-link" href="{{.Href}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n="btn_open">Open</a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?download=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="copy-btn" data-name="{{.Name}}" data-i18n="btn_copy">Copy</button><button type="button" class="qr-item-btn" data-href="{{.Href}}" data-i18n="show_qr">QR Code</button></span></td>
+          <td class="act"><span class="act-ops"><a class="btn-link" href="{{.Href}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n="btn_open">Open</a>{{if not .IsDir}}<a class="btn-link" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n="btn_download">Download</a>{{end}}<button type="button" class="copy-btn" data-name="{{.Name}}" data-i18n="btn_copy">Copy</button><button type="button" class="qr-item-btn" data-href="{{.Href}}" data-i18n="show_qr">QR Code</button></span></td>
         </tr>
         {{end}}
       </tbody>
@@ -482,7 +482,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
         var tm = formatTime(it.mtime);
         var ops = '<a class="btn-link" href="' + escapeHTML(it.href) + '"' + (it.isDir ? '' : ' target="_blank"') + ' data-i18n="btn_open">' + escapeHTML(t('btn_open')) + '</a>';
         if (!it.isDir) {
-          ops += '<a class="btn-link" href="' + escapeHTML(it.href) + '?download=1" download="' + escapeHTML(it.name) + '" data-i18n="btn_download">' + escapeHTML(t('btn_download')) + '</a>';
+          ops += '<a class="btn-link" href="' + escapeHTML(it.href) + '?HFSminiDownload=1" download="' + escapeHTML(it.name) + '" data-i18n="btn_download">' + escapeHTML(t('btn_download')) + '</a>';
         }
         ops += '<button type="button" class="copy-btn" data-name="' + escapeHTML(it.name) + '" data-i18n="btn_copy">' + escapeHTML(t('btn_copy')) + '</button>';
         ops += '<button type="button" class="qr-item-btn" data-href="' + escapeHTML(it.href) + '" data-i18n="show_qr">' + escapeHTML(t('show_qr')) + '</button>';
@@ -622,7 +622,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     if (checked.length === 0) return;
     var form = document.createElement('form');
     form.method = 'POST';
-    form.action = '?zip=1';
+    form.action = '?HFSminiZip=1';
     form.style.display = 'none';
     checked.forEach(function(cb) {
       var inp = document.createElement('input');
@@ -671,7 +671,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     lbName.textContent = it.name;
     lbSub.textContent = (lbIdx + 1) + ' / ' + lbImages.length + ' · ' + formatSize(it.size);
     lbOpen.href = it.href;
-    lbDownload.href = it.href + '?download=1';
+    lbDownload.href = it.href + '?HFSminiDownload=1';
     lbDownload.setAttribute('download', it.name);
     var multi = lbImages.length > 1;
     document.getElementById('lbPrev').style.display = multi ? '' : 'none';
@@ -797,7 +797,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   });
 
   applyI18n();
-  var initQuery = new URLSearchParams(location.search).get('name');
+  var initQuery = new URLSearchParams(location.search).get('HFSminiName');
   if (initQuery) {
     document.getElementById('searchInput').value = initQuery;
     applySearch(initQuery);

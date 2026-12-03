@@ -116,7 +116,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	}
 
 	if !info.IsDir() {
-		if r.URL.Query().Get("download") == "1" {
+		if r.URL.Query().Get("HFSminiDownload") == "1" {
 			base := filepath.Base(target)
 			safeName := strings.ReplaceAll(base, `"`, `\"`)
 			encodedName := url.PathEscape(base)
@@ -134,15 +134,17 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		return
 	}
 
-	if r.URL.Query().Get("zip") == "1" {
+	if r.URL.Query().Get("HFSminiZip") == "1" {
 		serveStreamZip(w, r, rootDir, relPath, target)
 		return
 	}
 
-	indexFile := filepath.Join(target, "index.html")
-	if idxInfo, idxErr := os.Stat(indexFile); idxErr == nil && !idxInfo.IsDir() {
-		http.ServeFile(w, r, indexFile)
-		return
+	if r.URL.Query().Get("HFSminiView") != "list" {
+		indexFile := filepath.Join(target, "index.html")
+		if idxInfo, idxErr := os.Stat(indexFile); idxErr == nil && !idxInfo.IsDir() {
+			http.ServeFile(w, r, indexFile)
+			return
+		}
 	}
 
 	entries, err := os.ReadDir(target)
