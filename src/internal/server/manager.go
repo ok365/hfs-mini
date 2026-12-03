@@ -337,7 +337,7 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, rt.AllowDotfiles, !rt.DisableUpload, !rt.DisableDelete)
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, !rt.HideDotfiles, !rt.DisableUpload, !rt.DisableDelete)
 				return
 			}
 		}
@@ -400,13 +400,13 @@ func (m *Manager) syncDedicatedServers() {
 				return
 			}
 			disableIdx := false
-			allowDotfiles := false
+			allowDotfiles := true
 			allowUpload := true
 			allowDelete := true
 			for _, curRt := range curCfg.Routes {
 				if curRt.ID == routeID {
 					disableIdx = curRt.DisableIndex
-					allowDotfiles = curRt.AllowDotfiles
+					allowDotfiles = !curRt.HideDotfiles
 					allowUpload = !curRt.DisableUpload
 					allowDelete = !curRt.DisableDelete
 					break
@@ -767,7 +767,7 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 		Mode          string `json:"mode"`
 		Port          int    `json:"port"`
 		DisableIndex  *bool  `json:"disable_index"`
-		AllowDotfiles *bool  `json:"allow_dotfiles"`
+		HideDotfiles  *bool  `json:"hide_dotfiles"`
 		DisableUpload *bool  `json:"disable_upload"`
 		DisableDelete *bool  `json:"disable_delete"`
 	}
@@ -796,8 +796,8 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				if body.DisableIndex != nil {
 					c.Routes[i].DisableIndex = *body.DisableIndex
 				}
-				if body.AllowDotfiles != nil {
-					c.Routes[i].AllowDotfiles = *body.AllowDotfiles
+				if body.HideDotfiles != nil {
+					c.Routes[i].HideDotfiles = *body.HideDotfiles
 				}
 				if body.DisableUpload != nil {
 					c.Routes[i].DisableUpload = *body.DisableUpload

@@ -462,7 +462,7 @@
       document.getElementById('editMode').value = route.mode;
       document.getElementById('editPort').value = route.port || state.main_port;
       document.getElementById('editEnableIndex').checked = !route.disable_index;
-      document.getElementById('editNoDotfiles').checked = !route.allow_dotfiles;
+      document.getElementById('editNoDotfiles').checked = !!route.hide_dotfiles;
       document.getElementById('editEnableUpload').checked = !route.disable_upload;
       document.getElementById('editEnableDelete').checked = !route.disable_delete;
       document.getElementById('editModal').style.display = 'flex';
@@ -630,7 +630,7 @@
         mode: document.getElementById('editMode').value,
         port: Number(document.getElementById('editPort').value) || 0,
         disable_index: !document.getElementById('editEnableIndex').checked,
-        allow_dotfiles: !document.getElementById('editNoDotfiles').checked,
+        hide_dotfiles: document.getElementById('editNoDotfiles').checked,
         disable_upload: !document.getElementById('editEnableUpload').checked,
         disable_delete: !document.getElementById('editEnableDelete').checked
       })

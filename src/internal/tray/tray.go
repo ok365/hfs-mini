@@ -14,6 +14,7 @@ import (
 	"hfs-mini/internal/i18n"
 	"hfs-mini/internal/pathutil"
 	"hfs-mini/internal/server"
+	"hfs-mini/internal/version"
 )
 
 //go:embed icon.ico
@@ -31,8 +32,10 @@ type langMenuItem struct {
 type Controller struct {
 	store       *config.Store
 	mgr         *server.Manager
+	mTitle      *systray.MenuItem
 	mOpen       *systray.MenuItem
 	mCopy       *systray.MenuItem
+	mRevealApp  *systray.MenuItem
 	mAutoStart  *systray.MenuItem
 	mLang       *systray.MenuItem
 	mQuit       *systray.MenuItem
@@ -86,8 +89,22 @@ func (c *Controller) ApplyLanguage(langCode string) {
 		return key
 	}
 
+	brand := "HFS Mini"
+	switch code {
+	case "zh-CN":
+		brand = "HFS Mini 服务器"
+	case "en":
+		brand = "HFS Mini Server"
+	}
+	if c.mTitle != nil {
+		c.mTitle.SetTitle(fmt.Sprintf("%s v%s", brand, version.Version))
+	}
+
 	c.mOpen.SetTitle(t("tray_open"))
 	c.mCopy.SetTitle(t("tray_copy"))
+	if c.mRevealApp != nil {
+		c.mRevealApp.SetTitle(t("btn_open_app_dir"))
+	}
 	c.mAutoStart.SetTitle(t("tray_autostart"))
 	if label := t("lang_label"); label != "" && label != "Language" {
 		c.mLang.SetTitle("Language (" + label + ")")
@@ -95,7 +112,7 @@ func (c *Controller) ApplyLanguage(langCode string) {
 		c.mLang.SetTitle("Language")
 	}
 	c.mQuit.SetTitle(t("tray_quit"))
-	systray.SetTooltip(fmt.Sprintf("HFS Mini, %s: %d", t("tray_port"), c.mgr.MainPort()))
+	systray.SetTooltip(fmt.Sprintf("%s v%s, %s: %d", brand, version.Version, t("tray_port"), c.mgr.MainPort()))
 
 	for _, li := range c.langItems {
 		if li.code == code {
@@ -127,8 +144,13 @@ func (c *Controller) onReady() {
 		activeLang = i18n.Match(activeLang)
 	}
 
+	c.mTitle = systray.AddMenuItem("HFS Mini", "")
+	c.mTitle.Disable()
+	systray.AddSeparator()
+
 	c.mOpen = systray.AddMenuItem("Open", "")
 	c.mCopy = systray.AddMenuItem("Copy URL", "")
+	c.mRevealApp = systray.AddMenuItem("Open Program Folder", "")
 	c.mAutoStart = systray.AddMenuItemCheckbox("Launch at Startup", "", cfg.Settings.AutoStart)
 	c.mLang = systray.AddMenuItem("Language", "")
 
@@ -171,6 +193,8 @@ func (c *Controller) onReady() {
 				_ = pathutil.OpenBrowser(c.mgr.AdminURL())
 			case <-c.mCopy.ClickedCh:
 				_ = pathutil.CopyToClipboard(c.mgr.AdminURL())
+			case <-c.mRevealApp.ClickedCh:
+				_ = pathutil.RevealExecutable()
 			case <-c.mAutoStart.ClickedCh:
 				next := !c.mAutoStart.Checked()
 				c.SyncAutoStart(next)
