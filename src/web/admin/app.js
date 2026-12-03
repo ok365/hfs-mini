@@ -54,6 +54,20 @@
     document.getElementById('themeBtn').textContent = th === 'dark' ? '☀️' : '🌙';
   }
 
+  function brandName() {
+    if (currentLang === 'zh-CN') return 'HFS Mini 服务器';
+    if (currentLang === 'en') return 'HFS Mini Server';
+    return 'HFS Mini';
+  }
+
+  function updateVersionBrand() {
+    var ver = (state && state.version) ? String(state.version).split('.').slice(0, 3).join('.') : '1.5.1';
+    var label = brandName() + ' v' + ver;
+    document.title = label;
+    document.getElementById('appVersionBadge').textContent = 'v' + ver;
+    document.getElementById('footerVersion').textContent = label;
+  }
+
   function applyI18n() {
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       el.textContent = t(el.getAttribute('data-i18n'));
@@ -61,6 +75,7 @@
     document.getElementById('pathInput').placeholder = t('path_placeholder');
     var qrInp = document.getElementById('qrTextInput');
     if (qrInp) qrInp.placeholder = t('qr_input_placeholder');
+    updateVersionBrand();
     renderRoutes();
   }
 
@@ -182,10 +197,7 @@
   function renderState(data) {
     state = data;
     if (data.version) {
-      var ver = String(data.version).split('.').slice(0, 3).join('.');
-      document.title = 'HFS Mini v' + ver;
-      document.getElementById('appVersionBadge').textContent = 'v' + ver;
-      document.getElementById('footerVersion').textContent = 'HFS Mini v' + ver;
+      updateVersionBrand();
     }
     if (data.homepage) {
       var hp = document.getElementById('footerHomepage');

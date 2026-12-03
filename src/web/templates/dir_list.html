@@ -225,7 +225,7 @@
 
   <footer class="app-footer">
     <div class="footer-title">
-      <a href="{{.Homepage}}" target="_blank" rel="noopener">HFS Mini v{{.Version}}</a>
+      <a id="footerBrand" href="{{.Homepage}}" target="_blank" rel="noopener" data-ver="{{.Version}}">HFS Mini v{{.Version}}</a>
     </div>
     <div class="footer-tags">
       <span class="tag" data-i18n="tag_open_source">Open Source &amp; Free</span>
@@ -330,6 +330,11 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     document.getElementById('qrBtn').textContent = t('show_qr');
     var qrInp = document.getElementById('qrTextInput');
     if (qrInp) qrInp.placeholder = t('qr_input_placeholder');
+    var fb = document.getElementById('footerBrand');
+    if (fb) {
+      var bName = currentLang === 'zh-CN' ? 'HFS Mini 服务器' : (currentLang === 'en' ? 'HFS Mini Server' : 'HFS Mini');
+      fb.textContent = bName + ' v' + (fb.getAttribute('data-ver') || '');
+    }
     updateZipBtn();
     updateCountText();
   }
