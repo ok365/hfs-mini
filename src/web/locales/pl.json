@@ -13,6 +13,7 @@
     "paste_auto_start":  "Udostępnij automatycznie po wklejeniu",
     "auto_open_page":  "Otwórz link po uruchomieniu",
     "enable_index":  "Włącz plik indeksu",
+    "no_dotfiles":  "Ukryj pliki z kropką (.git / .env)",
     "mode_shared":  "Wspólny port",
     "mode_dedicated":  "Dedykowany port",
     "btn_add_start":  "Dodaj do udostępnionych folderów",

@@ -13,6 +13,7 @@
     "paste_auto_start":  "Iniciar compartilhamento ao colar",
     "auto_open_page":  "Abrir link ao iniciar",
     "enable_index":  "Ativar arquivo de índice",
+    "no_dotfiles":  "Ocultar arquivos ocultos (.git / .env)",
     "mode_shared":  "Porta compartilhada",
     "mode_dedicated":  "Porta dedicada",
     "btn_add_start":  "Adicionar às pastas compartilhadas",

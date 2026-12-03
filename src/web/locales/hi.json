@@ -13,6 +13,7 @@
     "paste_auto_start":  "पेस्ट करने पर शेयरिंग शुरू करें",
     "auto_open_page":  "शुरू होने पर लिंक खोलें",
     "enable_index":  "इंडेक्स फ़ाइल सक्षम करें",
+    "no_dotfiles":  "डॉटफ़ाइल छिपाएँ (.git / .env)",
     "mode_shared":  "साझा पोर्ट",
     "mode_dedicated":  "समर्पित पोर्ट",
     "btn_add_start":  "साझा फ़ोल्डर में जोड़ें",

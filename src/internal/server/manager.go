@@ -337,12 +337,12 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex)
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, rt.AllowDotfiles)
 				return
 			}
 		}
 
-		http.NotFound(w, r)
+		serveNotFound(w, r)
 	})
 }
 
@@ -400,13 +400,15 @@ func (m *Manager) syncDedicatedServers() {
 				return
 			}
 			disableIdx := false
+			allowDotfiles := false
 			for _, curRt := range curCfg.Routes {
 				if curRt.ID == routeID {
 					disableIdx = curRt.DisableIndex
+					allowDotfiles = curRt.AllowDotfiles
 					break
 				}
 			}
-			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx)
+			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles)
 		}), func(r *http.Request) int64 {
 			if target, err := safeJoinAndCheck(routePath, r.URL.Path); err == nil {
 				if fi, err := os.Stat(target); err == nil && !fi.IsDir() {
@@ -752,11 +754,12 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 
 func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id string) {
 	var body struct {
-		Path         string `json:"path"`
-		Prefix       string `json:"prefix"`
-		Mode         string `json:"mode"`
-		Port         int    `json:"port"`
-		DisableIndex *bool  `json:"disable_index"`
+		Path          string `json:"path"`
+		Prefix        string `json:"prefix"`
+		Mode          string `json:"mode"`
+		Port          int    `json:"port"`
+		DisableIndex  *bool  `json:"disable_index"`
+		AllowDotfiles *bool  `json:"allow_dotfiles"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -782,6 +785,9 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				c.Routes[i].Port = body.Port
 				if body.DisableIndex != nil {
 					c.Routes[i].DisableIndex = *body.DisableIndex
+				}
+				if body.AllowDotfiles != nil {
+					c.Routes[i].AllowDotfiles = *body.AllowDotfiles
 				}
 				c.Routes[i].UpdatedAt = time.Now().Unix()
 				return nil

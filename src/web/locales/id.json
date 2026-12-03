@@ -13,6 +13,7 @@
     "paste_auto_start":  "Mulai berbagi saat ditempel",
     "auto_open_page":  "Buka tautan setelah dimulai",
     "enable_index":  "Aktifkan File Indeks",
+    "no_dotfiles":  "Sembunyikan Dotfile (.git / .env)",
     "mode_shared":  "Port Bersama",
     "mode_dedicated":  "Port Khusus",
     "btn_add_start":  "Tambahkan ke Folder Bersama",

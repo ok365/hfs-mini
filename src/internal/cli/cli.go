@@ -42,6 +42,8 @@ type Options struct {
 	RateLimitKB      *int
 	EnableAccessLog  *bool
 	EnableCORS       *bool
+	NoIndex          *bool
+	CacheMode        *string // "none" | "negotiate" | "strong"
 
 	Dirs []DirSpec
 }
@@ -215,6 +217,21 @@ func Parse(args []string) (*Options, error) {
 		case "--no-cors":
 			b := false
 			opts.EnableCORS = &b
+		case "--no-index":
+			b := true
+			opts.NoIndex = &b
+		case "--cache":
+			v, err := readVal(arg)
+			if err != nil {
+				return nil, err
+			}
+			mode := strings.ToLower(strings.TrimSpace(v))
+			switch mode {
+			case config.CacheModeNone, config.CacheModeNegotiate, config.CacheModeStrong:
+				opts.CacheMode = &mode
+			default:
+				return nil, fmt.Errorf("invalid --cache mode %q (expected none, negotiate, strong)", v)
+			}
 		default:
 			if strings.HasPrefix(arg, "-") {
 				return nil, fmt.Errorf("unknown flag: %s (run with --help for usage)", arg)
@@ -327,6 +344,9 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 		if opts.EnableCORS != nil {
 			c.Settings.EnableCORS = *opts.EnableCORS
 		}
+		if opts.CacheMode != nil {
+			c.Settings.CacheMode = *opts.CacheMode
+		}
 
 		// 追加并自动合并重复目录
 		existingPrefixes := make([]string, 0, len(c.Routes))
@@ -345,6 +365,9 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 					if rd.mode == config.RouteModeDedicated && rd.port > 0 {
 						c.Routes[i].Port = rd.port
 					}
+					if opts.NoIndex != nil && *opts.NoIndex {
+						c.Routes[i].DisableIndex = true
+					}
 					matched = true
 					break
 				}
@@ -356,15 +379,16 @@ func ApplyOptions(store *config.Store, opts *Options) error {
 			prefix := pathutil.UniquePrefix(rd.dir, existingPrefixes)
 			existingPrefixes = append(existingPrefixes, prefix)
 			c.Routes = append(c.Routes, config.RouteItem{
-				ID:        fmt.Sprintf("%d-%d", time.Now().UnixNano(), idx),
-				Path:      rd.dir,
-				Prefix:    prefix,
-				Mode:      rd.mode,
-				Port:      rd.port,
-				Enabled:   true,
-				Source:    "cli",
-				CreatedAt: now,
-				UpdatedAt: now,
+				ID:           fmt.Sprintf("%d-%d", time.Now().UnixNano(), idx),
+				Path:         rd.dir,
+				Prefix:       prefix,
+				Mode:         rd.mode,
+				Port:         rd.port,
+				Enabled:      true,
+				DisableIndex: opts.NoIndex != nil && *opts.NoIndex,
+				Source:       "cli",
+				CreatedAt:    now,
+				UpdatedAt:    now,
 			})
 		}
 		return nil
@@ -538,6 +562,8 @@ Network, Security & Transfer Options:
       --rate-limit <KB/s>  Download speed limit in KB/s (0 = unlimited)
       --log / --no-log     Enable or disable access log file
       --cors / --no-cors   Enable or disable CORS headers
+      --no-index           Always show directory listing instead of index.html
+      --cache <mode>       HTTP cache mode: none | negotiate | strong
 
 Examples:
   hfs-mini D:\share

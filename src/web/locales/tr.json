@@ -13,6 +13,7 @@
     "paste_auto_start":  "Yapıştırınca paylaşımı başlat",
     "auto_open_page":  "Paylaşım başlayınca bağlantıyı aç",
     "enable_index":  "Dizin Dosyasını Etkinleştir",
+    "no_dotfiles":  "Gizli Dosyaları Gizle (.git / .env)",
     "mode_shared":  "Paylaşılan Port",
     "mode_dedicated":  "Özel Port",
     "btn_add_start":  "Paylaşılan Klasörlere Ekle",

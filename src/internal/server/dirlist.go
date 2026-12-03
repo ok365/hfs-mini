@@ -100,18 +100,35 @@ func safeJoinAndCheck(rootDir string, reqRelPath string) (string, error) {
 	return targetReal, nil
 }
 
+func hasDotSegment(relPath string) bool {
+	cleaned := strings.Trim(path.Clean("/"+relPath), "/")
+	if cleaned == "" {
+		return false
+	}
+	for _, seg := range strings.Split(cleaned, "/") {
+		if strings.HasPrefix(seg, ".") {
+			return true
+		}
+	}
+	return false
+}
+
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
+	if !allowDotfiles && hasDotSegment(relPath) {
+		serveNotFound(w, r)
+		return
+	}
 	target, err := safeJoinAndCheck(rootDir, relPath)
 	if err != nil {
-		http.NotFound(w, r)
+		serveNotFound(w, r)
 		return
 	}
 
 	info, err := os.Stat(target)
 	if err != nil {
-		http.NotFound(w, r)
+		serveNotFound(w, r)
 		return
 	}
 
@@ -135,7 +152,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	}
 
 	if r.URL.Query().Get("HFSminiZip") == "1" {
-		serveStreamZip(w, r, rootDir, relPath, target)
+		serveStreamZip(w, r, rootDir, relPath, target, allowDotfiles)
 		return
 	}
 
@@ -155,11 +172,14 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 
 	items := make([]dirEntryView, 0, len(entries))
 	for _, entry := range entries {
+		name := entry.Name()
+		if !allowDotfiles && strings.HasPrefix(name, ".") {
+			continue
+		}
 		fi, fiErr := entry.Info()
 		if fiErr != nil {
 			continue
 		}
-		name := entry.Name()
 		isDir := entry.IsDir()
 		href := url.PathEscape(name)
 		if isDir {
@@ -261,6 +281,65 @@ func humanFileSize(bytes int64) string {
 	return fmt.Sprintf("%.2f %s", val, units[u])
 }
 
+// serveNotFound 输出简洁的 404 HTML 页面，底部展示开源仓库与官网链接
+func serveNotFound(w http.ResponseWriter, r *http.Request) {
+	lang := ""
+	if r != nil {
+		lang = i18n.MatchAcceptLanguage(r.Header.Get("Accept-Language"))
+	}
+	title := "404 - Page Not Found"
+	desc := "The requested file or directory could not be found."
+	ghLabel := "GitHub Open Source"
+	siteLabel := "HFS mini Website"
+	switch lang {
+	case "zh-CN":
+		title = "404 - 页面未找到"
+		desc = "请求的文件或目录不存在。"
+		ghLabel = "GitHub 开源项目"
+		siteLabel = "HFS mini 网站"
+	case "zh-TW":
+		title = "404 - 找不到頁面"
+		desc = "請求的檔案或目錄不存在。"
+		ghLabel = "GitHub 開源專案"
+		siteLabel = "HFS mini 網站"
+	}
+
+	w.Header().Set("Content-Type", "text/html; charset=utf-8")
+	w.WriteHeader(http.StatusNotFound)
+	_, _ = fmt.Fprintf(w, `<!DOCTYPE html>
+<html lang="%s">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>%s</title>
+<style>
+  :root { color-scheme: light dark; --bg: #f6f8fa; --card: #fff; --text: #1f2328; --muted: #656d76; --border: #d0d7de; --accent: #0969da; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8b949e; --border: #30363d; --accent: #58a6ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 32px 16px; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  .box { margin: auto 0; max-width: 460px; width: 100%%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; text-align: center; }
+  .code { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); margin-bottom: 12px; }
+  h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+  p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  footer { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); padding-top: 16px; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+  <div class="box">
+    <div class="code">404</div>
+    <h1>%s</h1>
+    <p>%s</p>
+  </div>
+  <footer>
+    <a href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener">%s</a>
+    <a href="%s" target="_blank" rel="noopener">%s</a>
+  </footer>
+</body>
+</html>`, template.HTMLEscapeString(lang), template.HTMLEscapeString(title), template.HTMLEscapeString(title), template.HTMLEscapeString(desc), template.HTMLEscapeString(ghLabel), template.HTMLEscapeString(version.Homepage), template.HTMLEscapeString(siteLabel))
+}
+
 // serveFavicon 输出内嵌的主机 H 造型 SVG 作为网页 Favicon
 func serveFavicon(w http.ResponseWriter, _ *http.Request) {
 	svg, err := web.FS.ReadFile("assets/icon.svg")
@@ -273,7 +352,7 @@ func serveFavicon(w http.ResponseWriter, _ *http.Request) {
 }
 
 // serveStreamZip 流式打包多选文件或目录为 ZIP（边读边压缩直出，零磁盘临时文件）
-func serveStreamZip(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath, dirTarget string) {
+func serveStreamZip(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath, dirTarget string, allowDotfiles bool) {
 	if err := r.ParseForm(); err != nil {
 		http.Error(w, "bad form", http.StatusBadRequest)
 		return
@@ -302,6 +381,9 @@ func serveStreamZip(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath
 		if cleanName == "" || cleanName == "." || cleanName == ".." {
 			continue
 		}
+		if !allowDotfiles && strings.HasPrefix(cleanName, ".") {
+			continue
+		}
 		itemRel := path.Join(baseRelPath, cleanName)
 		fullTarget, err := safeJoinAndCheck(rootDir, itemRel)
 		if err != nil {
@@ -317,6 +399,12 @@ func serveStreamZip(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath
 		}
 		_ = filepath.WalkDir(fullTarget, func(walkPath string, d fs.DirEntry, walkErr error) error {
 			if walkErr != nil {
+				return nil
+			}
+			if !allowDotfiles && walkPath != fullTarget && strings.HasPrefix(d.Name(), ".") {
+				if d.IsDir() {
+					return filepath.SkipDir
+				}
 				return nil
 			}
 			relFromItem, err := filepath.Rel(fullTarget, walkPath)

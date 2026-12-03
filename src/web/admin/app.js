@@ -425,6 +425,7 @@
       document.getElementById('editMode').value = route.mode;
       document.getElementById('editPort').value = route.port || state.main_port;
       document.getElementById('editEnableIndex').checked = !route.disable_index;
+      document.getElementById('editNoDotfiles').checked = !route.allow_dotfiles;
       document.getElementById('editModal').style.display = 'flex';
     }
   });
@@ -589,7 +590,8 @@
         prefix: document.getElementById('editPrefix').value,
         mode: document.getElementById('editMode').value,
         port: Number(document.getElementById('editPort').value) || 0,
-        disable_index: !document.getElementById('editEnableIndex').checked
+        disable_index: !document.getElementById('editEnableIndex').checked,
+        allow_dotfiles: !document.getElementById('editNoDotfiles').checked
       })
     }).then(function (res) {
       document.getElementById('editModal').style.display = 'none';

@@ -35,6 +35,7 @@ type RouteItem struct {
 	ActualPort int    `json:"actual_port,omitempty"`
 	Enabled       bool   `json:"enabled"`
 	DisableIndex  bool   `json:"disable_index,omitempty"`
+	AllowDotfiles bool   `json:"allow_dotfiles,omitempty"`
 	Source        string `json:"source,omitempty"` // "auto" | "cli" | "manual"
 	Note          string `json:"note"`
 	CreatedAt     int64  `json:"created_at"`
