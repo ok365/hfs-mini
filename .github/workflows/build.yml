@@ -43,9 +43,10 @@ jobs:
           node -e "const fs=require('fs'),p=require('path');for(const f of fs.readdirSync('web/locales')){if(f.endsWith('.json')){const fp=p.join('web/locales',f);fs.writeFileSync(fp,JSON.stringify(JSON.parse(fs.readFileSync(fp,'utf8'))));}}"
 
           go mod tidy
-          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -64 -o resource_windows_amd64.syso versioninfo.json
-          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -o resource_windows_386.syso versioninfo.json
-          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@latest -64 -arm -o resource_windows_arm64.syso versioninfo.json
+          if ($LASTEXITCODE -ne 0) { throw "go mod tidy failed" }
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@v1.4.0 -64 -o resource_windows_amd64.syso versioninfo.json
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@v1.4.0 -o resource_windows_386.syso versioninfo.json
+          go run github.com/josephspurrier/goversioninfo/cmd/goversioninfo@v1.4.0 -64 -arm -o resource_windows_arm64.syso versioninfo.json
 
           New-Item -ItemType Directory -Force -Path "../dist" | Out-Null
           foreach ($arch in @("amd64", "386", "arm64")) {
@@ -55,6 +56,7 @@ jobs:
             $stage = "../build/win-$arch"
             New-Item -ItemType Directory -Force -Path $stage | Out-Null
             go build -trimpath -ldflags="-H windowsgui -s -w" -o "$stage/hfs-mini.exe" .
+            if ($LASTEXITCODE -ne 0) { throw "go build failed for $arch" }
             Compress-Archive -Path "$stage/hfs-mini.exe" -DestinationPath "../dist/hfs-mini-$ver-windows-$arch.zip" -Force
           }
 
