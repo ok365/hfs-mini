@@ -120,6 +120,16 @@ func hasDotSegment(relPath string) bool {
 	return false
 }
 
+func serveFileDirect(w http.ResponseWriter, r *http.Request, filePath string, info os.FileInfo) {
+	f, err := os.Open(filePath)
+	if err != nil {
+		serveNotFound(w, r)
+		return
+	}
+	defer f.Close()
+	http.ServeContent(w, r, info.Name(), info.ModTime(), f)
+}
+
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
 func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool, allowRename bool, upd UpdateInfo) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
@@ -148,7 +158,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		} else if ct := resolveContentType(target, customMIMEs); ct != "" {
 			w.Header().Set("Content-Type", ct)
 		}
-		http.ServeFile(w, r, target)
+		serveFileDirect(w, r, target, info)
 		return
 	}
 
@@ -178,7 +188,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	if !disableIndex && r.URL.Query().Get("HFSminiView") != "list" {
 		indexFile := filepath.Join(target, "index.html")
 		if idxInfo, idxErr := os.Stat(indexFile); idxErr == nil && !idxInfo.IsDir() {
-			http.ServeFile(w, r, indexFile)
+			serveFileDirect(w, r, indexFile, idxInfo)
 			return
 		}
 	}
