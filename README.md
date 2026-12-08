@@ -51,7 +51,7 @@ Tired of setting up a runtime and typing commands just to serve a folder? HFS Mi
 | **Startup Workflow** | Open terminal, `cd` into folder, type tedious CLI flags every time | **One-click launch** — double-click to auto-share current folder (or paste any path) |
 | **Browser Access** | Manually copy/type `http://localhost:8000` in your browser | **Auto-opens browser** with both Admin UI and file list, plus instant LAN QR codes |
 | **Background Running** | Stops as soon as you close the terminal window | **System tray & autostart** — ~10 MB RAM, restores previous folders on reboot |
-| **Transfer & Dev Features** | No search, no ZIP, no upload, no `Range` seek, no `Gzip`, no HTTPS/CORS | **Search, streaming ZIP, chunked upload, `Range`, `Gzip`, `CORS`, `COOP/COEP`, HTTPS** |
+| **Transfer & Dev Features** | No search, no ZIP, no upload, no `Range` seek, no `Gzip`, no HTTPS/CORS | **Search, streaming ZIP, chunked upload, rename/delete, `Range`, `Gzip`, `CORS`, `COOP/COEP`, HTTPS** |
 
 ---
 
@@ -62,13 +62,16 @@ Tired of setting up a runtime and typing commands just to serve a folder? HFS Mi
   - Runs silently in the system tray (`--silent` supported) with launch-at-startup toggle.
   - Hover over the tray icon to see the active working port (supports running multiple independent instances simultaneously).
   - Left-click to open the Admin Panel; right-click for quick link copy, startup toggle, and 20-language live switching.
-- **Effortless Path Mounting**:
+- **Effortless Path Mounting & Permissions**:
   - Native folder picker button (Windows / macOS / Linux) or paste paths directly (supports quotes, `file:///`, `~/`, WSL `/mnt/c/`, and file paths resolved to parent folder).
   - Mount multiple directories under one shared port (`/dist/`, `/dist-2/`) or assign dedicated ports with automatic `+1` conflict resolution.
-- **Fast Directory Listing & LAN Transfer**:
+  - Per-directory toggles for **Allow Upload**, **Allow Delete**, **Allow Rename**, **Enable `index.html`** (`?HFSminiView=list` to force file list), and **Hide Dotfiles** (`.git`, `.env`).
+- **Two-Way LAN Transfer & Online File Management**:
+  - **Chunked & Drag-and-Drop Upload**: 2 MB chunked upload with a queue panel supporting **pause / resume / cancel** and auto-refresh on completion.
+  - **Online Management**: Copy file name, copy access URL, in-page **rename** for files/folders, single-item **delete**, and **batch delete** for selected items.
   - Instant search with space-separated multi-keywords (e.g. `abc 123`) and URL query search (`?name=xx`, pre-filling the search box on load), client-side sorting (name, size, modified time), and breadcrumbs starting from root.
   - Smooth pure-JS pagination for large directories (> 5,000 files) without extra API requests.
-  - Multi-select **streaming ZIP download** (zero temp files) and force-download (`?download=1`) for `.txt` / images / media.
+  - Multi-select **streaming ZIP download** (zero temp files) and force-download (`?HFSminiDownload=1`) for `.txt` / images / media.
   - Built-in **image lightbox viewer** (prev/next across all pages, wheel/button zoom, `1:1 / Fit`, drag pan, and 90° rotation).
   - Built-in client-side **QR Code** generator with LAN IP switching and arbitrary text-to-QR support.
 - **Media & Developer Ready**:
