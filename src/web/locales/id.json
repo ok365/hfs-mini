@@ -124,7 +124,6 @@
     "btn_quit_app":  "Keluar",
     "nav_website":  "Situs Web",
     "btn_copy_link":  "Salin Tautan",
-    "btn_more":  "Lainnya",
     "qr_edit_hint":  "Edit tautan \u0026 buat kode QR",
     "tip_copy_url":  "Salin tautan akses",
     "tip_open":  "Buka file / folder",
@@ -137,5 +136,7 @@
     "rename_failed":  "Gagal mengubah nama",
     "tip_view_qr":  "Lihat kode QR tautan akses",
     "tip_rename":  "Ubah nama file atau folder",
-    "enable_rename":  "Izinkan ubah nama file"
+    "enable_rename":  "Izinkan ubah nama file",
+    "btn_more":  "Lainnya",
+    "confirm_delete_batch":  "Hapus {n} item yang dipilih?"
 }

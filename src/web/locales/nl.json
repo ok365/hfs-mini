@@ -124,7 +124,6 @@
     "btn_quit_app":  "Afsluiten",
     "nav_website":  "Website",
     "btn_copy_link":  "Link kopiëren",
-    "btn_more":  "Meer",
     "qr_edit_hint":  "Link bewerken \u0026 QR-code genereren",
     "tip_copy_url":  "Toegangslink kopiëren",
     "tip_open":  "Bestand / map openen",
@@ -137,5 +136,7 @@
     "rename_failed":  "Hernoemen mislukt",
     "tip_view_qr":  "QR-code van link bekijken",
     "tip_rename":  "Bestand of map hernoemen",
-    "enable_rename":  "Hernoemen toestaan"
+    "enable_rename":  "Hernoemen toestaan",
+    "btn_more":  "Meer",
+    "confirm_delete_batch":  "{n} geselecteerde items verwijderen?"
 }

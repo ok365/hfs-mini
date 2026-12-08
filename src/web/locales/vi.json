@@ -124,7 +124,6 @@
     "btn_quit_app":  "Thoát",
     "nav_website":  "Trang web",
     "btn_copy_link":  "Sao chép liên kết",
-    "btn_more":  "Thêm",
     "qr_edit_hint":  "Sửa liên kết \u0026 tạo mã QR",
     "tip_copy_url":  "Sao chép liên kết truy cập",
     "tip_open":  "Mở tệp / thư mục",
@@ -137,5 +136,7 @@
     "rename_failed":  "Đổi tên thất bại",
     "tip_view_qr":  "Xem mã QR của liên kết",
     "tip_rename":  "Đổi tên tệp hoặc thư mục",
-    "enable_rename":  "Cho phép đổi tên tệp"
+    "enable_rename":  "Cho phép đổi tên tệp",
+    "btn_more":  "Thêm",
+    "confirm_delete_batch":  "Xóa {n} mục đã chọn?"
 }

@@ -124,7 +124,6 @@
     "btn_quit_app":  "Sair",
     "nav_website":  "Site",
     "btn_copy_link":  "Copiar link",
-    "btn_more":  "Mais",
     "qr_edit_hint":  "Editar link e gerar QR Code",
     "tip_copy_url":  "Copiar link de acesso",
     "tip_open":  "Abrir arquivo / pasta",
@@ -137,5 +136,7 @@
     "rename_failed":  "Falha ao renomear",
     "tip_view_qr":  "Ver QR Code do link de acesso",
     "tip_rename":  "Renomear arquivo ou pasta",
-    "enable_rename":  "Permitir renomear arquivos"
+    "enable_rename":  "Permitir renomear arquivos",
+    "btn_more":  "Mais",
+    "confirm_delete_batch":  "Excluir os {n} itens selecionados?"
 }

@@ -124,7 +124,6 @@
     "btn_quit_app":  "Salir",
     "nav_website":  "Sitio web",
     "btn_copy_link":  "Copiar enlace",
-    "btn_more":  "Más",
     "qr_edit_hint":  "Editar enlace y generar código QR",
     "tip_copy_url":  "Copiar enlace de acceso",
     "tip_open":  "Abrir archivo / carpeta",
@@ -137,5 +136,7 @@
     "rename_failed":  "Error al renombrar",
     "tip_view_qr":  "Ver código QR del enlace",
     "tip_rename":  "Cambiar nombre de archivo o carpeta",
-    "enable_rename":  "Permitir renombrar archivos"
+    "enable_rename":  "Permitir renombrar archivos",
+    "btn_more":  "Más",
+    "confirm_delete_batch":  "¿Eliminar los {n} elementos seleccionados?"
 }

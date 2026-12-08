@@ -124,7 +124,6 @@
     "btn_quit_app":  "إنهاء البرنامج",
     "nav_website":  "الموقع",
     "btn_copy_link":  "نسخ الرابط",
-    "btn_more":  "المزيد",
     "qr_edit_hint":  "تعديل الرابط وإنشاء رمز QR",
     "tip_copy_url":  "نسخ رابط الوصول",
     "tip_open":  "فتح الملف / المجلد",
@@ -137,5 +136,7 @@
     "rename_failed":  "فشلت إعادة التسمية",
     "tip_view_qr":  "عرض رمز QR لرابط الوصول",
     "tip_rename":  "تغيير اسم الملف أو المجلد",
-    "enable_rename":  "السماح بإعادة التسمية"
+    "enable_rename":  "السماح بإعادة التسمية",
+    "btn_more":  "المزيد",
+    "confirm_delete_batch":  "هل تريد حذف {n} عناصر محددة؟"
 }

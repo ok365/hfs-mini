@@ -124,7 +124,6 @@
     "btn_quit_app":  "Quit App",
     "nav_website":  "Website",
     "btn_copy_link":  "Copy Link",
-    "btn_more":  "More",
     "qr_edit_hint":  "Edit link \u0026 generate QR code",
     "tip_copy_url":  "Copy access URL",
     "tip_open":  "Open file / directory",
@@ -137,5 +136,7 @@
     "rename_failed":  "Rename failed",
     "tip_view_qr":  "View QR code for access URL",
     "tip_rename":  "Rename file or directory",
-    "enable_rename":  "Allow File Rename"
+    "enable_rename":  "Allow File Rename",
+    "btn_more":  "More",
+    "confirm_delete_batch":  "Delete {n} selected items?"
 }

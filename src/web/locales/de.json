@@ -124,7 +124,6 @@
     "btn_quit_app":  "Beenden",
     "nav_website":  "Website",
     "btn_copy_link":  "Link kopieren",
-    "btn_more":  "Mehr",
     "qr_edit_hint":  "Link bearbeiten \u0026 QR-Code erzeugen",
     "tip_copy_url":  "Zugriffslink kopieren",
     "tip_open":  "Datei / Ordner öffnen",
@@ -137,5 +136,7 @@
     "rename_failed":  "Umbenennen fehlgeschlagen",
     "tip_view_qr":  "QR-Code für Zugriffslink anzeigen",
     "tip_rename":  "Datei oder Ordner umbenennen",
-    "enable_rename":  "Umbenennen erlauben"
+    "enable_rename":  "Umbenennen erlauben",
+    "btn_more":  "Mehr",
+    "confirm_delete_batch":  "{n} ausgewählte Elemente löschen?"
 }

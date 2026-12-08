@@ -124,7 +124,6 @@
     "btn_quit_app":  "Esci",
     "nav_website":  "Sito web",
     "btn_copy_link":  "Copia link",
-    "btn_more":  "Altro",
     "qr_edit_hint":  "Modifica link e genera QR Code",
     "tip_copy_url":  "Copia link di accesso",
     "tip_open":  "Apri file / cartella",
@@ -137,5 +136,7 @@
     "rename_failed":  "Rinomina non riuscita",
     "tip_view_qr":  "Mostra QR Code del link",
     "tip_rename":  "Rinomina file o cartella",
-    "enable_rename":  "Consenti rinomina file"
+    "enable_rename":  "Consenti rinomina file",
+    "btn_more":  "Altro",
+    "confirm_delete_batch":  "Eliminare i {n} elementi selezionati?"
 }

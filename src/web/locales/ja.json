@@ -124,7 +124,6 @@
     "btn_quit_app":  "終了",
     "nav_website":  "公式サイト",
     "btn_copy_link":  "リンクをコピー",
-    "btn_more":  "その他",
     "qr_edit_hint":  "リンクを編集してQRコードを生成",
     "tip_copy_url":  "アクセスURLをコピー",
     "tip_open":  "ファイル/フォルダを開く",
@@ -137,5 +136,7 @@
     "rename_failed":  "名前の変更に失敗しました",
     "tip_view_qr":  "アクセスURLのQRコードを表示",
     "tip_rename":  "ファイル/フォルダ名を変更",
-    "enable_rename":  "ファイル名の変更を許可"
+    "enable_rename":  "ファイル名の変更を許可",
+    "btn_more":  "その他",
+    "confirm_delete_batch":  "選択した {n} 件を削除しますか？"
 }

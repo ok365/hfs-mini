@@ -124,7 +124,6 @@
     "btn_quit_app":  "프로그램 종료",
     "nav_website":  "웹사이트",
     "btn_copy_link":  "링크 복사",
-    "btn_more":  "더보기",
     "qr_edit_hint":  "링크 수정 및 QR 코드 생성",
     "tip_copy_url":  "접속 링크 복사",
     "tip_open":  "파일/폴더 열기",
@@ -137,5 +136,7 @@
     "rename_failed":  "이름 변경 실패",
     "tip_view_qr":  "접속 링크 QR 코드 보기",
     "tip_rename":  "파일/폴더 이름 변경",
-    "enable_rename":  "파일 이름 변경 허용"
+    "enable_rename":  "파일 이름 변경 허용",
+    "btn_more":  "더 보기",
+    "confirm_delete_batch":  "선택한 {n}개 항목을 삭제하시겠습니까?"
 }

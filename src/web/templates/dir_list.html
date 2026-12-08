@@ -39,6 +39,8 @@
   button { cursor: pointer; }
   button:hover { background: var(--hover); }
   button.active { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+  button.danger-btn { background: #ef4444; color: #fff; border-color: #ef4444; }
+  button.danger-btn:hover { background: #dc2626; border-color: #dc2626; }
   .qr-modal {
     position: fixed; inset: 0; z-index: 9000; display: none; align-items: center; justify-content: center;
     background: rgba(0, 0, 0, 0.45); padding: 16px;
@@ -210,8 +212,9 @@
     <div class="controls">
       <input id="searchInput" type="search" placeholder="Search...">
       <button id="zipBtn" type="button" class="active" style="display:none;"></button>
-      {{if .AllowUpload}}<button id="uploadBtn" type="button" class="active" data-i18n="btn_upload">Upload</button><input id="uploadInput" type="file" multiple style="display:none;">{{end}}
-      <button id="qrBtn" type="button">QR Code</button>
+      {{if .AllowDelete}}<button id="batchDelBtn" type="button" class="danger-btn" style="display:none;"></button>{{end}}
+      <button id="topMoreBtn" type="button" data-i18n="btn_more" data-i18n-title="tip_more" title="More actions">More</button>
+      {{if .AllowUpload}}<input id="uploadInput" type="file" multiple style="display:none;">{{end}}
       <select id="langSelect" title="Language"></select>
       <button id="themeBtn" type="button">🌙</button>
       <a class="brand-link" href="{{.Homepage}}" target="_blank" rel="noopener" data-i18n="nav_server_brand" data-i18n-title="nav_server_site_title" title="HFS Mini Server Official Website">HFS Mini Server</a>
@@ -401,6 +404,8 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   var SVG_MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
   var SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   var SVG_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
+  var SVG_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
+  var ALLOW_UPLOAD = {{if .AllowUpload}}true{{else}}false{{end}};
   var ALLOW_DELETE = {{if .AllowDelete}}true{{else}}false{{end}};
   var ALLOW_RENAME = {{if .AllowRename}}true{{else}}false{{end}};
 
@@ -414,7 +419,6 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       el.setAttribute('aria-label', label);
     });
     document.getElementById('searchInput').placeholder = t('search_placeholder');
-    document.getElementById('qrBtn').textContent = t('show_qr');
     var qrInp = document.getElementById('qrTextInput');
     if (qrInp) qrInp.placeholder = t('qr_input_placeholder');
     var fb = document.getElementById('footerBrand');
@@ -453,7 +457,6 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   });
 
   // QR Modal
-  var qrBtn = document.getElementById('qrBtn');
   var qrModal = document.getElementById('qrModal');
   var qrImg = document.getElementById('qrImg');
   var qrInput = document.getElementById('qrTextInput');
@@ -507,10 +510,6 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   });
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && qrModal.classList.contains('open')) closeQrModal();
-  });
-
-  qrBtn.addEventListener('click', function() {
-    openQrModal('');
   });
 
   // Collect initial DOM items + extra JS items
@@ -730,6 +729,32 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     moreCtx = null;
   }
 
+  function positionMoreMenu(btn) {
+    moreMenu.classList.add('open');
+    var rect = btn.getBoundingClientRect();
+    var mw = moreMenu.offsetWidth || 170;
+    var mh = moreMenu.offsetHeight || 120;
+    var left = Math.min(window.innerWidth - mw - 8, Math.max(8, rect.right - mw));
+    var top = (rect.bottom + mh + 8 > window.innerHeight && rect.top - mh - 4 >= 8) ? (rect.top - mh - 4) : (rect.bottom + 4);
+    moreMenu.style.left = left + 'px';
+    moreMenu.style.top = top + 'px';
+  }
+
+  function openTopMoreMenu(btn) {
+    if (moreMenu.classList.contains('open') && moreCtx && moreCtx.btn === btn) {
+      closeMoreMenu();
+      return;
+    }
+    moreCtx = { type: 'top', btn: btn };
+    var html = '';
+    if (ALLOW_UPLOAD) {
+      html += '<button type="button" class="more-menu-item" data-act="top-upload" title="' + escapeHTML(t('btn_upload')) + '">' + SVG_UPLOAD + '<span>' + escapeHTML(t('btn_upload')) + '</span></button>';
+    }
+    html += '<button type="button" class="more-menu-item" data-act="top-qr" title="' + escapeHTML(t('show_qr')) + '">' + SVG_QR + '<span>' + escapeHTML(t('show_qr')) + '</span></button>';
+    moreMenu.innerHTML = html;
+    positionMoreMenu(btn);
+  }
+
   function openMoreMenu(btn) {
     var name = btn.getAttribute('data-name') || '';
     var href = btn.getAttribute('data-href') || '';
@@ -738,7 +763,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       closeMoreMenu();
       return;
     }
-    moreCtx = { btn: btn, name: name, href: href, isDir: isDir };
+    moreCtx = { type: 'row', btn: btn, name: name, href: href, isDir: isDir };
     var html = '<button type="button" class="more-menu-item" data-act="copy-url" title="' + escapeHTML(t('tip_copy_url')) + '">' + SVG_LINK + '<span>' + escapeHTML(t('menu_copy_url')) + '</span></button>';
     html += '<button type="button" class="more-menu-item" data-act="qr" title="' + escapeHTML(t('tip_view_qr')) + '">' + SVG_QR + '<span>' + escapeHTML(t('menu_view_qr')) + '</span></button>';
     if (ALLOW_RENAME) {
@@ -748,14 +773,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       html += '<button type="button" class="more-menu-item danger" data-act="delete" title="' + escapeHTML(t('btn_delete')) + '">' + SVG_TRASH + '<span>' + escapeHTML(t('btn_delete')) + '</span></button>';
     }
     moreMenu.innerHTML = html;
-    moreMenu.classList.add('open');
-    var rect = btn.getBoundingClientRect();
-    var mw = moreMenu.offsetWidth || 170;
-    var mh = moreMenu.offsetHeight || 120;
-    var left = Math.min(window.innerWidth - mw - 8, Math.max(8, rect.right - mw));
-    var top = (rect.bottom + mh + 8 > window.innerHeight && rect.top - mh - 4 >= 8) ? (rect.top - mh - 4) : (rect.bottom + 4);
-    moreMenu.style.left = left + 'px';
-    moreMenu.style.top = top + 'px';
+    positionMoreMenu(btn);
   }
 
   function deleteEntry(delName) {
@@ -852,8 +870,49 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       openRenameModal(ctx.name, ctx.isDir);
     } else if (act === 'delete') {
       deleteEntry(ctx.name);
+    } else if (act === 'top-upload') {
+      var upInp = document.getElementById('uploadInput');
+      if (upInp) upInp.click();
+    } else if (act === 'top-qr') {
+      openQrModal('');
     }
   });
+
+  var topMoreBtn = document.getElementById('topMoreBtn');
+  if (topMoreBtn) {
+    topMoreBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openTopMoreMenu(topMoreBtn);
+    });
+  }
+
+  var batchDelBtn = document.getElementById('batchDelBtn');
+  if (batchDelBtn) {
+    batchDelBtn.addEventListener('click', function() {
+      var checked = tbody.querySelectorAll('.row-chk:checked');
+      if (!checked.length) return;
+      var names = [];
+      checked.forEach(function(c) { if (c.value) names.push(c.value); });
+      if (!names.length) return;
+      if (!confirm((t('confirm_delete_batch') || 'Delete {n} selected items?').replace('{n}', names.length))) return;
+      batchDelBtn.disabled = true;
+      var deleted = {};
+      var firstErr = null;
+      Promise.all(names.map(function(n) {
+        return fetch('?HFSminiDelete=1&name=' + encodeURIComponent(n), { method: 'POST' })
+          .then(function(r) {
+            if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || ('HTTP ' + r.status)); });
+            deleted[n] = true;
+          })
+          .catch(function(err) { if (!firstErr) firstErr = err; });
+      })).then(function() {
+        batchDelBtn.disabled = false;
+        allItems = allItems.filter(function(it) { return !deleted[it.name]; });
+        applySearch(document.getElementById('searchInput').value);
+        if (firstErr) alert(firstErr.message || 'Delete failed');
+      });
+    });
+  }
 
   document.addEventListener('click', function(e) {
     if (moreMenu.classList.contains('open') && !moreMenu.contains(e.target)) closeMoreMenu();
@@ -868,14 +927,24 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   });
 
   function updateZipBtn() {
-    var btn = document.getElementById('zipBtn');
-    if (!btn) return;
     var checked = tbody.querySelectorAll('.row-chk:checked');
-    if (checked.length > 0) {
-      btn.style.display = 'inline-block';
-      btn.textContent = (t('btn_download_zip') || 'Download ZIP') + ' (' + checked.length + ')';
-    } else {
-      btn.style.display = 'none';
+    var btn = document.getElementById('zipBtn');
+    if (btn) {
+      if (checked.length > 0) {
+        btn.style.display = 'inline-block';
+        btn.textContent = (t('btn_download_zip') || 'Download ZIP') + ' (' + checked.length + ')';
+      } else {
+        btn.style.display = 'none';
+      }
+    }
+    var delBtn = document.getElementById('batchDelBtn');
+    if (delBtn) {
+      if (checked.length > 0) {
+        delBtn.style.display = 'inline-block';
+        delBtn.textContent = (t('btn_delete') || 'Delete') + ' (' + checked.length + ')';
+      } else {
+        delBtn.style.display = 'none';
+      }
     }
   }
 
@@ -1086,7 +1155,6 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     var SVG_PLAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
     var SVG_DEL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
 
-    var uploadBtn = document.getElementById('uploadBtn');
     var uploadInput = document.getElementById('uploadInput');
     var uploadPanel = document.getElementById('uploadPanel');
     var uploadList = document.getElementById('uploadList');
@@ -1245,8 +1313,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       pumpQueue();
     }
 
-    if (uploadBtn && uploadInput) {
-      uploadBtn.addEventListener('click', function() { uploadInput.click(); });
+    if (uploadInput) {
       uploadInput.addEventListener('change', function() {
         enqueueFiles(uploadInput.files);
         uploadInput.value = '';

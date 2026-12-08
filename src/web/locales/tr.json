@@ -124,7 +124,6 @@
     "btn_quit_app":  "Çıkış",
     "nav_website":  "Web Sitesi",
     "btn_copy_link":  "Bağlantıyı Kopyala",
-    "btn_more":  "Diğer",
     "qr_edit_hint":  "Bağlantıyı düzenle ve QR kod oluştur",
     "tip_copy_url":  "Erişim bağlantısını kopyala",
     "tip_open":  "Dosyayı / klasörü aç",
@@ -137,5 +136,7 @@
     "rename_failed":  "Yeniden adlandırma başarısız",
     "tip_view_qr":  "Erişim bağlantısı QR kodunu göster",
     "tip_rename":  "Dosya veya klasör adını değiştir",
-    "enable_rename":  "Yeniden adlandırmaya izin ver"
+    "enable_rename":  "Yeniden adlandırmaya izin ver",
+    "btn_more":  "Diğer",
+    "confirm_delete_batch":  "Seçilen {n} öğe silinsin mi?"
 }

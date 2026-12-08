@@ -124,7 +124,6 @@
     "btn_quit_app":  "Zakończ",
     "nav_website":  "Strona",
     "btn_copy_link":  "Kopiuj link",
-    "btn_more":  "Więcej",
     "qr_edit_hint":  "Edytuj link i wygeneruj kod QR",
     "tip_copy_url":  "Kopiuj link dostępu",
     "tip_open":  "Otwórz plik / folder",
@@ -137,5 +136,7 @@
     "rename_failed":  "Zmiana nazwy nie powiodła się",
     "tip_view_qr":  "Pokaż kod QR linku",
     "tip_rename":  "Zmień nazwę pliku lub folderu",
-    "enable_rename":  "Zezwól na zmianę nazwy"
+    "enable_rename":  "Zezwól na zmianę nazwy",
+    "btn_more":  "Więcej",
+    "confirm_delete_batch":  "Usunąć wybrane elementy ({n})?"
 }

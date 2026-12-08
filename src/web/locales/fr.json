@@ -124,7 +124,6 @@
     "btn_quit_app":  "Quitter",
     "nav_website":  "Site web",
     "btn_copy_link":  "Copier le lien",
-    "btn_more":  "Plus",
     "qr_edit_hint":  "Modifier le lien et générer le QR Code",
     "tip_copy_url":  "Copier le lien d\u0027accès",
     "tip_open":  "Ouvrir le fichier / dossier",
@@ -137,5 +136,7 @@
     "rename_failed":  "Échec du renommage",
     "tip_view_qr":  "Voir le QR code du lien",
     "tip_rename":  "Renommer le fichier ou dossier",
-    "enable_rename":  "Autoriser le renommage"
+    "enable_rename":  "Autoriser le renommage",
+    "btn_more":  "Plus",
+    "confirm_delete_batch":  "Supprimer les {n} éléments sélectionnés ?"
 }
