@@ -25,7 +25,7 @@
 - **Satu File, Tanpa Dependensi**: Dibangun dengan Go dan aset web tertanam (tanpa Node.js atau CDN eksternal, 100% offline).
 - **Baki Sistem & Mulai Otomatis**: Mulai senyap (`--silent`), tampilkan port saat diarahkan (mendukung multi-instans), ganti 20 bahasa secara langsung.
 - **Pemasangan Folder Mudah**: Pemilih folder asli OS atau tempel jalur langsung (tanda kutip, `file:///`, `~/`, WSL); mode port bersama atau khusus.
-- **Daftar Cepat & Transfer LAN**: Pencarian multi-kata dengan spasi dan melalui parameter URL (`?name=xx`, terisi otomatis saat halaman dibuka), pengurutan sisi klien, paginasi JS (>5.000 file), **penampil gambar lightbox** bawaan (navigasi antar halaman, zoom, geser, dan putar 90°), **unduhan ZIP streaming**, unduhan paksa (`?download=1`), dan **Kode QR** sisi klien.
+- **Daftar Cepat & Transfer LAN**: Pencarian multi-kata dengan spasi dan melalui parameter URL (`?name=xx`, terisi otomatis saat halaman dibuka), pengurutan sisi klien, paginasi JS (>5.000 file), **penampil gambar lightbox** bawaan (navigasi antar halaman, zoom, geser, dan putar 90°), **unduhan ZIP streaming**, unduhan paksa (`?HFSminiDownload=1`), dan **Kode QR** sisi klien.
 - **Media & Pengembang**: HTTP `Range` (`206`), kompresi `gzip` ala Nginx, 3 mode cache, CORS aktif bawaan, `SharedArrayBuffer` (COOP/COEP), aturan MIME/Header kustom, log akses, dan batas kecepatan.
 - **HTTPS Bawaan**: Mengenkripsi transfer LAN/publik dan membuka API Secure Context browser saat debugging via IP LAN (`SharedArrayBuffer`, **WebRTC (kamera/mikrofon)**, Service Worker / PWA); self-signed (`127.0.0.1` + IP LAN, unduh `.crt`), sertifikat kustom, dan Let's Encrypt (ACME).
 

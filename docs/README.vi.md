@@ -25,7 +25,7 @@
 - **Một tệp duy nhất, không phụ thuộc**: Biên dịch bằng Go với tài nguyên web nhúng sẵn (không cần Node.js hay CDN, chạy offline 100%).
 - **Khay hệ thống & tự khởi động**: Khởi động ẩn (`--silent`), hiện cổng khi rê chuột (chạy nhiều bản song song), chuyển trực tiếp 20 ngôn ngữ.
 - **Gắn thư mục dễ dàng**: Chọn thư mục gốc hệ thống hoặc dán đường dẫn (ngoặc kép, `file:///`, `~/`, WSL); cổng dùng chung hoặc riêng.
-- **Duyệt nhanh & truyền qua LAN**: Tìm kiếm nhiều từ khóa bằng dấu cách và qua tham số URL (`?name=xx`, tự điền khi mở trang), sắp xếp phía client, phân trang JS (>5.000 tệp), **trình xem ảnh lightbox** tích hợp (chuyển ảnh xuyên trang, phóng to/thu nhỏ, kéo và xoay 90°), **tải ZIP dạng stream**, ép tải xuống (`?download=1`) và **mã QR** phía client.
+- **Duyệt nhanh & truyền qua LAN**: Tìm kiếm nhiều từ khóa bằng dấu cách và qua tham số URL (`?name=xx`, tự điền khi mở trang), sắp xếp phía client, phân trang JS (>5.000 tệp), **trình xem ảnh lightbox** tích hợp (chuyển ảnh xuyên trang, phóng to/thu nhỏ, kéo và xoay 90°), **tải ZIP dạng stream**, ép tải xuống (`?HFSminiDownload=1`) và **mã QR** phía client.
 - **Đa phương tiện & lập trình**: HTTP `Range` (`206`), nén `gzip` chuẩn Nginx, 3 chế độ cache, bật CORS mặc định, `SharedArrayBuffer` (COOP/COEP), tùy chỉnh MIME/Header, nhật ký truy cập và giới hạn băng thông.
 - **Tích hợp HTTPS**: Mã hóa truyền tải LAN/công khai và mở khóa các API ngữ cảnh bảo mật của trình duyệt khi gỡ lỗi qua IP LAN (`SharedArrayBuffer`, **WebRTC (camera/micro)**, Service Worker / PWA); tự ký (`127.0.0.1` + IP LAN, tải `.crt`), chứng chỉ tùy chỉnh và Let's Encrypt (ACME).
 

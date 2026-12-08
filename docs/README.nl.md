@@ -25,7 +25,7 @@
 - **Eén bestand, geen afhankelijkheden**: Gebouwd in Go met ingebedde webassets (geen Node.js of externe CDN, 100% offline).
 - **Systeemvak & autostart**: Stil opstarten (`--silent`), poort zichtbaar bij zweven (multi-instantie), live wisselen tussen 20 talen.
 - **Snel mappen koppelen**: Systeemeigen mapkiezer of pad plakken (aanhalingstekens, `file:///`, `~/`, WSL); gedeelde of eigen poort.
-- **Snelle lijst & LAN-overdracht**: Zoeken op meerdere woorden met spaties en via URL-parameter (`?name=xx`, vooraf ingevuld bij laden), sorteren in browser, JS-paginering (>5.000 bestanden), ingebouwde **afbeelding-lightbox** (bladeren over alle pagina's, zoomen, slepen en 90° draaien), **streaming ZIP-download**, geforceerde download (`?download=1`) en client-side **QR-code** (ook vrije tekst).
+- **Snelle lijst & LAN-overdracht**: Zoeken op meerdere woorden met spaties en via URL-parameter (`?name=xx`, vooraf ingevuld bij laden), sorteren in browser, JS-paginering (>5.000 bestanden), ingebouwde **afbeelding-lightbox** (bladeren over alle pagina's, zoomen, slepen en 90° draaien), **streaming ZIP-download**, geforceerde download (`?HFSminiDownload=1`) en client-side **QR-code** (ook vrije tekst).
 - **Media & ontwikkeling**: HTTP `Range` (`206`), Nginx-stijl `gzip`, 3 cachemodi, standaard CORS, `SharedArrayBuffer` (COOP/COEP), aangepaste MIME/Header-regels, toegangslog en snelheidslimiet.
 - **Ingebouwde HTTPS**: Versleutelt LAN-/publieke overdrachten en ontgrendelt Secure Context-API's bij debuggen via LAN-IP (`SharedArrayBuffer`, **WebRTC (camera/microfoon)**, Service Worker / PWA); zelfondertekend (`127.0.0.1` + LAN-IP's, `.crt`-download), eigen certificaat en Let's Encrypt (ACME).
 
