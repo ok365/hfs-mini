@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Máy chủ tệp HTTP siêu nhẹ hỗ trợ Windows/Mac/Linux (chương trình < 10 MB, bộ nhớ ~10 MB), dùng để chia sẻ tệp, truyền tệp LAN và gỡ lỗi web, tương tự [HFS](https://github.com/rejetto/hfs).**
+**Máy chủ tệp HTTP siêu nhẹ hỗ trợ Windows/Mac/Linux (chương trình < 9 MB, bộ nhớ ~9 MB), dùng để chia sẻ tệp, truyền tệp LAN và gỡ lỗi web, tương tự [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Tải xuống](https://github.com/ok365/hfs-lite-ok365/releases) · [Trang chủ](https://it365.janqi.com/hfs-mini/)
 

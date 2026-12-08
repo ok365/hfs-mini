@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Ultralichte HTTP-bestandsserver voor Windows/Mac/Linux (programma < 10 MB, geheugen ~10 MB), voor bestandsdeling, LAN-bestandsoverdracht en webdebugging, vergelijkbaar met [HFS](https://github.com/rejetto/hfs).**
+**Ultralichte HTTP-bestandsserver voor Windows/Mac/Linux (programma < 9 MB, geheugen ~9 MB), voor bestandsdeling, LAN-bestandsoverdracht en webdebugging, vergelijkbaar met [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Downloads](https://github.com/ok365/hfs-lite-ok365/releases) · [Website](https://it365.janqi.com/hfs-mini/)
 

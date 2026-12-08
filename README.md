@@ -4,9 +4,9 @@
 
 # HFS Mini: HTTP File Server
 
-**Ultra-lightweight HTTP file server supporting Windows/Mac/Linux (<10 MB binary, ~10 MB memory) for file sharing, LAN file transfer, and web debugging, similar to [HFS](https://github.com/rejetto/hfs).**
+**Ultra-lightweight HTTP file server supporting Windows/Mac/Linux (<9 MB binary, ~9 MB memory) for file sharing, LAN file transfer, and web debugging, similar to [HFS](https://github.com/rejetto/hfs).**
 
-**超轻量的 Http 文件服务器，支持 Windows/Mac/Linux，程序 < 10 MB，内存约 10 MB，用于文件分享、局域网文件传输、Web 调试，类似 [HFS](https://github.com/rejetto/hfs)。**
+**超轻量的 Http 文件服务器，支持 Windows/Mac/Linux，程序 < 9 MB，内存约 9 MB，用于文件分享、局域网文件传输、Web 调试，类似 [HFS](https://github.com/rejetto/hfs)。**
 
 [Releases / Download 下载](https://github.com/ok365/hfs-lite-ok365/releases) · [Homepage](https://it365.janqi.com/hfs-mini/)
 
@@ -47,10 +47,10 @@ Tired of setting up a runtime and typing commands just to serve a folder? HFS Mi
 
 | | `python -m http.server` | **HFS Mini** |
 |---|---|---|
-| **Environment Setup** | Requires installing Python (and watching out for Python 2/3 differences) | **Zero dependencies** — single `<10 MB` executable |
+| **Environment Setup** | Requires installing Python (and watching out for Python 2/3 differences) | **Zero dependencies** — single `<9 MB` executable |
 | **Startup Workflow** | Open terminal, `cd` into folder, type tedious CLI flags every time | **One-click launch** — double-click to auto-share current folder (or paste any path) |
 | **Browser Access** | Manually copy/type `http://localhost:8000` in your browser | **Auto-opens browser** with both Admin UI and file list, plus instant LAN QR codes |
-| **Background Running** | Stops as soon as you close the terminal window | **System tray & autostart** — ~10 MB RAM, restores previous folders on reboot |
+| **Background Running** | Stops as soon as you close the terminal window | **System tray & autostart** — ~9 MB RAM, restores previous folders on reboot |
 | **Transfer & Dev Features** | No search, no ZIP, no upload, no `Range` seek, no `Gzip`, no HTTPS/CORS | **Search, streaming ZIP, chunked upload, rename/delete, `Range`, `Gzip`, `CORS`, `COOP/COEP`, HTTPS** |
 
 ---

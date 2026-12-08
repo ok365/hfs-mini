@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Ultraleichter HTTP-Dateiserver für Windows/Mac/Linux (Programm < 10 MB, Speicher ca. 10 MB) für Dateifreigabe, LAN-Dateiübertragung und Web-Debugging, ähnlich wie [HFS](https://github.com/rejetto/hfs).**
+**Ultraleichter HTTP-Dateiserver für Windows/Mac/Linux (Programm < 9 MB, Speicher ca. 9 MB) für Dateifreigabe, LAN-Dateiübertragung und Web-Debugging, ähnlich wie [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Downloads](https://github.com/ok365/hfs-lite-ok365/releases) · [Webseite](https://it365.janqi.com/hfs-mini/)
 

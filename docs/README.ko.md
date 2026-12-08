@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**초경량 HTTP 파일 서버. Windows/Mac/Linux 지원, 프로그램 < 10 MB, 메모리 약 10 MB. 파일 공유, LAN 파일 전송, 웹 디버깅에 적합하며 [HFS](https://github.com/rejetto/hfs)와 유사합니다.**
+**초경량 HTTP 파일 서버. Windows/Mac/Linux 지원, 프로그램 < 9 MB, 메모리 약 9 MB. 파일 공유, LAN 파일 전송, 웹 디버깅에 적합하며 [HFS](https://github.com/rejetto/hfs)와 유사합니다.**
 
 [Releases / 다운로드](https://github.com/ok365/hfs-lite-ok365/releases) · [공식 홈페이지](https://it365.janqi.com/hfs-mini/)
 

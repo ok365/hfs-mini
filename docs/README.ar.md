@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**خادم ملفات HTTP فائق الخفة يدعم Windows/Mac/Linux (حجم البرنامج < 10 MB، الذاكرة ~10 MB) لمشاركة الملفات ونقلها عبر LAN وتصحيح أخطاء الويب، مشابه لـ [HFS](https://github.com/rejetto/hfs).**
+**خادم ملفات HTTP فائق الخفة يدعم Windows/Mac/Linux (حجم البرنامج < 9 MB، الذاكرة ~9 MB) لمشاركة الملفات ونقلها عبر LAN وتصحيح أخطاء الويب، مشابه لـ [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / التنزيلات](https://github.com/ok365/hfs-lite-ok365/releases) · [الموقع الرسمي](https://it365.janqi.com/hfs-mini/)
 

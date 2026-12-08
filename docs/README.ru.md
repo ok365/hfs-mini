@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Ультралёгкий HTTP файловый сервер с поддержкой Windows/Mac/Linux (программа < 10 МБ, память ~10 МБ) для обмена файлами, передачи по LAN и веб-отладки, похожий на [HFS](https://github.com/rejetto/hfs).**
+**Ультралёгкий HTTP файловый сервер с поддержкой Windows/Mac/Linux (программа < 9 МБ, память ~9 МБ) для обмена файлами, передачи по LAN и веб-отладки, похожий на [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Скачать](https://github.com/ok365/hfs-lite-ok365/releases) · [Официальный сайт](https://it365.janqi.com/hfs-mini/)
 

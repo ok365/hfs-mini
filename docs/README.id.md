@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Server file HTTP super ringan dengan dukungan Windows/Mac/Linux (program < 10 MB, memori ~10 MB), untuk berbagi file, transfer file LAN, dan debugging web, mirip dengan [HFS](https://github.com/rejetto/hfs).**
+**Server file HTTP super ringan dengan dukungan Windows/Mac/Linux (program < 9 MB, memori ~9 MB), untuk berbagi file, transfer file LAN, dan debugging web, mirip dengan [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Unduhan](https://github.com/ok365/hfs-lite-ok365/releases) · [Situs Web](https://it365.janqi.com/hfs-mini/)
 

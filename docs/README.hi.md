@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Windows/Mac/Linux समर्थित अत्यंत हल्का HTTP फ़ाइल सर्वर (प्रोग्राम < 10 MB, मेमोरी ~10 MB), फ़ाइल शेयरिंग, LAN फ़ाइल ट्रांसफ़र और वेब डिबगिंग के लिए, [HFS](https://github.com/rejetto/hfs) के समान।**
+**Windows/Mac/Linux समर्थित अत्यंत हल्का HTTP फ़ाइल सर्वर (प्रोग्राम < 9 MB, मेमोरी ~9 MB), फ़ाइल शेयरिंग, LAN फ़ाइल ट्रांसफ़र और वेब डिबगिंग के लिए, [HFS](https://github.com/rejetto/hfs) के समान।**
 
 [Releases / डाउनलोड](https://github.com/ok365/hfs-lite-ok365/releases) · [आधिकारिक वेबसाइट](https://it365.janqi.com/hfs-mini/)
 

@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Servidor de arquivos HTTP ultraleve com suporte a Windows/Mac/Linux (programa < 10 MB, memória ~10 MB), para compartilhamento de arquivos, transferência em LAN e depuração web, semelhante ao [HFS](https://github.com/rejetto/hfs).**
+**Servidor de arquivos HTTP ultraleve com suporte a Windows/Mac/Linux (programa < 9 MB, memória ~9 MB), para compartilhamento de arquivos, transferência em LAN e depuração web, semelhante ao [HFS](https://github.com/rejetto/hfs).**
 
 [Releases / Downloads](https://github.com/ok365/hfs-lite-ok365/releases) · [Site oficial](https://it365.janqi.com/hfs-mini/)
 

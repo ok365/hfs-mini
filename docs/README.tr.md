@@ -4,7 +4,7 @@
 
 # HFS Mini: HTTP File Server
 
-**Windows/Mac/Linux destekli ultra hafif HTTP dosya sunucusu (program < 10 MB, bellek ~10 MB); dosya paylaşımı, LAN dosya aktarımı ve web hata ayıklama için, [HFS](https://github.com/rejetto/hfs) benzeri.**
+**Windows/Mac/Linux destekli ultra hafif HTTP dosya sunucusu (program < 9 MB, bellek ~9 MB); dosya paylaşımı, LAN dosya aktarımı ve web hata ayıklama için, [HFS](https://github.com/rejetto/hfs) benzeri.**
 
 [Releases / İndir](https://github.com/ok365/hfs-lite-ok365/releases) · [Web Sitesi](https://it365.janqi.com/hfs-mini/)
 
