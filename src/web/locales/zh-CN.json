@@ -125,5 +125,17 @@
     "nav_website":  "网站",
     "btn_copy_link":  "复制链接",
     "btn_more":  "更多",
-    "qr_edit_hint":  "可修改链接\u0026生成二维码"
+    "qr_edit_hint":  "可修改链接\u0026生成二维码",
+    "tip_copy_url":  "复制访问链接",
+    "tip_open":  "打开文件/进入目录",
+    "tip_download":  "下载文件",
+    "menu_copy_url":  "复制访问链接",
+    "tip_more":  "更多操作",
+    "tip_copy_name":  "复制文件名",
+    "menu_view_qr":  "查看二维码",
+    "menu_rename":  "重命名",
+    "rename_failed":  "重命名失败",
+    "tip_view_qr":  "查看访问链接的二维码",
+    "tip_rename":  "修改文件/目录名称",
+    "enable_rename":  "允许文件重命名"
 }

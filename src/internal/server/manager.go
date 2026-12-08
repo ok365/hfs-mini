@@ -341,7 +341,7 @@ func (m *Manager) buildMainHandler() http.Handler {
 				return
 			}
 			if strings.HasPrefix(r.URL.Path, prefix) {
-				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, !rt.HideDotfiles, !rt.DisableUpload, !rt.DisableDelete, m.UpdateInfo())
+				serveDirectoryOrFile(w, r, rt.Path, prefix, r.URL.Path, cfg.Settings.CustomMIMEs, rt.DisableIndex, !rt.HideDotfiles, !rt.DisableUpload, !rt.DisableDelete, !rt.DisableRename, m.UpdateInfo())
 				return
 			}
 		}
@@ -407,16 +407,18 @@ func (m *Manager) syncDedicatedServers() {
 			allowDotfiles := true
 			allowUpload := true
 			allowDelete := true
+			allowRename := true
 			for _, curRt := range curCfg.Routes {
 				if curRt.ID == routeID {
 					disableIdx = curRt.DisableIndex
 					allowDotfiles = !curRt.HideDotfiles
 					allowUpload = !curRt.DisableUpload
 					allowDelete = !curRt.DisableDelete
+					allowRename = !curRt.DisableRename
 					break
 				}
 			}
-			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload, allowDelete, m.UpdateInfo())
+			serveDirectoryOrFile(w, r, routePath, "/", r.URL.Path, curCfg.Settings.CustomMIMEs, disableIdx, allowDotfiles, allowUpload, allowDelete, allowRename, m.UpdateInfo())
 		}), func(r *http.Request) int64 {
 			if target, err := safeJoinAndCheck(routePath, r.URL.Path); err == nil {
 				if fi, err := os.Stat(target); err == nil && !fi.IsDir() {
@@ -742,6 +744,7 @@ func (m *Manager) apiAddRoute(w http.ResponseWriter, r *http.Request) {
 		DisableIndex:  body.DisableIndex,
 		DisableUpload: body.DisableUpload,
 		DisableDelete: body.DisableDelete,
+		DisableRename: body.DisableDelete,
 		Source:        "manual",
 		CreatedAt:     now,
 		UpdatedAt:     now,
@@ -780,6 +783,7 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 		HideDotfiles  *bool  `json:"hide_dotfiles"`
 		DisableUpload *bool  `json:"disable_upload"`
 		DisableDelete *bool  `json:"disable_delete"`
+		DisableRename *bool  `json:"disable_rename"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeErr(w, http.StatusBadRequest, err.Error())
@@ -814,6 +818,9 @@ func (m *Manager) apiUpdateRoute(w http.ResponseWriter, r *http.Request, id stri
 				}
 				if body.DisableDelete != nil {
 					c.Routes[i].DisableDelete = *body.DisableDelete
+				}
+				if body.DisableRename != nil {
+					c.Routes[i].DisableRename = *body.DisableRename
 				}
 				c.Routes[i].UpdatedAt = time.Now().Unix()
 				return nil

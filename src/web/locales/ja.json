@@ -125,5 +125,17 @@
     "nav_website":  "公式サイト",
     "btn_copy_link":  "リンクをコピー",
     "btn_more":  "その他",
-    "qr_edit_hint":  "リンクを編集してQRコードを生成"
+    "qr_edit_hint":  "リンクを編集してQRコードを生成",
+    "tip_copy_url":  "アクセスURLをコピー",
+    "tip_open":  "ファイル/フォルダを開く",
+    "tip_download":  "ファイルをダウンロード",
+    "menu_copy_url":  "アクセスURLをコピー",
+    "tip_more":  "その他の操作",
+    "tip_copy_name":  "ファイル名をコピー",
+    "menu_view_qr":  "QRコードを表示",
+    "menu_rename":  "名前を変更",
+    "rename_failed":  "名前の変更に失敗しました",
+    "tip_view_qr":  "アクセスURLのQRコードを表示",
+    "tip_rename":  "ファイル/フォルダ名を変更",
+    "enable_rename":  "ファイル名の変更を許可"
 }

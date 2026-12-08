@@ -125,5 +125,17 @@
     "nav_website":  "Situs Web",
     "btn_copy_link":  "Salin Tautan",
     "btn_more":  "Lainnya",
-    "qr_edit_hint":  "Edit tautan \u0026 buat kode QR"
+    "qr_edit_hint":  "Edit tautan \u0026 buat kode QR",
+    "tip_copy_url":  "Salin tautan akses",
+    "tip_open":  "Buka file / folder",
+    "tip_download":  "Unduh file",
+    "menu_copy_url":  "Salin tautan",
+    "tip_more":  "Tindakan lainnya",
+    "tip_copy_name":  "Salin nama file",
+    "menu_view_qr":  "Lihat kode QR",
+    "menu_rename":  "Ubah nama",
+    "rename_failed":  "Gagal mengubah nama",
+    "tip_view_qr":  "Lihat kode QR tautan akses",
+    "tip_rename":  "Ubah nama file atau folder",
+    "enable_rename":  "Izinkan ubah nama file"
 }

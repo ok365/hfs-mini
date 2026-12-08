@@ -125,5 +125,17 @@
     "nav_website":  "Strona",
     "btn_copy_link":  "Kopiuj link",
     "btn_more":  "Więcej",
-    "qr_edit_hint":  "Edytuj link i wygeneruj kod QR"
+    "qr_edit_hint":  "Edytuj link i wygeneruj kod QR",
+    "tip_copy_url":  "Kopiuj link dostępu",
+    "tip_open":  "Otwórz plik / folder",
+    "tip_download":  "Pobierz plik",
+    "menu_copy_url":  "Kopiuj link",
+    "tip_more":  "Więcej akcji",
+    "tip_copy_name":  "Kopiuj nazwę",
+    "menu_view_qr":  "Pokaż kod QR",
+    "menu_rename":  "Zmień nazwę",
+    "rename_failed":  "Zmiana nazwy nie powiodła się",
+    "tip_view_qr":  "Pokaż kod QR linku",
+    "tip_rename":  "Zmień nazwę pliku lub folderu",
+    "enable_rename":  "Zezwól na zmianę nazwy"
 }

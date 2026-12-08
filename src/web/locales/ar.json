@@ -125,5 +125,17 @@
     "nav_website":  "الموقع",
     "btn_copy_link":  "نسخ الرابط",
     "btn_more":  "المزيد",
-    "qr_edit_hint":  "تعديل الرابط وإنشاء رمز QR"
+    "qr_edit_hint":  "تعديل الرابط وإنشاء رمز QR",
+    "tip_copy_url":  "نسخ رابط الوصول",
+    "tip_open":  "فتح الملف / المجلد",
+    "tip_download":  "تنزيل الملف",
+    "menu_copy_url":  "نسخ الرابط",
+    "tip_more":  "المزيد من الإجراءات",
+    "tip_copy_name":  "نسخ اسم الملف",
+    "menu_view_qr":  "عرض رمز QR",
+    "menu_rename":  "إعادة تسمية",
+    "rename_failed":  "فشلت إعادة التسمية",
+    "tip_view_qr":  "عرض رمز QR لرابط الوصول",
+    "tip_rename":  "تغيير اسم الملف أو المجلد",
+    "enable_rename":  "السماح بإعادة التسمية"
 }

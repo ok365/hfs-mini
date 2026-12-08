@@ -125,5 +125,17 @@
     "nav_website":  "網站",
     "btn_copy_link":  "複製連結",
     "btn_more":  "更多",
-    "qr_edit_hint":  "可修改連結並生成 QR Code"
+    "qr_edit_hint":  "可修改連結並生成 QR Code",
+    "tip_copy_url":  "複製存取連結",
+    "tip_open":  "開啟檔案/進入目錄",
+    "tip_download":  "下載檔案",
+    "menu_copy_url":  "複製存取連結",
+    "tip_more":  "更多操作",
+    "tip_copy_name":  "複製檔案名稱",
+    "menu_view_qr":  "檢視 QR 碼",
+    "menu_rename":  "重新命名",
+    "rename_failed":  "重新命名失敗",
+    "tip_view_qr":  "檢視存取連結的 QR 碼",
+    "tip_rename":  "修改檔案/目錄名稱",
+    "enable_rename":  "允許檔案重新命名"
 }

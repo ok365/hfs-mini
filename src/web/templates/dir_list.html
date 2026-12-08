@@ -83,6 +83,20 @@
   }
   .icon-btn:hover, a.icon-btn:hover { background: var(--hover); border-color: var(--accent); color: var(--accent); }
   .icon-btn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+  .more-menu {
+    position: fixed; z-index: 8500; display: none; flex-direction: column; gap: 2px;
+    min-width: 168px; background: var(--card); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  }
+  .more-menu.open { display: flex; }
+  .more-menu-item {
+    display: flex; align-items: center; gap: 8px; width: 100%; border: none; background: transparent;
+    color: var(--text); text-align: left; padding: 7px 10px; border-radius: 6px; font-size: 13px; cursor: pointer;
+  }
+  .more-menu-item:hover { background: var(--hover); }
+  .more-menu-item.danger { color: #ef4444; }
+  .more-menu-item svg { width: 14px; height: 14px; flex-shrink: 0; pointer-events: none; }
+  .rename-input { width: 100%; }
   .footer {
     display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
     margin-top: 12px; color: var(--muted); font-size: 13px; gap: 8px;
@@ -222,6 +236,19 @@
     </div>
   </div>
 
+  <div id="renameModal" class="qr-modal" role="dialog" aria-modal="true">
+    <div class="qr-modal-box">
+      <h3 data-i18n="menu_rename">Rename</h3>
+      <input id="renameInput" type="text" class="rename-input">
+      <div class="qr-modal-actions">
+        <button id="renameCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
+        <button id="renameSaveBtn" type="button" class="active" data-i18n="btn_save">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="moreMenu" class="more-menu" role="menu"></div>
+
   <div class="table-wrap">
     <table>
       <thead>
@@ -243,7 +270,7 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="btn_open" title="Open" aria-label="Open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="btn_download" title="Download" aria-label="Download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="btn_copy" title="Copy" aria-label="Copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn qr-item-btn" data-href="{{.Href}}" data-i18n-title="show_qr" title="QR Code" aria-label="QR Code"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg></button>{{if $.AllowDelete}}<button type="button" class="icon-btn del-item-btn" data-name="{{.Name}}" data-i18n-title="btn_delete" title="Delete" aria-label="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg></button>{{end}}</span></td>
+          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="tip_open" title="Open file / directory" aria-label="Open file / directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="tip_download" title="Download file" aria-label="Download file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="tip_copy_name" title="Copy name" aria-label="Copy name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn more-btn" data-name="{{.Name}}" data-href="{{.Href}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-i18n-title="tip_more" title="More actions" aria-label="More actions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></span></td>
         </tr>
         {{end}}
       </tbody>
@@ -371,7 +398,11 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   var SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
   var SVG_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg>';
   var SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+  var SVG_MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+  var SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
+  var SVG_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
   var ALLOW_DELETE = {{if .AllowDelete}}true{{else}}false{{end}};
+  var ALLOW_RENAME = {{if .AllowRename}}true{{else}}false{{end}};
 
   function applyI18n() {
     document.querySelectorAll('[data-i18n]').forEach(function(el) {
@@ -563,21 +594,17 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
         var display = escapeHTML(it.name) + (it.isDir ? '/' : '');
         var sz = it.isDir ? '-' : formatSize(it.size);
         var tm = formatTime(it.mtime);
-        var openLabel = escapeHTML(t('btn_open'));
-        var dlLabel = escapeHTML(t('btn_download'));
-        var copyLabel = escapeHTML(t('btn_copy'));
-        var qrLabel = escapeHTML(t('show_qr'));
-        var delLabel = escapeHTML(t('btn_delete'));
+        var openLabel = escapeHTML(t('tip_open'));
+        var dlLabel = escapeHTML(t('tip_download'));
+        var copyLabel = escapeHTML(t('tip_copy_name'));
+        var moreLabel = escapeHTML(t('tip_more'));
         var openHref = escapeHTML(it.href) + (it.isDir ? '?HFSminiView=list' : '');
-        var ops = '<a class="icon-btn" href="' + openHref + '"' + (it.isDir ? '' : ' target="_blank"') + ' data-i18n-title="btn_open" title="' + openLabel + '" aria-label="' + openLabel + '">' + SVG_OPEN + '</a>';
+        var ops = '<a class="icon-btn" href="' + openHref + '"' + (it.isDir ? '' : ' target="_blank"') + ' data-i18n-title="tip_open" title="' + openLabel + '" aria-label="' + openLabel + '">' + SVG_OPEN + '</a>';
         if (!it.isDir) {
-          ops += '<a class="icon-btn" href="' + escapeHTML(it.href) + '?HFSminiDownload=1" download="' + escapeHTML(it.name) + '" data-i18n-title="btn_download" title="' + dlLabel + '" aria-label="' + dlLabel + '">' + SVG_DL + '</a>';
+          ops += '<a class="icon-btn" href="' + escapeHTML(it.href) + '?HFSminiDownload=1" download="' + escapeHTML(it.name) + '" data-i18n-title="tip_download" title="' + dlLabel + '" aria-label="' + dlLabel + '">' + SVG_DL + '</a>';
         }
-        ops += '<button type="button" class="icon-btn copy-btn" data-name="' + escapeHTML(it.name) + '" data-i18n-title="btn_copy" title="' + copyLabel + '" aria-label="' + copyLabel + '">' + SVG_COPY + '</button>';
-        ops += '<button type="button" class="icon-btn qr-item-btn" data-href="' + escapeHTML(it.href) + '" data-i18n-title="show_qr" title="' + qrLabel + '" aria-label="' + qrLabel + '">' + SVG_QR + '</button>';
-        if (ALLOW_DELETE) {
-          ops += '<button type="button" class="icon-btn del-item-btn" data-name="' + escapeHTML(it.name) + '" data-i18n-title="btn_delete" title="' + delLabel + '" aria-label="' + delLabel + '">' + SVG_TRASH + '</button>';
-        }
+        ops += '<button type="button" class="icon-btn copy-btn" data-name="' + escapeHTML(it.name) + '" data-i18n-title="tip_copy_name" title="' + copyLabel + '" aria-label="' + copyLabel + '">' + SVG_COPY + '</button>';
+        ops += '<button type="button" class="icon-btn more-btn" data-name="' + escapeHTML(it.name) + '" data-href="' + escapeHTML(it.href) + '" data-dir="' + (it.isDir ? '1' : '0') + '" data-i18n-title="tip_more" title="' + moreLabel + '" aria-label="' + moreLabel + '">' + SVG_MORE + '</button>';
         html += '<tr><td><input type="checkbox" class="row-chk" value="' + escapeHTML(it.name) + '"></td>' +
                 '<td class="name-cell"><span>' + icon + '</span><a href="' + escapeHTML(it.href) + '">' + display + '</a></td>' +
                 '<td class="num">' + sz + '</td><td class="num">' + tm + '</td>' +
@@ -683,26 +710,160 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
       copyBtn.setAttribute('title', t('copied_ok'));
       setTimeout(function() {
         copyBtn.innerHTML = SVG_COPY;
-        copyBtn.setAttribute('title', t('btn_copy'));
+        copyBtn.setAttribute('title', t('tip_copy_name'));
       }, 1200);
       return;
     }
-    var qrItemBtn = e.target && e.target.closest ? e.target.closest('.qr-item-btn') : null;
-    if (qrItemBtn) {
-      openQrModal(qrItemBtn.getAttribute('data-href') || '');
+    var moreBtn = e.target && e.target.closest ? e.target.closest('.more-btn') : null;
+    if (moreBtn) {
+      e.stopPropagation();
+      openMoreMenu(moreBtn);
       return;
     }
-    var delItemBtn = e.target && e.target.closest ? e.target.closest('.del-item-btn') : null;
-    if (delItemBtn) {
-      var delName = delItemBtn.getAttribute('data-name') || '';
-      if (!delName || !confirm(t('confirm_delete_file') + ' ' + delName)) return;
-      fetch('?HFSminiDelete=1&name=' + encodeURIComponent(delName), { method: 'POST' })
-        .then(function(r) {
-          if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || ('HTTP ' + r.status)); });
-          allItems = allItems.filter(function(it) { return it.name !== delName; });
-          applySearch(document.getElementById('searchInput').value);
-        })
-        .catch(function(err) { alert(err.message || 'Delete failed'); });
+  });
+
+  var moreMenu = document.getElementById('moreMenu');
+  var moreCtx = null;
+
+  function closeMoreMenu() {
+    moreMenu.classList.remove('open');
+    moreCtx = null;
+  }
+
+  function openMoreMenu(btn) {
+    var name = btn.getAttribute('data-name') || '';
+    var href = btn.getAttribute('data-href') || '';
+    var isDir = btn.getAttribute('data-dir') === '1';
+    if (moreMenu.classList.contains('open') && moreCtx && moreCtx.btn === btn) {
+      closeMoreMenu();
+      return;
+    }
+    moreCtx = { btn: btn, name: name, href: href, isDir: isDir };
+    var html = '<button type="button" class="more-menu-item" data-act="copy-url" title="' + escapeHTML(t('tip_copy_url')) + '">' + SVG_LINK + '<span>' + escapeHTML(t('menu_copy_url')) + '</span></button>';
+    html += '<button type="button" class="more-menu-item" data-act="qr" title="' + escapeHTML(t('tip_view_qr')) + '">' + SVG_QR + '<span>' + escapeHTML(t('menu_view_qr')) + '</span></button>';
+    if (ALLOW_RENAME) {
+      html += '<button type="button" class="more-menu-item" data-act="rename" title="' + escapeHTML(t('tip_rename')) + '">' + SVG_EDIT + '<span>' + escapeHTML(t('menu_rename')) + '</span></button>';
+    }
+    if (ALLOW_DELETE) {
+      html += '<button type="button" class="more-menu-item danger" data-act="delete" title="' + escapeHTML(t('btn_delete')) + '">' + SVG_TRASH + '<span>' + escapeHTML(t('btn_delete')) + '</span></button>';
+    }
+    moreMenu.innerHTML = html;
+    moreMenu.classList.add('open');
+    var rect = btn.getBoundingClientRect();
+    var mw = moreMenu.offsetWidth || 170;
+    var mh = moreMenu.offsetHeight || 120;
+    var left = Math.min(window.innerWidth - mw - 8, Math.max(8, rect.right - mw));
+    var top = (rect.bottom + mh + 8 > window.innerHeight && rect.top - mh - 4 >= 8) ? (rect.top - mh - 4) : (rect.bottom + 4);
+    moreMenu.style.left = left + 'px';
+    moreMenu.style.top = top + 'px';
+  }
+
+  function deleteEntry(delName) {
+    if (!delName || !confirm(t('confirm_delete_file') + ' ' + delName)) return;
+    fetch('?HFSminiDelete=1&name=' + encodeURIComponent(delName), { method: 'POST' })
+      .then(function(r) {
+        if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || ('HTTP ' + r.status)); });
+        allItems = allItems.filter(function(it) { return it.name !== delName; });
+        applySearch(document.getElementById('searchInput').value);
+      })
+      .catch(function(err) { alert(err.message || 'Delete failed'); });
+  }
+
+  var renameModal = document.getElementById('renameModal');
+  var renameInput = document.getElementById('renameInput');
+  var renameTarget = null;
+
+  function openRenameModal(name, isDir) {
+    renameTarget = { name: name, isDir: isDir };
+    renameInput.value = name;
+    renameModal.classList.add('open');
+    renameInput.focus();
+    var dotIdx = !isDir ? name.lastIndexOf('.') : -1;
+    if (dotIdx > 0) renameInput.setSelectionRange(0, dotIdx);
+    else renameInput.select();
+  }
+
+  function closeRenameModal() {
+    renameModal.classList.remove('open');
+    renameTarget = null;
+  }
+
+  function submitRename() {
+    if (!renameTarget) return;
+    var oldName = renameTarget.name;
+    var newName = (renameInput.value || '').trim();
+    if (!newName || newName === oldName) {
+      closeRenameModal();
+      return;
+    }
+    fetch('?HFSminiRename=1', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ old_name: oldName, new_name: newName })
+    })
+      .then(function(r) {
+        if (!r.ok) return r.json().then(function(d) { throw new Error(d.error || ('HTTP ' + r.status)); });
+        return r.json();
+      })
+      .then(function(res) {
+        var finalName = (res && res.name) || newName;
+        allItems.forEach(function(it) {
+          if (it.name === oldName) {
+            it.name = finalName;
+            it.href = encodeURIComponent(finalName) + (it.isDir ? '/' : '');
+          }
+        });
+        closeRenameModal();
+        applySearch(document.getElementById('searchInput').value);
+      })
+      .catch(function(err) { alert(err.message || t('rename_failed')); });
+  }
+
+  document.getElementById('renameCancelBtn').addEventListener('click', closeRenameModal);
+  document.getElementById('renameSaveBtn').addEventListener('click', submitRename);
+  renameInput.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') { e.preventDefault(); submitRename(); }
+  });
+  renameModal.addEventListener('click', function(e) {
+    if (e.target === renameModal) closeRenameModal();
+  });
+
+  moreMenu.addEventListener('click', function(e) {
+    var item = e.target && e.target.closest ? e.target.closest('.more-menu-item') : null;
+    if (!item || !moreCtx) return;
+    var act = item.getAttribute('data-act');
+    var ctx = moreCtx;
+    closeMoreMenu();
+    if (act === 'copy-url') {
+      copyText(buildTargetURL(ctx.href));
+      if (ctx.btn && ctx.btn.isConnected) {
+        ctx.btn.innerHTML = SVG_OK;
+        ctx.btn.setAttribute('title', t('copied_ok'));
+        setTimeout(function() {
+          if (ctx.btn && ctx.btn.isConnected) {
+            ctx.btn.innerHTML = SVG_MORE;
+            ctx.btn.setAttribute('title', t('tip_more'));
+          }
+        }, 1200);
+      }
+    } else if (act === 'qr') {
+      openQrModal(ctx.href);
+    } else if (act === 'rename') {
+      openRenameModal(ctx.name, ctx.isDir);
+    } else if (act === 'delete') {
+      deleteEntry(ctx.name);
+    }
+  });
+
+  document.addEventListener('click', function(e) {
+    if (moreMenu.classList.contains('open') && !moreMenu.contains(e.target)) closeMoreMenu();
+  });
+  window.addEventListener('scroll', closeMoreMenu, true);
+  window.addEventListener('resize', closeMoreMenu);
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      if (moreMenu.classList.contains('open')) closeMoreMenu();
+      if (renameModal.classList.contains('open')) closeRenameModal();
     }
   });
 

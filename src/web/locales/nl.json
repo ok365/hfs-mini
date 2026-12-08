@@ -125,5 +125,17 @@
     "nav_website":  "Website",
     "btn_copy_link":  "Link kopiëren",
     "btn_more":  "Meer",
-    "qr_edit_hint":  "Link bewerken \u0026 QR-code genereren"
+    "qr_edit_hint":  "Link bewerken \u0026 QR-code genereren",
+    "tip_copy_url":  "Toegangslink kopiëren",
+    "tip_open":  "Bestand / map openen",
+    "tip_download":  "Bestand downloaden",
+    "menu_copy_url":  "Link kopiëren",
+    "tip_more":  "Meer acties",
+    "tip_copy_name":  "Bestandsnaam kopiëren",
+    "menu_view_qr":  "QR-code bekijken",
+    "menu_rename":  "Hernoemen",
+    "rename_failed":  "Hernoemen mislukt",
+    "tip_view_qr":  "QR-code van link bekijken",
+    "tip_rename":  "Bestand of map hernoemen",
+    "enable_rename":  "Hernoemen toestaan"
 }

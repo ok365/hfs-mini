@@ -125,5 +125,17 @@
     "nav_website":  "Website",
     "btn_copy_link":  "Link kopieren",
     "btn_more":  "Mehr",
-    "qr_edit_hint":  "Link bearbeiten \u0026 QR-Code erzeugen"
+    "qr_edit_hint":  "Link bearbeiten \u0026 QR-Code erzeugen",
+    "tip_copy_url":  "Zugriffslink kopieren",
+    "tip_open":  "Datei / Ordner öffnen",
+    "tip_download":  "Datei herunterladen",
+    "menu_copy_url":  "Link kopieren",
+    "tip_more":  "Weitere Aktionen",
+    "tip_copy_name":  "Dateinamen kopieren",
+    "menu_view_qr":  "QR-Code anzeigen",
+    "menu_rename":  "Umbenennen",
+    "rename_failed":  "Umbenennen fehlgeschlagen",
+    "tip_view_qr":  "QR-Code für Zugriffslink anzeigen",
+    "tip_rename":  "Datei oder Ordner umbenennen",
+    "enable_rename":  "Umbenennen erlauben"
 }

@@ -125,5 +125,17 @@
     "nav_website":  "Website",
     "btn_copy_link":  "Copy Link",
     "btn_more":  "More",
-    "qr_edit_hint":  "Edit link \u0026 generate QR code"
+    "qr_edit_hint":  "Edit link \u0026 generate QR code",
+    "tip_copy_url":  "Copy access URL",
+    "tip_open":  "Open file / directory",
+    "tip_download":  "Download file",
+    "menu_copy_url":  "Copy URL",
+    "tip_more":  "More actions",
+    "tip_copy_name":  "Copy file name",
+    "menu_view_qr":  "View QR Code",
+    "menu_rename":  "Rename",
+    "rename_failed":  "Rename failed",
+    "tip_view_qr":  "View QR code for access URL",
+    "tip_rename":  "Rename file or directory",
+    "enable_rename":  "Allow File Rename"
 }

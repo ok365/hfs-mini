@@ -125,5 +125,17 @@
     "nav_website":  "Web Sitesi",
     "btn_copy_link":  "Bağlantıyı Kopyala",
     "btn_more":  "Diğer",
-    "qr_edit_hint":  "Bağlantıyı düzenle ve QR kod oluştur"
+    "qr_edit_hint":  "Bağlantıyı düzenle ve QR kod oluştur",
+    "tip_copy_url":  "Erişim bağlantısını kopyala",
+    "tip_open":  "Dosyayı / klasörü aç",
+    "tip_download":  "Dosyayı indir",
+    "menu_copy_url":  "Bağlantıyı kopyala",
+    "tip_more":  "Diğer işlemler",
+    "tip_copy_name":  "Dosya adını kopyala",
+    "menu_view_qr":  "QR Kodu göster",
+    "menu_rename":  "Yeniden adlandır",
+    "rename_failed":  "Yeniden adlandırma başarısız",
+    "tip_view_qr":  "Erişim bağlantısı QR kodunu göster",
+    "tip_rename":  "Dosya veya klasör adını değiştir",
+    "enable_rename":  "Yeniden adlandırmaya izin ver"
 }

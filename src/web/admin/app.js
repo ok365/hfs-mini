@@ -478,6 +478,7 @@
       document.getElementById('editNoDotfiles').checked = !!route.hide_dotfiles;
       document.getElementById('editEnableUpload').checked = !route.disable_upload;
       document.getElementById('editEnableDelete').checked = !route.disable_delete;
+      document.getElementById('editEnableRename').checked = !route.disable_rename;
       document.getElementById('editModal').style.display = 'flex';
     }
   });
@@ -645,7 +646,8 @@
         disable_index: !document.getElementById('editEnableIndex').checked,
         hide_dotfiles: document.getElementById('editNoDotfiles').checked,
         disable_upload: !document.getElementById('editEnableUpload').checked,
-        disable_delete: !document.getElementById('editEnableDelete').checked
+        disable_delete: !document.getElementById('editEnableDelete').checked,
+        disable_rename: !document.getElementById('editEnableRename').checked
       })
     }).then(function (res) {
       document.getElementById('editModal').style.display = 'none';

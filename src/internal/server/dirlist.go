@@ -65,6 +65,7 @@ type dirTemplateData struct {
 	LocalIPs       []string
 	AllowUpload    bool
 	AllowDelete    bool
+	AllowRename    bool
 	HasUpdate      bool
 	LatestVersion  string
 	ReleaseURL     string
@@ -120,7 +121,7 @@ func hasDotSegment(relPath string) bool {
 }
 
 // serveDirectoryOrFile 处理静态目录列表渲染与文件下载（原生支持 Range）
-func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool, upd UpdateInfo) {
+func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string, mountPrefix string, fullReqPath string, customMIMEs []config.MimeRule, disableIndex bool, allowDotfiles bool, allowUpload bool, allowDelete bool, allowRename bool, upd UpdateInfo) {
 	relPath := strings.TrimPrefix(fullReqPath, mountPrefix)
 	if !allowDotfiles && hasDotSegment(relPath) {
 		serveNotFound(w, r)
@@ -167,6 +168,10 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	}
 	if r.URL.Query().Get("HFSminiDelete") == "1" {
 		serveDeleteEntry(w, r, rootDir, relPath, allowDelete)
+		return
+	}
+	if r.URL.Query().Get("HFSminiRename") == "1" {
+		serveRenameEntry(w, r, rootDir, relPath, allowRename)
 		return
 	}
 
@@ -247,6 +252,7 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		LocalIPs:       pathutil.GetLocalIPs(),
 		AllowUpload:    allowUpload,
 		AllowDelete:    allowDelete,
+		AllowRename:    allowRename,
 		HasUpdate:      upd.HasUpdate,
 		LatestVersion:  upd.LatestVersion,
 		ReleaseURL:     upd.ReleaseURL,
@@ -607,6 +613,16 @@ func serveChunkUpload(w http.ResponseWriter, r *http.Request, dirTarget string, 
 	})
 }
 
+func isValidEntryName(raw string) bool {
+	if raw == "" || raw == "." || raw == ".." {
+		return false
+	}
+	if strings.ContainsAny(raw, `/\<>:"|?*`) || strings.ContainsRune(raw, 0) {
+		return false
+	}
+	return filepath.Base(raw) == raw
+}
+
 func serveDeleteEntry(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath string, allowDelete bool) {
 	if !allowDelete {
 		writeErr(w, http.StatusForbidden, "delete disabled")
@@ -617,13 +633,11 @@ func serveDeleteEntry(w http.ResponseWriter, r *http.Request, rootDir, baseRelPa
 		return
 	}
 	rawName := strings.TrimSpace(r.URL.Query().Get("name"))
-	baseName := filepath.Base(rawName)
-	if rawName == "" || baseName == "" || baseName == "." || baseName == ".." ||
-		strings.ContainsAny(rawName, `/\`) || strings.ContainsRune(baseName, 0) {
+	if !isValidEntryName(rawName) {
 		writeErr(w, http.StatusBadRequest, "invalid file name")
 		return
 	}
-	target, err := safeJoinAndCheck(rootDir, path.Join(baseRelPath, baseName))
+	target, err := safeJoinAndCheck(rootDir, path.Join(baseRelPath, rawName))
 	if err != nil {
 		writeErr(w, http.StatusNotFound, "not found")
 		return
@@ -637,4 +651,52 @@ func serveDeleteEntry(w http.ResponseWriter, r *http.Request, rootDir, baseRelPa
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"ok": true})
+}
+
+func serveRenameEntry(w http.ResponseWriter, r *http.Request, rootDir, baseRelPath string, allowRename bool) {
+	if !allowRename {
+		writeErr(w, http.StatusForbidden, "rename disabled")
+		return
+	}
+	if r.Method != http.MethodPost {
+		writeErr(w, http.StatusMethodNotAllowed, "method not allowed")
+		return
+	}
+	var body struct {
+		OldName string `json:"old_name"`
+		NewName string `json:"new_name"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		writeErr(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	oldName := strings.TrimSpace(body.OldName)
+	newName := strings.TrimSpace(body.NewName)
+	if !isValidEntryName(oldName) || !isValidEntryName(newName) {
+		writeErr(w, http.StatusBadRequest, "invalid file name")
+		return
+	}
+	oldTarget, err := safeJoinAndCheck(rootDir, path.Join(baseRelPath, oldName))
+	if err != nil {
+		writeErr(w, http.StatusNotFound, "not found")
+		return
+	}
+	if rootAbs, err := filepath.Abs(rootDir); err == nil && filepath.Clean(oldTarget) == filepath.Clean(rootAbs) {
+		writeErr(w, http.StatusForbidden, "cannot rename root directory")
+		return
+	}
+	if oldName == newName {
+		writeJSON(w, http.StatusOK, map[string]any{"ok": true, "name": newName})
+		return
+	}
+	newTarget := filepath.Join(filepath.Dir(oldTarget), newName)
+	if _, statErr := os.Lstat(newTarget); statErr == nil && !strings.EqualFold(oldName, newName) {
+		writeErr(w, http.StatusConflict, "target already exists")
+		return
+	}
+	if err := os.Rename(oldTarget, newTarget); err != nil {
+		writeErr(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "name": newName})
 }

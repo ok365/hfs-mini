@@ -12,7 +12,7 @@
     "path_placeholder":  "Coller le chemin du dossier ou fichier",
     "paste_auto_start":  "Démarrer le partage au collage",
     "auto_open_page":  "Ouvrir le lien après partage",
-    "enable_index":  "Activer la page d'index",
+    "enable_index":  "Activer la page d\u0027index",
     "no_dotfiles":  "Masquer les fichiers cachés (.git / .env)",
     "enable_upload":  "Autoriser l\u0027envoi de fichiers",
     "nav_server_brand":  "HFS Mini Server",
@@ -125,5 +125,17 @@
     "nav_website":  "Site web",
     "btn_copy_link":  "Copier le lien",
     "btn_more":  "Plus",
-    "qr_edit_hint":  "Modifier le lien et générer le QR Code"
+    "qr_edit_hint":  "Modifier le lien et générer le QR Code",
+    "tip_copy_url":  "Copier le lien d\u0027accès",
+    "tip_open":  "Ouvrir le fichier / dossier",
+    "tip_download":  "Télécharger le fichier",
+    "menu_copy_url":  "Copier le lien",
+    "tip_more":  "Plus d\u0027actions",
+    "tip_copy_name":  "Copier le nom",
+    "menu_view_qr":  "Voir le QR code",
+    "menu_rename":  "Renommer",
+    "rename_failed":  "Échec du renommage",
+    "tip_view_qr":  "Voir le QR code du lien",
+    "tip_rename":  "Renommer le fichier ou dossier",
+    "enable_rename":  "Autoriser le renommage"
 }
