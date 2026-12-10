@@ -266,6 +266,9 @@
       langs = d.languages || [];
       if (!currentLang) currentLang = matchLang(navigator.language);
       if (!locales[currentLang]) currentLang = 'en';
+      if (localStorage.getItem('hfs_admin_lang')) {
+        document.cookie = 'hfs_admin_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
+      }
 
       var langSel = document.getElementById('langSelect');
       langSel.innerHTML = '';
@@ -659,6 +662,7 @@
   document.getElementById('langSelect').addEventListener('change', function (e) {
     currentLang = e.target.value;
     localStorage.setItem('hfs_admin_lang', currentLang);
+    document.cookie = 'hfs_admin_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
     applyI18n();
     api('language', {
       method: 'PUT',

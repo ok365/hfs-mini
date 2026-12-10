@@ -203,49 +203,49 @@
 <div class="container">
   <div class="toolbar">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="{{.MountPrefix}}" data-i18n="root_dir">Root</a><span class="sep">/</span>
+      <a href="{{.MountPrefix}}" data-i18n="root_dir">{{index .T "root_dir"}}</a><span class="sep">/</span>
       {{range $i, $c := .Breadcrumbs}}
         {{if $i}}<span class="sep">/</span>{{end}}
         <a href="{{$c.Href}}">{{$c.Name}}</a>
       {{end}}
     </nav>
     <div class="controls">
-      <input id="searchInput" type="search" placeholder="Search...">
+      <input id="searchInput" type="search" placeholder="{{index .T "search_placeholder"}}">
       <button id="zipBtn" type="button" class="active" style="display:none;"></button>
       {{if .AllowDelete}}<button id="batchDelBtn" type="button" class="danger-btn" style="display:none;"></button>{{end}}
-      <button id="topMoreBtn" type="button" data-i18n="btn_more" data-i18n-title="tip_more" title="More actions">More</button>
+      <button id="topMoreBtn" type="button" data-i18n="btn_more" data-i18n-title="tip_more" title="{{index .T "tip_more"}}">{{index .T "btn_more"}}</button>
       {{if .AllowUpload}}<input id="uploadInput" type="file" multiple style="display:none;">{{end}}
       <select id="langSelect" title="Language"></select>
       <button id="themeBtn" type="button">🌙</button>
-      <a class="brand-link" href="{{.Homepage}}" target="_blank" rel="noopener" data-i18n="nav_server_brand" data-i18n-title="nav_server_site_title" title="HFS Mini Server Official Website">HFS Mini Server</a>
-      <a class="brand-link" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n-title="nav_github_title" title="HFS Mini Server Open Source Code" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+      <a class="brand-link" href="{{.Homepage}}" target="_blank" rel="noopener" data-i18n="nav_server_brand" data-i18n-title="nav_server_site_title" title="{{index .T "nav_server_site_title"}}">{{index .T "nav_server_brand"}}</a>
+      <a class="brand-link" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n-title="nav_github_title" title="{{index .T "nav_github_title"}}" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
     </div>
   </div>
 
   <div id="qrModal" class="qr-modal" role="dialog" aria-modal="true">
     <div class="qr-modal-box">
-      <h3 data-i18n="show_qr">QR Code</h3>
+      <h3 data-i18n="show_qr">{{index .T "show_qr"}}</h3>
       <div class="qr-preview">
         <img id="qrImg" alt="QR">
         <label>
-          <span data-i18n="qr_edit_hint">Edit link &amp; generate QR code</span>
-          <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
+          <span data-i18n="qr_edit_hint">{{index .T "qr_edit_hint"}}</span>
+          <textarea id="qrTextInput" rows="2" placeholder="{{index .T "qr_input_placeholder"}}"></textarea>
         </label>
       </div>
       <div class="qr-modal-actions">
-        <button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button>
-        <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">Close</button>
+        <button id="qrCopyBtn" type="button" data-i18n="btn_copy">{{index .T "btn_copy"}}</button>
+        <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">{{index .T "btn_cancel"}}</button>
       </div>
     </div>
   </div>
 
   <div id="renameModal" class="qr-modal" role="dialog" aria-modal="true">
     <div class="qr-modal-box">
-      <h3 data-i18n="menu_rename">Rename</h3>
+      <h3 data-i18n="menu_rename">{{index .T "menu_rename"}}</h3>
       <input id="renameInput" type="text" class="rename-input">
       <div class="qr-modal-actions">
-        <button id="renameCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
-        <button id="renameSaveBtn" type="button" class="active" data-i18n="btn_save">Save</button>
+        <button id="renameCancelBtn" type="button" data-i18n="btn_cancel">{{index .T "btn_cancel"}}</button>
+        <button id="renameSaveBtn" type="button" class="active" data-i18n="btn_save">{{index .T "btn_save"}}</button>
       </div>
     </div>
   </div>
@@ -257,10 +257,10 @@
       <thead>
         <tr>
           <th style="width:34px;cursor:default;"><input id="selectAll" type="checkbox"></th>
-          <th data-sort="name"><span data-i18n="col_name">Name</span> <span class="sort-ind"></span></th>
-          <th data-sort="size"><span data-i18n="col_size">Size</span> <span class="sort-ind"></span></th>
-          <th data-sort="mtime"><span data-i18n="col_mtime">Modified</span> <span class="sort-ind"></span></th>
-          <th class="act" data-i18n="col_actions">Actions</th>
+          <th data-sort="name"><span data-i18n="col_name">{{index .T "col_name"}}</span> <span class="sort-ind"></span></th>
+          <th data-sort="size"><span data-i18n="col_size">{{index .T "col_size"}}</span> <span class="sort-ind"></span></th>
+          <th data-sort="mtime"><span data-i18n="col_mtime">{{index .T "col_mtime"}}</span> <span class="sort-ind"></span></th>
+          <th class="act" data-i18n="col_actions">{{index .T "col_actions"}}</th>
         </tr>
       </thead>
       <tbody id="fileTbody">
@@ -273,39 +273,39 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="tip_open" title="Open file / directory" aria-label="Open file / directory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="tip_download" title="Download file" aria-label="Download file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="tip_copy_name" title="Copy name" aria-label="Copy name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn more-btn" data-name="{{.Name}}" data-href="{{.Href}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-i18n-title="tip_more" title="More actions" aria-label="More actions"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></span></td>
+          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="tip_open" title="{{index $.T "tip_open"}}" aria-label="{{index $.T "tip_open"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="tip_download" title="{{index $.T "tip_download"}}" aria-label="{{index $.T "tip_download"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="tip_copy_name" title="{{index $.T "tip_copy_name"}}" aria-label="{{index $.T "tip_copy_name"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn more-btn" data-name="{{.Name}}" data-href="{{.Href}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-i18n-title="tip_more" title="{{index $.T "tip_more"}}" aria-label="{{index $.T "tip_more"}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></span></td>
         </tr>
         {{end}}
       </tbody>
     </table>
-    <div id="emptyBox" class="empty" style="display:none;" data-i18n="empty_dir">Empty directory</div>
+    <div id="emptyBox" class="empty" style="display:none;" data-i18n="empty_dir">{{index .T "empty_dir"}}</div>
   </div>
 
   <div class="footer">
     <span id="totalText"></span>
     <div id="pager" class="pager" style="display:none;">
-      <button id="prevBtn" type="button" data-i18n="prev_page">Prev</button>
+      <button id="prevBtn" type="button" data-i18n="prev_page">{{index .T "prev_page"}}</button>
       <span id="pageInfo"></span>
-      <button id="nextBtn" type="button" data-i18n="next_page">Next</button>
+      <button id="nextBtn" type="button" data-i18n="next_page">{{index .T "next_page"}}</button>
     </div>
   </div>
 
   <footer class="app-footer">
     <div class="footer-title">
       <a id="footerBrand" href="{{.Homepage}}" target="_blank" rel="noopener" data-ver="{{.Version}}">HFS Mini v{{.Version}}</a>
-      {{if .HasUpdate}}<a id="footerUpdateLink" class="update-badge" href="{{.ReleaseURL}}" target="_blank" rel="noopener" data-ver="{{.LatestVersion}}"><span data-i18n="new_version_available">New Version</span> v{{.LatestVersion}}</a>{{end}}
+      {{if .HasUpdate}}<a id="footerUpdateLink" class="update-badge" href="{{.ReleaseURL}}" target="_blank" rel="noopener" data-ver="{{.LatestVersion}}"><span data-i18n="new_version_available">{{index .T "new_version_available"}}</span> v{{.LatestVersion}}</a>{{end}}
     </div>
     <div class="footer-tags">
-      <span class="tag" data-i18n="tag_open_source">Open Source &amp; Free</span>
-      <span class="tag" data-i18n="tag_lightweight">Ultra Lightweight</span>
-      <span class="tag" data-i18n="tag_file_share">File Sharing</span>
-      <span class="tag" data-i18n="tag_lan_transfer">LAN Transfer</span>
-      <span class="tag" data-i18n="tag_cross_platform">Windows / Mac / Linux</span>
+      <span class="tag" data-i18n="tag_open_source">{{index .T "tag_open_source"}}</span>
+      <span class="tag" data-i18n="tag_lightweight">{{index .T "tag_lightweight"}}</span>
+      <span class="tag" data-i18n="tag_file_share">{{index .T "tag_file_share"}}</span>
+      <span class="tag" data-i18n="tag_lan_transfer">{{index .T "tag_lan_transfer"}}</span>
+      <span class="tag" data-i18n="tag_cross_platform">{{index .T "tag_cross_platform"}}</span>
     </div>
     <div class="footer-url">
       <a href="{{.Homepage}}" target="_blank" rel="noopener">{{.Homepage}}</a>
       <span> · </span>
-      <a href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">Source Code</a>
+      <a href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">{{index .T "footer_source_code"}}</a>
     </div>
   </footer>
 </div>
@@ -317,9 +317,9 @@
       <span id="lbSub" class="lb-sub"></span>
     </div>
     <div class="lb-top-acts">
-      <a id="lbOpen" class="lb-btn" href="#" target="_blank" rel="noopener" data-i18n="btn_open">Open</a>
-      <a id="lbDownload" class="lb-btn" href="#" download data-i18n="btn_download">Download</a>
-      <button id="lbCopy" class="lb-btn" type="button" data-i18n="btn_copy">Copy</button>
+      <a id="lbOpen" class="lb-btn" href="#" target="_blank" rel="noopener" data-i18n="btn_open">{{index .T "btn_open"}}</a>
+      <a id="lbDownload" class="lb-btn" href="#" download data-i18n="btn_download">{{index .T "btn_download"}}</a>
+      <button id="lbCopy" class="lb-btn" type="button" data-i18n="btn_copy">{{index .T "btn_copy"}}</button>
       <button id="lbClose" class="lb-btn" type="button" title="Esc">✕</button>
     </div>
   </div>
@@ -340,7 +340,7 @@
 
 {{if .AllowUpload}}
 <div id="dropOverlay" class="drop-overlay">
-  <div class="drop-box" data-i18n="upload_drop_hint">Drop files here to upload</div>
+  <div class="drop-box" data-i18n="upload_drop_hint">{{index .T "upload_drop_hint"}}</div>
 </div>
 <div id="uploadPanel" class="upload-panel" role="region" aria-label="Uploads">
   <div class="upload-head">
@@ -379,7 +379,10 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     return 'en';
   }
 
-  var currentLang = localStorage.getItem('hfs_dir_lang') || matchLang(navigator.language);
+  var currentLang = localStorage.getItem('hfs_dir_lang') || '{{.DefaultLang}}' || matchLang(navigator.language);
+  if (localStorage.getItem('hfs_dir_lang')) {
+    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
+  }
   if (!locales[currentLang]) currentLang = 'en';
 
   function t(key) {
@@ -437,6 +440,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   langSel.addEventListener('change', function() {
     currentLang = langSel.value;
     localStorage.setItem('hfs_dir_lang', currentLang);
+    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
     applyI18n();
   });
 

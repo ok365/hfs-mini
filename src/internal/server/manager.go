@@ -1,12 +1,14 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"crypto/rand"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html/template"
 	"io/fs"
 	"net"
 	"net/http"
@@ -24,6 +26,8 @@ import (
 	"hfs-mini/internal/version"
 	"hfs-mini/web"
 )
+
+var adminTemplate = template.Must(template.ParseFS(web.FS, "admin/index.html"))
 
 // Manager 管理主聚合 HTTP 服务与所有独立端口 HTTP 服务
 type Manager struct {
@@ -465,6 +469,28 @@ func (m *Manager) handleAdmin(w http.ResponseWriter, r *http.Request, adminPath 
 	if strings.HasPrefix(sub, "api/") {
 		m.handleAPI(w, r, strings.TrimPrefix(sub, "api/"))
 		return
+	}
+	if sub == "" || sub == "index.html" {
+		lang := ""
+		if c, err := r.Cookie("hfs_admin_lang"); err == nil && strings.TrimSpace(c.Value) != "" {
+			lang = i18n.Match(c.Value)
+		} else if cfgLang := m.store.Snapshot().Settings.Language; cfgLang != "" {
+			lang = i18n.Match(cfgLang)
+		} else {
+			lang = i18n.MatchAcceptLanguage(r.Header.Get("Accept-Language"))
+		}
+		var buf bytes.Buffer
+		if err := adminTemplate.Execute(&buf, struct {
+			Lang string
+			T    map[string]string
+		}{
+			Lang: lang,
+			T:    i18n.Bundle(lang),
+		}); err == nil {
+			w.Header().Set("Content-Type", "text/html; charset=utf-8")
+			_, _ = buf.WriteTo(w)
+			return
+		}
 	}
 	http.StripPrefix(adminPath, m.adminFS).ServeHTTP(w, r)
 }

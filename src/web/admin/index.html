@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{.Lang}}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,44 +12,44 @@
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <h1 data-i18n="app_title">HFS Mini</h1>
+      <h1 data-i18n="app_title">{{index .T "app_title"}}</h1>
       <span id="appVersionBadge" class="ver-badge">v1.6.1</span>
       <a class="brand-link" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
-      <a class="brand-link" href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener" data-i18n="nav_website">Website</a>
+      <a class="brand-link" href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener" data-i18n="nav_website">{{index .T "nav_website"}}</a>
     </div>
     <div class="top-actions">
-      <button id="openQrModalBtn" type="button" data-i18n="show_qr">QR Code</button>
-      <button id="revealAppBtn" type="button" data-i18n="btn_open_app_dir">Open Program Folder</button>
+      <button id="openQrModalBtn" type="button" data-i18n="show_qr">{{index .T "show_qr"}}</button>
+      <button id="revealAppBtn" type="button" data-i18n="btn_open_app_dir">{{index .T "btn_open_app_dir"}}</button>
       <select id="langSelect"></select>
       <button id="themeBtn" type="button">🌙</button>
-      <button id="quitAppBtn" type="button" class="danger" data-i18n="btn_quit_app">Quit App</button>
+      <button id="quitAppBtn" type="button" class="danger" data-i18n="btn_quit_app">{{index .T "btn_quit_app"}}</button>
     </div>
   </header>
 
   <section class="card add-card">
-    <h2 data-i18n="add_path_title">Quick Add Directory or File</h2>
+    <h2 data-i18n="add_path_title">{{index .T "add_path_title"}}</h2>
     <div class="add-row">
       <input id="pathInput" type="text" placeholder="Paste folder or file path...">
-      <button id="pickFolderBtn" type="button" data-i18n="btn_pick_folder">Browse...</button>
+      <button id="pickFolderBtn" type="button" data-i18n="btn_pick_folder">{{index .T "btn_pick_folder"}}</button>
       <select id="modeSelect">
-        <option value="shared" data-i18n="mode_shared">Shared Port</option>
-        <option value="dedicated" data-i18n="mode_dedicated">Dedicated Port</option>
+        <option value="shared" data-i18n="mode_shared">{{index .T "mode_shared"}}</option>
+        <option value="dedicated" data-i18n="mode_dedicated">{{index .T "mode_dedicated"}}</option>
       </select>
       <input id="dedicatedPortInput" type="number" min="1" max="65535" placeholder="Port" style="width:96px;display:none;">
-      <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">Add to Shared Folders</button>
+      <button id="addBtn" class="primary" type="button" data-i18n="btn_add_start">{{index .T "btn_add_start"}}</button>
     </div>
     <div class="quick-toggles">
-      <label><input id="chkEnableUpload" type="checkbox" checked> <span data-i18n="enable_upload">Allow File Upload</span></label>
-      <label><input id="chkEnableDelete" type="checkbox" checked> <span data-i18n="enable_delete">Allow File Delete</span></label>
-      <label><input id="chkEnableIndex" type="checkbox" checked> <span data-i18n="enable_index">Enable Index File</span></label>
-      <label class="hover-only"><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">Auto start after paste</span></label>
-      <label class="hover-only"><input id="chkAutoOpen" type="checkbox"> <span data-i18n="auto_open_page">Auto open page</span></label>
+      <label><input id="chkEnableUpload" type="checkbox" checked> <span data-i18n="enable_upload">{{index .T "enable_upload"}}</span></label>
+      <label><input id="chkEnableDelete" type="checkbox" checked> <span data-i18n="enable_delete">{{index .T "enable_delete"}}</span></label>
+      <label><input id="chkEnableIndex" type="checkbox" checked> <span data-i18n="enable_index">{{index .T "enable_index"}}</span></label>
+      <label class="hover-only"><input id="chkPasteStart" type="checkbox"> <span data-i18n="paste_auto_start">{{index .T "paste_auto_start"}}</span></label>
+      <label class="hover-only"><input id="chkAutoOpen" type="checkbox"> <span data-i18n="auto_open_page">{{index .T "auto_open_page"}}</span></label>
     </div>
   </section>
 
   <section class="card">
     <div class="section-head">
-      <h2 data-i18n="routes_title">Shared Folders</h2>
+      <h2 data-i18n="routes_title">{{index .T "routes_title"}}</h2>
       <div class="top-actions">
         <select id="protoPreviewSelect" style="display:none;">
           <option value="http">HTTP</option>
@@ -61,11 +61,11 @@
       <table>
         <thead>
           <tr>
-            <th data-sort="prefix" data-i18n="col_prefix">Folder / Access URL</th>
-            <th data-i18n="col_path">Local Path</th>
-            <th><span data-i18n="col_port">Port</span> / <span data-i18n="col_mode">Mode</span></th>
-            <th data-i18n="col_status">Status</th>
-            <th data-i18n="col_actions">Actions</th>
+            <th data-sort="prefix" data-i18n="col_prefix">{{index .T "col_prefix"}}</th>
+            <th data-i18n="col_path">{{index .T "col_path"}}</th>
+            <th><span data-i18n="col_port">{{index .T "col_port"}}</span> / <span data-i18n="col_mode">{{index .T "col_mode"}}</span></th>
+            <th data-i18n="col_status">{{index .T "col_status"}}</th>
+            <th data-i18n="col_actions">{{index .T "col_actions"}}</th>
           </tr>
         </thead>
         <tbody id="routesTbody"></tbody>
@@ -75,80 +75,80 @@
   </section>
 
   <section class="card">
-    <h2 data-i18n="settings_title">Server Settings</h2>
+    <h2 data-i18n="settings_title">{{index .T "settings_title"}}</h2>
     <div class="settings-grid">
       <label>
-        <span data-i18n="start_port">Default Start Port</span>
+        <span data-i18n="start_port">{{index .T "start_port"}}</span>
         <input id="setStartPort" type="number" min="1" max="65535">
       </label>
       <label>
-        <span data-i18n="admin_path">Admin Hidden Path</span>
+        <span data-i18n="admin_path">{{index .T "admin_path"}}</span>
         <input id="setAdminPath" type="text">
       </label>
       <label>
-        <span data-i18n="file_ip_mode">File Server IP Access</span>
+        <span data-i18n="file_ip_mode">{{index .T "file_ip_mode"}}</span>
         <select id="setFileIPMode">
-          <option value="local" data-i18n="ip_local_only">Localhost only</option>
-          <option value="all" data-i18n="ip_unlimited">Unlimited</option>
+          <option value="local" data-i18n="ip_local_only">{{index .T "ip_local_only"}}</option>
+          <option value="all" data-i18n="ip_unlimited">{{index .T "ip_unlimited"}}</option>
         </select>
       </label>
       <label>
-        <span data-i18n="cache_mode">HTTP Cache Mode</span>
+        <span data-i18n="cache_mode">{{index .T "cache_mode"}}</span>
         <select id="setCacheMode">
-          <option value="none" data-i18n="cache_none">No Cache (no-store)</option>
-          <option value="negotiate" data-i18n="cache_negotiate">Negotiate (ETag / 304)</option>
-          <option value="strong" data-i18n="cache_strong">Strong Cache (max-age=86400)</option>
+          <option value="none" data-i18n="cache_none">{{index .T "cache_none"}}</option>
+          <option value="negotiate" data-i18n="cache_negotiate">{{index .T "cache_negotiate"}}</option>
+          <option value="strong" data-i18n="cache_strong">{{index .T "cache_strong"}}</option>
         </select>
       </label>
       <label>
-        <span data-i18n="rate_limit_kb">Bandwidth Limit (KB/s, 0 = Unlimited)</span>
+        <span data-i18n="rate_limit_kb">{{index .T "rate_limit_kb"}}</span>
         <input id="setRateLimitKB" type="number" min="0" placeholder="0">
       </label>
       <label>
-        <span data-i18n="https_mode">HTTPS Mode</span>
+        <span data-i18n="https_mode">{{index .T "https_mode"}}</span>
         <select id="setHTTPSMode">
-          <option value="off" data-i18n="https_off">Off (HTTP only)</option>
-          <option value="self" data-i18n="https_self">Self-Signed (127 / LAN IP)</option>
-          <option value="custom" data-i18n="https_custom">Custom Certificate</option>
-          <option value="acme" data-i18n="https_acme">Let's Encrypt (ACME)</option>
+          <option value="off" data-i18n="https_off">{{index .T "https_off"}}</option>
+          <option value="self" data-i18n="https_self">{{index .T "https_self"}}</option>
+          <option value="custom" data-i18n="https_custom">{{index .T "https_custom"}}</option>
+          <option value="acme" data-i18n="https_acme">{{index .T "https_acme"}}</option>
         </select>
       </label>
       <label id="httpsPortWrap" style="display:none;">
-        <span data-i18n="https_port">HTTPS Port</span>
+        <span data-i18n="https_port">{{index .T "https_port"}}</span>
         <input id="setHTTPSPort" type="number" min="1" max="65535" placeholder="3443">
       </label>
       <label id="tlsCertWrap" style="display:none;">
-        <span data-i18n="tls_cert_file">Cert File (.crt / .pem)</span>
+        <span data-i18n="tls_cert_file">{{index .T "tls_cert_file"}}</span>
         <input id="setTLSCertFile" type="text" placeholder="C:\certs\cert.pem">
       </label>
       <label id="tlsKeyWrap" style="display:none;">
-        <span data-i18n="tls_key_file">Key File (.key)</span>
+        <span data-i18n="tls_key_file">{{index .T "tls_key_file"}}</span>
         <input id="setTLSKeyFile" type="text" placeholder="C:\certs\key.pem">
       </label>
       <label id="acmeDomainWrap" style="display:none;">
-        <span data-i18n="acme_domain">Domain (Optional for Self-Signed)</span>
+        <span data-i18n="acme_domain">{{index .T "acme_domain"}}</span>
         <input id="setACMEDomain" type="text" placeholder="files.example.com">
       </label>
       <label id="acmeEmailWrap" style="display:none;">
-        <span data-i18n="acme_email">ACME Email (Optional)</span>
+        <span data-i18n="acme_email">{{index .T "acme_email"}}</span>
         <input id="setACMEEmail" type="text" placeholder="admin@example.com">
       </label>
       <div class="checks">
-        <label><input id="setAutoStart" type="checkbox"> <span data-i18n="autostart">Launch at Startup</span></label>
-        <label><input id="setSilentStart" type="checkbox"> <span data-i18n="silent_start">Silent Startup</span></label>
-        <label><input id="setEnableCORS" type="checkbox"> <span data-i18n="enable_cors">Enable CORS</span></label>
-        <label><input id="setEnableSAB" type="checkbox"> <span data-i18n="enable_sab">Enable SharedArrayBuffer (COOP/COEP)</span></label>
-        <label><input id="setEnableAccessLog" type="checkbox"> <span data-i18n="enable_access_log">Enable Access Log</span></label>
-        <label><input id="setEnableUpdateCheck" type="checkbox"> <span data-i18n="enable_update_check">Check for Updates</span></label>
-        <label><input id="setAdminRemote" type="checkbox"> <span data-i18n="admin_allow_remote">Allow non-localhost access</span></label>
+        <label><input id="setAutoStart" type="checkbox"> <span data-i18n="autostart">{{index .T "autostart"}}</span></label>
+        <label><input id="setSilentStart" type="checkbox"> <span data-i18n="silent_start">{{index .T "silent_start"}}</span></label>
+        <label><input id="setEnableCORS" type="checkbox"> <span data-i18n="enable_cors">{{index .T "enable_cors"}}</span></label>
+        <label><input id="setEnableSAB" type="checkbox"> <span data-i18n="enable_sab">{{index .T "enable_sab"}}</span></label>
+        <label><input id="setEnableAccessLog" type="checkbox"> <span data-i18n="enable_access_log">{{index .T "enable_access_log"}}</span></label>
+        <label><input id="setEnableUpdateCheck" type="checkbox"> <span data-i18n="enable_update_check">{{index .T "enable_update_check"}}</span></label>
+        <label><input id="setAdminRemote" type="checkbox"> <span data-i18n="admin_allow_remote">{{index .T "admin_allow_remote"}}</span></label>
       </div>
     </div>
     <div id="cacheWarn" class="warn" style="display:none;" data-i18n="cache_warn"></div>
     <div id="remoteWarn" class="warn" style="display:none;" data-i18n="admin_remote_warn"></div>
     <div class="settings-actions">
-      <a id="downloadSelfCertBtn" href="api/self-cert" class="btn-link" style="display:none;" data-i18n="btn_download_cert">Download .crt</a>
-      <button id="openHeadersModalBtn" type="button" data-i18n="btn_headers_cfg">MIME / Header Rules</button>
-      <button id="saveSettingsBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+      <a id="downloadSelfCertBtn" href="api/self-cert" class="btn-link" style="display:none;" data-i18n="btn_download_cert">{{index .T "btn_download_cert"}}</a>
+      <button id="openHeadersModalBtn" type="button" data-i18n="btn_headers_cfg">{{index .T "btn_headers_cfg"}}</button>
+      <button id="saveSettingsBtn" class="primary" type="button" data-i18n="btn_save">{{index .T "btn_save"}}</button>
     </div>
   </section>
 
@@ -158,86 +158,86 @@
       <a id="footerUpdateLink" class="update-badge" href="#" target="_blank" rel="noopener" style="display:none;"></a>
     </div>
     <div class="footer-tags">
-      <span class="tag" data-i18n="tag_open_source">Open Source &amp; Free</span>
-      <span class="tag" data-i18n="tag_lightweight">Ultra Lightweight</span>
-      <span class="tag" data-i18n="tag_file_share">File Sharing</span>
-      <span class="tag" data-i18n="tag_lan_transfer">LAN Transfer</span>
-      <span class="tag" data-i18n="tag_cross_platform">Windows / Mac / Linux</span>
+      <span class="tag" data-i18n="tag_open_source">{{index .T "tag_open_source"}}</span>
+      <span class="tag" data-i18n="tag_lightweight">{{index .T "tag_lightweight"}}</span>
+      <span class="tag" data-i18n="tag_file_share">{{index .T "tag_file_share"}}</span>
+      <span class="tag" data-i18n="tag_lan_transfer">{{index .T "tag_lan_transfer"}}</span>
+      <span class="tag" data-i18n="tag_cross_platform">{{index .T "tag_cross_platform"}}</span>
     </div>
     <div class="footer-url">
       <a id="footerHomepage" href="https://it365.janqi.com/hfs-mini/" target="_blank" rel="noopener">https://it365.janqi.com/hfs-mini/</a>
       <span> · </span>
-      <a id="footerSourceCode" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">Source Code</a>
+      <a id="footerSourceCode" href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener" data-i18n="footer_source_code">{{index .T "footer_source_code"}}</a>
     </div>
   </footer>
 </div>
 
 <div id="editModal" class="modal" style="display:none;">
   <div class="modal-box">
-    <h3 data-i18n="btn_edit">Edit</h3>
+    <h3 data-i18n="btn_edit">{{index .T "btn_edit"}}</h3>
     <div class="modal-fields">
-      <label><span data-i18n="col_path">Local Path</span><input id="editPath" type="text"></label>
-      <label><span data-i18n="col_prefix">Prefix</span><input id="editPrefix" type="text"></label>
-      <label><span data-i18n="col_mode">Mode</span>
+      <label><span data-i18n="col_path">{{index .T "col_path"}}</span><input id="editPath" type="text"></label>
+      <label><span data-i18n="col_prefix">{{index .T "col_prefix"}}</span><input id="editPrefix" type="text"></label>
+      <label><span data-i18n="col_mode">{{index .T "col_mode"}}</span>
         <select id="editMode">
-          <option value="shared" data-i18n="mode_shared">Shared Port</option>
-          <option value="dedicated" data-i18n="mode_dedicated">Dedicated Port</option>
+          <option value="shared" data-i18n="mode_shared">{{index .T "mode_shared"}}</option>
+          <option value="dedicated" data-i18n="mode_dedicated">{{index .T "mode_dedicated"}}</option>
         </select>
       </label>
-      <label><span data-i18n="col_port">Port</span><input id="editPort" type="number" min="1" max="65535"></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableIndex" type="checkbox" style="width:auto;"> <span data-i18n="enable_index">Enable Index File</span></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editNoDotfiles" type="checkbox" style="width:auto;"> <span data-i18n="no_dotfiles">Hide Dotfiles (.git / .env)</span></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableUpload" type="checkbox" style="width:auto;"> <span data-i18n="enable_upload">Allow File Upload</span></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableDelete" type="checkbox" style="width:auto;"> <span data-i18n="enable_delete">Allow File Delete</span></label>
-      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableRename" type="checkbox" style="width:auto;"> <span data-i18n="enable_rename">Allow File Rename</span></label>
+      <label><span data-i18n="col_port">{{index .T "col_port"}}</span><input id="editPort" type="number" min="1" max="65535"></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableIndex" type="checkbox" style="width:auto;"> <span data-i18n="enable_index">{{index .T "enable_index"}}</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editNoDotfiles" type="checkbox" style="width:auto;"> <span data-i18n="no_dotfiles">{{index .T "no_dotfiles"}}</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableUpload" type="checkbox" style="width:auto;"> <span data-i18n="enable_upload">{{index .T "enable_upload"}}</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableDelete" type="checkbox" style="width:auto;"> <span data-i18n="enable_delete">{{index .T "enable_delete"}}</span></label>
+      <label style="flex-direction:row;align-items:center;gap:8px;cursor:pointer;"><input id="editEnableRename" type="checkbox" style="width:auto;"> <span data-i18n="enable_rename">{{index .T "enable_rename"}}</span></label>
     </div>
     <div class="modal-actions">
-      <button id="editCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
-      <button id="editSaveBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+      <button id="editCancelBtn" type="button" data-i18n="btn_cancel">{{index .T "btn_cancel"}}</button>
+      <button id="editSaveBtn" class="primary" type="button" data-i18n="btn_save">{{index .T "btn_save"}}</button>
     </div>
   </div>
 </div>
 
 <div id="qrModal" class="modal" style="display:none;">
   <div class="modal-box">
-    <h3 data-i18n="show_qr">QR Code</h3>
+    <h3 data-i18n="show_qr">{{index .T "show_qr"}}</h3>
     <div class="modal-fields">
-      <label id="qrIpField"><span data-i18n="select_ip">IP</span><select id="qrIpSelect"></select></label>
+      <label id="qrIpField"><span data-i18n="select_ip">{{index .T "select_ip"}}</span><select id="qrIpSelect"></select></label>
       <div class="qr-preview">
         <img id="qrModalImg" alt="QR">
         <label style="width:100%;display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);">
-          <span data-i18n="qr_edit_hint">Edit link &amp; generate QR code</span>
+          <span data-i18n="qr_edit_hint">{{index .T "qr_edit_hint"}}</span>
           <textarea id="qrTextInput" rows="2" placeholder="Enter text or URL..."></textarea>
         </label>
       </div>
     </div>
     <div class="modal-actions">
-      <button id="qrCopyBtn" type="button" data-i18n="btn_copy">Copy</button>
-      <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">Close</button>
+      <button id="qrCopyBtn" type="button" data-i18n="btn_copy">{{index .T "btn_copy"}}</button>
+      <button id="qrCloseBtn" type="button" data-i18n="btn_cancel">{{index .T "btn_cancel"}}</button>
     </div>
   </div>
 </div>
 
 <div id="headersModal" class="modal" style="display:none;">
   <div class="modal-box modal-wide">
-    <h3 data-i18n="btn_headers_cfg">MIME / Header Rules</h3>
+    <h3 data-i18n="btn_headers_cfg">{{index .T "btn_headers_cfg"}}</h3>
     <div class="rule-section">
       <div class="rule-head">
-        <strong data-i18n="custom_mimes_title">Custom MIME Types</strong>
-        <button id="addMimeRowBtn" type="button" data-i18n="btn_add_rule">+ Add</button>
+        <strong data-i18n="custom_mimes_title">{{index .T "custom_mimes_title"}}</strong>
+        <button id="addMimeRowBtn" type="button" data-i18n="btn_add_rule">{{index .T "btn_add_rule"}}</button>
       </div>
       <div id="mimeRows" class="rule-rows"></div>
     </div>
     <div class="rule-section">
       <div class="rule-head">
-        <strong data-i18n="custom_headers_title">Custom Response Headers (*, *.ext, /path/*)</strong>
-        <button id="addHeaderRowBtn" type="button" data-i18n="btn_add_rule">+ Add</button>
+        <strong data-i18n="custom_headers_title">{{index .T "custom_headers_title"}}</strong>
+        <button id="addHeaderRowBtn" type="button" data-i18n="btn_add_rule">{{index .T "btn_add_rule"}}</button>
       </div>
       <div id="headerRows" class="rule-rows"></div>
     </div>
     <div class="modal-actions">
-      <button id="headersCancelBtn" type="button" data-i18n="btn_cancel">Cancel</button>
-      <button id="headersSaveBtn" class="primary" type="button" data-i18n="btn_save">Save</button>
+      <button id="headersCancelBtn" type="button" data-i18n="btn_cancel">{{index .T "btn_cancel"}}</button>
+      <button id="headersSaveBtn" class="primary" type="button" data-i18n="btn_save">{{index .T "btn_save"}}</button>
     </div>
   </div>
 </div>

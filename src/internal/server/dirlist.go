@@ -58,6 +58,7 @@ type dirEntryView struct {
 type dirTemplateData struct {
 	Title          string
 	DefaultLang    string
+	T              map[string]string
 	Version        string
 	Homepage       string
 	MountPrefix    string
@@ -118,6 +119,13 @@ func hasDotSegment(relPath string) bool {
 		}
 	}
 	return false
+}
+
+func resolveRequestLang(r *http.Request, cookieName string) string {
+	if c, err := r.Cookie(cookieName); err == nil && strings.TrimSpace(c.Value) != "" {
+		return i18n.Match(c.Value)
+	}
+	return i18n.MatchAcceptLanguage(r.Header.Get("Accept-Language"))
 }
 
 func serveFileDirect(w http.ResponseWriter, r *http.Request, filePath string, info os.FileInfo) {
@@ -252,9 +260,11 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	localesBytes, _ := json.Marshal(i18n.AllBundles())
 	langsBytes, _ := json.Marshal(i18n.Supported)
 
+	lang := resolveRequestLang(r, "hfs_dir_lang")
 	data := dirTemplateData{
 		Title:          fullReqPath,
-		DefaultLang:    i18n.MatchAcceptLanguage(r.Header.Get("Accept-Language")),
+		DefaultLang:    lang,
+		T:              i18n.Bundle(lang),
 		Version:        version.Version,
 		Homepage:       version.Homepage,
 		MountPrefix:    mountPrefix,
