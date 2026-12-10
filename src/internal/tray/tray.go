@@ -45,6 +45,7 @@ type Controller struct {
 	extraOpenURL string
 	urlMu        sync.RWMutex
 	githubURL    string
+	hasUpdate    bool
 }
 
 // Run 启动系统托盘主循环（阻塞直到退出）
@@ -73,6 +74,7 @@ func Run(store *config.Store, mgr *server.Manager, openOnReady bool, extraOpenUR
 // ApplyUpdateInfo 更新托盘第 2 项的标题与跳转地址
 func (c *Controller) ApplyUpdateInfo(info server.UpdateInfo) {
 	c.urlMu.Lock()
+	c.hasUpdate = info.HasUpdate
 	if info.HasUpdate && info.ReleaseURL != "" {
 		c.githubURL = info.ReleaseURL
 	} else {
@@ -80,11 +82,23 @@ func (c *Controller) ApplyUpdateInfo(info server.UpdateInfo) {
 	}
 	c.urlMu.Unlock()
 
+	c.updateGithubMenuTitle(c.store.Snapshot().Settings.Language)
+}
+
+func (c *Controller) updateGithubMenuTitle(langCode string) {
 	if c.mGithub == nil {
 		return
 	}
-	if info.HasUpdate {
-		c.mGithub.SetTitle("HFS mini (New)")
+	c.urlMu.RLock()
+	hasUpd := c.hasUpdate
+	c.urlMu.RUnlock()
+	if hasUpd {
+		bundle := i18n.Bundle(langCode)
+		label := bundle["new_version_available"]
+		if label == "" {
+			label = "New Version"
+		}
+		c.mGithub.SetTitle(fmt.Sprintf("HFS mini (%s!)", label))
 	} else {
 		c.mGithub.SetTitle("HFS mini GitHub")
 	}
@@ -148,6 +162,7 @@ func (c *Controller) ApplyLanguage(langCode string) {
 		c.mLang.SetTitle("Language")
 	}
 	c.mQuit.SetTitle(t("tray_quit"))
+	c.updateGithubMenuTitle(code)
 	systray.SetTooltip(fmt.Sprintf("%s v%s, %s: %d", brand, version.Version, t("tray_port"), c.mgr.MainPort()))
 
 	for _, li := range c.langItems {

@@ -12,7 +12,7 @@ import (
 
 const (
 	githubLatestReleaseAPI = "https://api.github.com/repos/ok365/hfs-mini/releases/latest"
-	githubReleasesPage     = "https://github.com/ok365/hfs-mini/releases"
+	githubReleasesPage     = "https://github.com/ok365/hfs-mini/releases/"
 	updateCheckInterval    = 24 * time.Hour
 )
 
@@ -88,14 +88,10 @@ func (m *Manager) checkUpdateOnce() {
 		return
 	}
 
-	releaseURL := strings.TrimSpace(rel.HTMLURL)
-	if releaseURL == "" {
-		releaseURL = githubReleasesPage
-	}
 	m.setUpdateInfo(UpdateInfo{
 		HasUpdate:     true,
 		LatestVersion: latest,
-		ReleaseURL:    releaseURL,
+		ReleaseURL:    githubReleasesPage,
 	})
 }
 

@@ -70,7 +70,7 @@
     if (updEl) {
       var u = state && state.update_info;
       if (u && u.has_update && u.latest_version) {
-        updEl.href = u.release_url || 'https://github.com/ok365/hfs-mini/releases';
+        updEl.href = u.release_url || 'https://github.com/ok365/hfs-mini/releases/';
         updEl.textContent = t('new_version_available') + ' v' + u.latest_version;
         updEl.style.display = 'inline-block';
       } else {
