@@ -262,8 +262,12 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 	langsBytes, _ := json.Marshal(i18n.Supported)
 
 	lang := resolveRequestLang(r, "hfs_dir_lang")
+	dirTitle := filepath.Base(filepath.Clean(target))
+	if dirTitle == "" || dirTitle == "." || dirTitle == string(filepath.Separator) {
+		dirTitle = fullReqPath
+	}
 	data := dirTemplateData{
-		Title:          fullReqPath,
+		Title:          dirTitle,
 		DefaultLang:    lang,
 		T:              i18n.Bundle(lang),
 		Version:        version.Version,
