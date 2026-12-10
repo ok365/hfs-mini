@@ -8,6 +8,7 @@ import (
 	"html/template"
 	"io"
 	"io/fs"
+	"net"
 	"net/http"
 	"net/url"
 	"os"
@@ -331,25 +332,86 @@ func humanFileSize(bytes int64) string {
 
 // serveNotFound 输出简洁的 404 HTML 页面，底部展示开源仓库与官网链接
 func serveNotFound(w http.ResponseWriter, r *http.Request) {
-	lang := ""
+	serveNotFoundWithRoutes(w, r, nil, 0)
+}
+
+// serveNotFoundWithRoutes 输出 404 HTML 页面；当 routes 非空时在卡片内展示当前已启用的共享文件夹入口
+func serveNotFoundWithRoutes(w http.ResponseWriter, r *http.Request, routes []config.RouteItem, mainPort int) {
+	lang := "en"
 	if r != nil {
-		lang = i18n.MatchAcceptLanguage(r.Header.Get("Accept-Language"))
+		lang = resolveRequestLang(r, "hfs_dir_lang")
 	}
 	title := "404 - Page Not Found"
 	desc := "The requested file or directory could not be found."
+	routesTitle := "Shared Folders"
+	routesEmpty := "No shared folders enabled."
 	ghLabel := "GitHub Open Source"
 	siteLabel := "HFS mini Website"
 	switch lang {
 	case "zh-CN":
 		title = "404 - 页面未找到"
 		desc = "请求的文件或目录不存在。"
+		routesTitle = "当前共享的文件夹"
+		routesEmpty = "暂无已启用的共享文件夹。"
 		ghLabel = "GitHub 开源项目"
 		siteLabel = "HFS mini 网站"
 	case "zh-TW":
 		title = "404 - 找不到頁面"
 		desc = "請求的檔案或目錄不存在。"
+		routesTitle = "目前共用的資料夾"
+		routesEmpty = "暫無已啟用的共用資料夾。"
 		ghLabel = "GitHub 開源專案"
 		siteLabel = "HFS mini 網站"
+	}
+
+	routesHTML := ""
+	if routes != nil {
+		scheme := "http"
+		host := "127.0.0.1"
+		if r != nil {
+			if r.TLS != nil {
+				scheme = "https"
+			}
+			if h, _, err := net.SplitHostPort(r.Host); err == nil && h != "" {
+				host = h
+			} else if r.Host != "" {
+				host = r.Host
+			}
+		}
+		var items strings.Builder
+		for _, rt := range routes {
+			if !rt.Enabled {
+				continue
+			}
+			var href, label string
+			if rt.Mode == config.RouteModeDedicated {
+				p := rt.ActualPort
+				if p <= 0 {
+					p = rt.Port
+				}
+				if p <= 0 {
+					p = mainPort
+				}
+				href = fmt.Sprintf("%s://%s:%d/", scheme, host, p)
+				label = fmt.Sprintf("/ (:%d)", p)
+			} else {
+				prefix := "/" + strings.Trim(rt.Prefix, "/") + "/"
+				href = prefix
+				label = prefix
+			}
+			folderName := filepath.Base(filepath.Clean(rt.Path))
+			items.WriteString(fmt.Sprintf(`<li><a href="%s">%s</a><span>%s</span></li>`,
+				template.HTMLEscapeString(href),
+				template.HTMLEscapeString(label),
+				template.HTMLEscapeString(folderName)))
+		}
+		if items.Len() > 0 {
+			routesHTML = fmt.Sprintf(`<div class="routes"><h2>%s</h2><ul>%s</ul></div>`,
+				template.HTMLEscapeString(routesTitle), items.String())
+		} else {
+			routesHTML = fmt.Sprintf(`<div class="routes"><p class="routes-empty">%s</p></div>`,
+				template.HTMLEscapeString(routesEmpty))
+		}
 	}
 
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -361,14 +423,23 @@ func serveNotFound(w http.ResponseWriter, r *http.Request) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>%s</title>
 <style>
-  :root { color-scheme: light dark; --bg: #f6f8fa; --card: #fff; --text: #1f2328; --muted: #656d76; --border: #d0d7de; --accent: #0969da; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8b949e; --border: #30363d; --accent: #58a6ff; } }
+  :root { color-scheme: light dark; --bg: #f6f8fa; --card: #fff; --text: #1f2328; --muted: #656d76; --border: #d0d7de; --accent: #0969da; --hover: #f3f4f6; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --card: #161b22; --text: #e6edf3; --muted: #8b949e; --border: #30363d; --accent: #58a6ff; --hover: #21262d; } }
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 32px 16px; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  .box { margin: auto 0; max-width: 460px; width: 100%%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; text-align: center; }
+  .box { margin: auto 0; max-width: 520px; width: 100%%; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 36px 28px; text-align: center; }
   .code { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; color: var(--accent); margin-bottom: 12px; }
   h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
   p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .routes { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--border); text-align: left; }
+  .routes h2 { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+  .routes ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+  .routes li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 13px; }
+  .routes li:hover { background: var(--hover); }
+  .routes li a { color: var(--accent); font-weight: 600; text-decoration: none; word-break: break-all; }
+  .routes li a:hover { text-decoration: underline; }
+  .routes li span { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%%; }
+  .routes-empty { text-align: center; font-size: 13px; color: var(--muted); }
   footer { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); padding-top: 16px; }
   footer a { color: var(--accent); text-decoration: none; }
   footer a:hover { text-decoration: underline; }
@@ -379,13 +450,14 @@ func serveNotFound(w http.ResponseWriter, r *http.Request) {
     <div class="code">404</div>
     <h1>%s</h1>
     <p>%s</p>
+    %s
   </div>
   <footer>
     <a href="https://github.com/ok365/hfs-mini" target="_blank" rel="noopener">%s</a>
     <a href="%s" target="_blank" rel="noopener">%s</a>
   </footer>
 </body>
-</html>`, template.HTMLEscapeString(lang), template.HTMLEscapeString(title), template.HTMLEscapeString(title), template.HTMLEscapeString(desc), template.HTMLEscapeString(ghLabel), template.HTMLEscapeString(version.Homepage), template.HTMLEscapeString(siteLabel))
+</html>`, template.HTMLEscapeString(lang), template.HTMLEscapeString(title), template.HTMLEscapeString(title), template.HTMLEscapeString(desc), routesHTML, template.HTMLEscapeString(ghLabel), template.HTMLEscapeString(version.Homepage), template.HTMLEscapeString(siteLabel))
 }
 
 // serveFavicon 输出内嵌的主机 H 造型 SVG 作为网页 Favicon

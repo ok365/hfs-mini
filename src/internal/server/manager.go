@@ -350,6 +350,10 @@ func (m *Manager) buildMainHandler() http.Handler {
 			}
 		}
 
+		if r.URL.Path == "/" {
+			serveNotFoundWithRoutes(w, r, cfg.Routes, m.MainPort())
+			return
+		}
 		serveNotFound(w, r)
 	})
 }
