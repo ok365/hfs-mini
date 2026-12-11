@@ -200,6 +200,13 @@
 </style>
 </head>
 <body>
+<svg style="display:none;" aria-hidden="true">
+  <symbol id="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></symbol>
+</svg>
 <div class="container">
   <div class="toolbar">
     <nav class="breadcrumbs" aria-label="Breadcrumb">
@@ -273,7 +280,7 @@
           </td>
           <td class="num">{{if .IsDir}}-{{else}}{{.HumanSize}}{{end}}</td>
           <td class="num">{{.HumanTime}}</td>
-          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="tip_open" title="{{index $.T "tip_open"}}" aria-label="{{index $.T "tip_open"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="tip_download" title="{{index $.T "tip_download"}}" aria-label="{{index $.T "tip_download"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="tip_copy_name" title="{{index $.T "tip_copy_name"}}" aria-label="{{index $.T "tip_copy_name"}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button><button type="button" class="icon-btn more-btn" data-name="{{.Name}}" data-href="{{.Href}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-i18n-title="tip_more" title="{{index $.T "tip_more"}}" aria-label="{{index $.T "tip_more"}}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button></span></td>
+          <td class="act"><span class="act-ops"><a class="icon-btn" href="{{.Href}}{{if .IsDir}}?HFSminiView=list{{end}}" {{if not .IsDir}}target="_blank"{{end}} data-i18n-title="tip_open" title="{{index $.T "tip_open"}}" aria-label="{{index $.T "tip_open"}}"><svg><use href="#i-open"/></svg></a>{{if not .IsDir}}<a class="icon-btn" href="{{.Href}}?HFSminiDownload=1" download="{{.Name}}" data-i18n-title="tip_download" title="{{index $.T "tip_download"}}" aria-label="{{index $.T "tip_download"}}"><svg><use href="#i-dl"/></svg></a>{{end}}<button type="button" class="icon-btn copy-btn" data-name="{{.Name}}" data-i18n-title="tip_copy_name" title="{{index $.T "tip_copy_name"}}" aria-label="{{index $.T "tip_copy_name"}}"><svg><use href="#i-copy"/></svg></button><button type="button" class="icon-btn more-btn" data-name="{{.Name}}" data-href="{{.Href}}" data-dir="{{if .IsDir}}1{{else}}0{{end}}" data-i18n-title="tip_more" title="{{index $.T "tip_more"}}" aria-label="{{index $.T "tip_more"}}"><svg><use href="#i-more"/></svg></button></span></td>
         </tr>
         {{end}}
       </tbody>
@@ -353,9 +360,7 @@
   <div id="uploadList" class="upload-list"></div>
 </div>
 {{end}}
-<script>
-{{.QRScript}}
-</script>
+<script src="/_hfs_qrcode*.js" defer></script>
 <script>
 window.__LOCALES__ = {{.LocalesJSON}};
 window.__LANGS__ = {{.LangsJSON}};
@@ -363,27 +368,19 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
 </script>
 <script>
 (function() {
-  var PAGE_SIZE = 5000;
+  var PAGE_SIZE = 200;
   var locales = window.__LOCALES__ || {};
   var langs = window.__LANGS__ || [];
 
-  function matchLang(tag) {
-    var t = String(tag || '').toLowerCase().split(/[,;]/)[0].replace(/_/g, '-');
-    if (t.indexOf('zh') === 0) {
-      return (t.indexOf('tw') > -1 || t.indexOf('hk') > -1 || t.indexOf('hant') > -1) ? 'zh-TW' : 'zh-CN';
-    }
-    var list = ['en','ja','ko','es','fr','de','pt','ru','it','nl','pl','tr','vi','th','id','ar','hi','uk'];
-    for (var i = 0; i < list.length; i++) {
-      if (t === list[i] || t.indexOf(list[i] + '-') === 0) return list[i];
-    }
-    return 'en';
+  var serverLang = '{{.DefaultLang}}' || 'en';
+  var lsLang = localStorage.getItem('hfs_dir_lang');
+  if (lsLang && lsLang !== serverLang) {
+    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(lsLang) + '; path=/; max-age=31536000';
+    location.reload();
+    return;
   }
-
-  var currentLang = localStorage.getItem('hfs_dir_lang') || '{{.DefaultLang}}' || matchLang(navigator.language);
-  if (localStorage.getItem('hfs_dir_lang')) {
-    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
-  }
-  if (!locales[currentLang]) currentLang = 'en';
+  var currentLang = serverLang;
+  if (!locales[currentLang]) currentLang = Object.keys(locales)[0] || 'en';
 
   function t(key) {
     return (locales[currentLang] && locales[currentLang][key]) || (locales['en'] && locales['en'][key]) || key;
@@ -398,13 +395,13 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     langSel.appendChild(opt);
   });
 
-  var SVG_OPEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>';
-  var SVG_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
-  var SVG_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
-  var SVG_OK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  var SVG_OPEN = '<svg><use href="#i-open"/></svg>';
+  var SVG_DL = '<svg><use href="#i-dl"/></svg>';
+  var SVG_COPY = '<svg><use href="#i-copy"/></svg>';
+  var SVG_OK = '<svg><use href="#i-ok"/></svg>';
   var SVG_QR = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3z"/><path d="M20 14v3h-3"/><path d="M14 20h3"/><path d="M20 20h1"/></svg>';
   var SVG_TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
-  var SVG_MORE = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>';
+  var SVG_MORE = '<svg><use href="#i-more"/></svg>';
   var SVG_LINK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>';
   var SVG_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>';
   var SVG_UPLOAD = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>';
@@ -412,18 +409,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   var ALLOW_DELETE = {{if .AllowDelete}}true{{else}}false{{end}};
   var ALLOW_RENAME = {{if .AllowRename}}true{{else}}false{{end}};
 
-  function applyI18n() {
-    document.querySelectorAll('[data-i18n]').forEach(function(el) {
-      el.textContent = t(el.getAttribute('data-i18n'));
-    });
-    document.querySelectorAll('[data-i18n-title]').forEach(function(el) {
-      var label = t(el.getAttribute('data-i18n-title'));
-      el.setAttribute('title', label);
-      el.setAttribute('aria-label', label);
-    });
-    document.getElementById('searchInput').placeholder = t('search_placeholder');
-    var qrInp = document.getElementById('qrTextInput');
-    if (qrInp) qrInp.placeholder = t('qr_input_placeholder');
+  function syncBrandAndCounts() {
     var fb = document.getElementById('footerBrand');
     if (fb) {
       var bName = currentLang === 'zh-CN' ? 'HFS Mini 服务器' : (currentLang === 'en' ? 'HFS Mini Server' : 'HFS Mini');
@@ -438,10 +424,10 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
   }
 
   langSel.addEventListener('change', function() {
-    currentLang = langSel.value;
-    localStorage.setItem('hfs_dir_lang', currentLang);
-    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(currentLang) + '; path=/; max-age=31536000';
-    applyI18n();
+    var nextLang = langSel.value;
+    localStorage.setItem('hfs_dir_lang', nextLang);
+    document.cookie = 'hfs_dir_lang=' + encodeURIComponent(nextLang) + '; path=/; max-age=31536000';
+    location.reload();
   });
 
   // Theme
@@ -1143,7 +1129,7 @@ window.__EXTRA_ITEMS__ = {{.ExtraItemsJSON}};
     }
   });
 
-  applyI18n();
+  syncBrandAndCounts();
   var initQuery = new URLSearchParams(location.search).get('HFSminiName');
   if (initQuery) {
     document.getElementById('searchInput').value = initQuery;

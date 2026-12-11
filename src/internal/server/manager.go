@@ -269,7 +269,7 @@ func (m *Manager) wrapCommon(next http.Handler, sizeLookup func(*http.Request) i
 	}
 	isAdmin := func(r *http.Request) bool {
 		ap := m.store.Snapshot().Settings.AdminPath
-		return strings.HasPrefix(r.URL.Path, ap) || r.URL.Path == "/_hfs_favicon*.svg"
+		return strings.HasPrefix(r.URL.Path, ap) || r.URL.Path == "/_hfs_favicon*.svg" || r.URL.Path == "/_hfs_qrcode*.js"
 	}
 	return withAccessLog(m.logger, logEnabled,
 		withRateLimit(limitKBLookup, isAdmin,
@@ -303,6 +303,10 @@ func (m *Manager) buildMainHandler() http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/_hfs_favicon*.svg" {
 			serveFavicon(w, r)
+			return
+		}
+		if r.URL.Path == "/_hfs_qrcode*.js" {
+			serveQRCodeJS(w, r)
 			return
 		}
 
@@ -404,6 +408,10 @@ func (m *Manager) syncDedicatedServers() {
 		h := m.wrapCommon(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 			if r.URL.Path == "/_hfs_favicon*.svg" {
 				serveFavicon(w, r)
+				return
+			}
+			if r.URL.Path == "/_hfs_qrcode*.js" {
+				serveQRCodeJS(w, r)
 				return
 			}
 			curCfg := m.store.Snapshot()

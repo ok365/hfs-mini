@@ -26,15 +26,11 @@ import (
 	"hfs-mini/web"
 )
 
-const htmlInitialLimit = 5000
+const htmlInitialLimit = 200
 
 var (
 	dirTemplate = template.Must(template.ParseFS(web.FS, "templates/dir_list.html"))
-	qrScriptJS  = func() template.JS {
-		b, _ := web.FS.ReadFile("shared/qrcode.js")
-		return template.JS(b)
-	}()
-	dirBufPool = sync.Pool{
+	dirBufPool  = sync.Pool{
 		New: func() any {
 			return new(bytes.Buffer)
 		},
@@ -75,7 +71,6 @@ type dirTemplateData struct {
 	ExtraItemsJSON template.JS
 	LocalesJSON    template.JS
 	LangsJSON      template.JS
-	QRScript       template.JS
 }
 
 // safeJoinAndCheck 防路径穿越与越权软链接校验
@@ -257,11 +252,11 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		}
 	}
 
+	lang := resolveRequestLang(r, "hfs_dir_lang")
 	extraBytes, _ := json.Marshal(extra)
-	localesBytes, _ := json.Marshal(i18n.AllBundles())
+	localesBytes, _ := json.Marshal(map[string]map[string]string{lang: i18n.Bundle(lang)})
 	langsBytes, _ := json.Marshal(i18n.Supported)
 
-	lang := resolveRequestLang(r, "hfs_dir_lang")
 	dirTitle := filepath.Base(filepath.Clean(target))
 	if dirTitle == "" || dirTitle == "." || dirTitle == string(filepath.Separator) {
 		dirTitle = fullReqPath
@@ -285,7 +280,6 @@ func serveDirectoryOrFile(w http.ResponseWriter, r *http.Request, rootDir string
 		ExtraItemsJSON: template.JS(extraBytes),
 		LocalesJSON:    template.JS(localesBytes),
 		LangsJSON:      template.JS(langsBytes),
-		QRScript:       qrScriptJS,
 	}
 
 	buf := dirBufPool.Get().(*bytes.Buffer)
@@ -473,6 +467,18 @@ func serveFavicon(w http.ResponseWriter, _ *http.Request) {
 	}
 	w.Header().Set("Content-Type", "image/svg+xml; charset=utf-8")
 	_, _ = w.Write(svg)
+}
+
+// serveQRCodeJS 输出可强缓存的独立 qrcode.js，避免内联到每个目录页 HTML
+func serveQRCodeJS(w http.ResponseWriter, _ *http.Request) {
+	b, err := web.FS.ReadFile("shared/qrcode.js")
+	if err != nil {
+		http.NotFound(w, nil)
+		return
+	}
+	w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+	w.Header().Set("Cache-Control", "public, max-age=86400")
+	_, _ = w.Write(b)
 }
 
 // serveStreamZip 流式打包多选文件或目录为 ZIP（边读边压缩直出，零磁盘临时文件）
